@@ -19,3 +19,52 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: The committed catalog is up to date
         run: python tools/build_index.py --check
+
+  # Real end-to-end run on both systems: download at pinned commits, audit, index, install into a throwaway
+  # Claude Code folder, compare with upstream through the real GitHub API (read-only), run the scheduled
+  # review script and uninstall.
+  e2e:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Use a throwaway Claude Code folder
+        shell: bash
+        run: echo "CLAUDE_CONFIG_DIR=$RUNNER_TEMP/claude-home" >> "$GITHUB_ENV"
+      - name: One-command setup (two domains)
+        run: python skills_index.py setup --domains data-engineering,microsoft-data
+      - name: Upstream check against the GitHub API (read-only)
+        run: python skills_index.py check
+      - name: The status report has no errors
+        shell: bash
+        run: |
+          f=$(ls reviews/status-*.md | tail -1)
+          head -12 "$f"
+          grep -q "errors: 0" "$f"
+      - name: Scheduled review script (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./tools/refresh.ps1
+          Get-Content (Get-ChildItem reviews/runs/*.log | Select-Object -Last 1)
+      - name: Scheduled review script (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          bash tools/refresh.sh
+          cat reviews/runs/*.log
+      - name: Doctor
+        run: python skills_index.py doctor
+      - name: Uninstall removes what was installed
+        shell: bash
+        run: |
+          python skills_index.py uninstall
+          test ! -e "$CLAUDE_CONFIG_DIR/skills/skills-index"
