@@ -97,9 +97,11 @@ Añade una entrada a `catalog.json` (`"mode": "vendor"` para descargarla, `"link
 ## Estado y límites
 
 - Todo el repo está en inglés (catálogo, agentes, herramientas y documentación). Este README es la única página en castellano.
-- Probado sin red con `python -m unittest discover -s tests` y de punta a punta en Linux: clon limpio, 121 skills
-  descargadas a su commit, instalación, doctor y desinstalación. Los scripts de la revisión programada vienen de
-  la instalación del autor en Windows y no se han ejecutado en CI.
+- La CI corre en Linux y Windows en cada push: los tests sin red y un trabajo de punta a punta con la instalación
+  en un comando, la comparación con el origen contra la API real de GitHub (solo lectura), el script de la revisión
+  programada, `doctor` y `uninstall`. Un flujo semanal repite la comparación para todo el catálogo y abre un issue.
+- Fuera de la CI: la segunda fase de la revisión programada (Claude sin interfaz escribiendo la propuesta), que
+  necesita Claude Code con sesión iniciada en tu máquina.
 - Las cifras de tokens son estimaciones (4 caracteres por token), útiles para comparar diseños.
 
 Licencia MIT para las herramientas y el catálogo. Las skills de terceros conservan la suya.
