@@ -1,0 +1,116 @@
+# skills-index
+
+**A local, audited index of Claude Code skills that costs almost no context until you need it.**
+Built by a data engineer for day-to-day work with Spark, SQL, Microsoft Fabric and Power BI, but it covers 12 domains.
+
+[Versión en español](README.es.md) · [Full catalog](CATALOG.md) · [Security model](SECURITY.md)
+
+```bash
+git clone https://github.com/LargoLujan/claude-skills-index
+cd claude-skills-index
+python skills_index.py setup --domains data-engineering,microsoft-data,data-analysis
+```
+
+That one command downloads the skills pinned to an exact commit, audits them, builds the index and installs a
+tiny "router" skill, five worker agents and two hooks into `~/.claude`. Requirements: Python 3.9+ and git.
+No packages to install. `python skills_index.py install --dry-run` shows exactly what it would touch first.
+
+## The problem
+
+Good skills are scattered across dozens of repos. Load them all and you burn your context before you start.
+And third-party skills are instructions (sometimes scripts) written by strangers: Snyk's ToxicSkills study found a
+critical issue in 13.4% of the 3,984 public skills it scanned.
+
+## How it works
+
+Claude only ever sees one small skill, the router. Everything else stays on disk until a task needs it:
+
+| Step | What Claude reads | Estimated cost |
+|---|---|---|
+| Always loaded | router description (lists your active domains) | ~240 tokens |
+| 1 | `INDEX.md`: the domain table | ~650 tokens (340 with three domains) |
+| 2 | `domains/<domain>/INDEX.md`: one line per skill | 430 to 1,350 tokens |
+| 3 | the one `SKILL.md` it picked | whatever that skill weighs |
+
+The first version of this index used two levels and cost about 8,400 tokens for a data-engineering lookup.
+The same lookup now costs about 1,500. Run `python skills_index.py build --stats` to measure yours.
+
+What is in the catalog today: **121 skills** pinned to a commit, **60** link-only resources, **29** MCP servers
+(recommended, never installed for you) across **12 domains**. See [CATALOG.md](CATALOG.md).
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `setup [--domains a,b]` | sync + audit + build + install + doctor |
+| `domains` | list domains and which ones are active on this machine |
+| `sync [--update]` | download skills at their pinned commit (or move pins forward) |
+| `audit` | list scripts and risky patterns in every skill, write `AUDIT.md` |
+| `build [--stats]` | regenerate the indexes and measure their token cost |
+| `install [--dry-run]` / `uninstall` | add or remove the router, agents and hooks in `~/.claude` |
+| `check` | compare every pin with upstream, read-only, write `reviews/estado-*.md` |
+| `doctor` | verify everything still holds: pins, content hashes, index, hooks, usage log, pending reviews |
+
+## Safety, in short
+
+- **Pinned**: every skill is fetched at a fixed commit; a content hash detects local tampering.
+- **Quarantine**: a skill that ships scripts stays out of the index until a human reads them and writes a
+  `review` note in `catalog.json`.
+- **Not redistributed**: third-party skills are not in this repo. They come from their source and keep their license.
+- **Read-only upstream checks**: the scheduled review talks to GitHub through `tools/ghread.py`, which can only GET.
+- **Reversible install**: backups before overwriting, a manifest, and `uninstall` removes only what it added.
+- **Nothing installs itself**: MCP servers and plugins are suggestions. You decide.
+
+Details and the threat model are in [SECURITY.md](SECURITY.md).
+
+## The orchestrator
+
+The main session plans, decides and verifies. Cheaper models do the legwork, each with a self-contained brief and
+the right skills from the index. No agent can spawn other agents, so cost does not multiply.
+
+| Agent | Model | Job |
+|---|---|---|
+| `investigador` | Haiku | search and summarize, read-only |
+| `implementador` | Sonnet | one scoped change, verified with tests |
+| `revisor` | Sonnet | review a diff against its spec, read-only |
+| `analista-datos` | Sonnet | validate data and SQL through read-only MCP tools |
+| `documentador` | Haiku | documentation |
+
+The manual is [orchestrator/ORQUESTACION.md](orchestrator/ORQUESTACION.md). The `kickoff-proyecto` skill writes a
+`.claude/PROJECT_KIT.md` proposal per project (which skills, agents and MCP servers to use) and installs nothing
+without your OK.
+
+## Keeping it fresh
+
+`tools/refresh.ps1` (Windows) and `tools/refresh.sh` (Linux/macOS) run a two-phase review: a deterministic check
+with no LLM, then a headless Claude run that may only read, search and write a proposal under `reviews/`.
+Schedule it every two weeks:
+
+```powershell
+# Windows
+$a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -File `"$PWD\tools\refresh.ps1`""
+$t = New-ScheduledTaskTrigger -Weekly -WeeksInterval 2 -DaysOfWeek Monday -At 9:30am
+Register-ScheduledTask -TaskName 'Skills index review' -Action $a -Trigger $t
+```
+
+```bash
+# Linux/macOS (cron, 1st and 15th at 09:30)
+30 9 1,15 * * /path/to/claude-skills-index/tools/refresh.sh
+```
+
+A SessionStart hook tells you when a proposal is waiting. Applying it is always your call (`revisar-indice` skill).
+
+## Add a skill
+
+Add an entry to `catalog.json` (`"mode": "vendor"` to download, `"link"` to only reference it), then run
+`python skills_index.py setup`. If the skill has scripts it will sit in quarantine until you review them.
+
+## Status and limits
+
+- Catalog summaries, agent prompts and tool messages are in Spanish. Claude does not care; humans might.
+- Tested offline with `python -m unittest discover -s tests`, and end to end on Linux: clean clone, 121 skills
+  downloaded at their pins, install, doctor, uninstall. The scheduled review scripts are ported from the author's
+  Windows setup and have not been run in CI.
+- Token figures are estimates (4 characters per token), good for comparing layouts.
+
+MIT license for the tooling and catalog. Third-party skills keep their own licenses.

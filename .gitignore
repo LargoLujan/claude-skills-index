@@ -1,0 +1,14 @@
+# Skills de terceros: no se redistribuyen. Se descargan con `python skills_index.py sync` al commit fijado.
+# Los índices de domains/ también son locales: reflejan los dominios que actives en esta máquina.
+/domains/
+/INDEX.md
+/MCP_CATALOG.md
+/AUDIT.md
+/.claude-plugin/
+# Estado de esta máquina
+/local.json
+/usage/
+/reviews/*
+!/reviews/.gitkeep
+__pycache__/
+*.pyc

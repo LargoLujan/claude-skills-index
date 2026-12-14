@@ -1,0 +1,150 @@
+"""Pruebas sin red. Ejecutar: python -m unittest discover -s tests -v"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import _common  # noqa: E402
+import build_index  # noqa: E402
+import ghread  # noqa: E402
+
+
+class Catalog(unittest.TestCase):
+    def setUp(self):
+        self.c = _common.load_catalog()
+
+    def test_entries_are_complete_and_pinned(self):
+        names = set()
+        for e in self.c["skills"]:
+            self.assertIn(e["domain"], self.c["domains"], e["name"])
+            self.assertTrue(e.get("summary"), e["name"])
+            self.assertNotIn((e["domain"], e["name"]), names, "duplicada")
+            names.add((e["domain"], e["name"]))
+            if _common.mode_of(e) in ("vendor", "support"):
+                self.assertRegex(e.get("commit", ""), r"^[0-9a-f]{40}$", f"{e['name']} sin commit fijado")
+                self.assertRegex(e["repo"], r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+                self.assertTrue(e.get("license"), f"{e['name']} sin licencia")
+            else:
+                self.assertTrue(e.get("url") or e.get("repo"), e["name"])
+
+    def test_no_machine_specific_paths(self):
+        text = (ROOT / "catalog.json").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"[A-Za-z]:[/\\]Users|/home/|/Users/", text))
+
+
+class GitHubClient(unittest.TestCase):
+    def test_only_api_reads(self):
+        self.assertEqual(ghread.check_path("/repos/a/b/commits?per_page=5"), "repos/a/b/commits?per_page=5")
+        for bad in ("graphql", "https://evil.example/x", "repos/a/b/../../user", "user/repos", "repos/a/b c", "gists"):
+            with self.assertRaises(ValueError):
+                ghread.check_path(bad)
+
+    def test_no_write_methods_in_source(self):
+        src = (ROOT / "tools" / "ghread.py").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'method="(\w+)"', src), ["GET"])
+
+
+class Index(unittest.TestCase):
+    def setUp(self):
+        self.c = _common.load_catalog()
+        self.files, _, _ = build_index.render(self.c, list(self.c["domains"]))
+
+    def test_generated_files_are_portable(self):
+        for path, text in self.files.items():
+            self.assertNotIn(ROOT.as_posix(), text, path)
+            self.assertNotIn("Generado el", text, path)
+
+    def test_lookup_is_cheap(self):
+        self.assertLess(_common.est_tokens(self.files["INDEX.md"]), 1000)
+        for d in self.c["domains"]:
+            self.assertLess(_common.est_tokens(self.files[f"domains/{d}/INDEX.md"]), 2000, d)
+
+    def test_committed_index_is_current(self):
+        for path in build_index.TRACKED:
+            self.assertEqual((ROOT / path).read_text(encoding="utf-8"), self.files[path], f"{path} desfasado: python skills_index.py build")
+
+    def test_scripts_without_review_are_quarantined(self):
+        tmp = Path(tempfile.mkdtemp())
+        old = _common.ROOT
+        try:
+            _common.ROOT = tmp
+            d = tmp / "domains" / "data-engineering" / "skills" / "x"
+            d.mkdir(parents=True)
+            (d / "SKILL.md").write_text("---\nname: x\ndescription: d\n---\n", encoding="utf-8")
+            (d / "run.sh").write_text("echo hi\n", encoding="utf-8")
+            entry = {"domain": "data-engineering", "name": "x", "repo": "a/b", "path": "x", "summary": "s"}
+            cat = {**self.c, "skills": [entry]}
+            by, _, q = build_index.collect(cat, ["data-engineering"])
+            self.assertEqual(q, ["data-engineering/x"])
+            self.assertEqual(by["data-engineering"]["local"], [])
+            by, _, q = build_index.collect({**cat, "skills": [{**entry, "review": "leído"}]}, ["data-engineering"])
+            self.assertEqual((len(by["data-engineering"]["local"]), q), (1, []))
+        finally:
+            _common.ROOT = old
+            shutil.rmtree(tmp)
+
+
+class Install(unittest.TestCase):
+    def run_tool(self, home, *args):
+        env = {**os.environ, "CLAUDE_CONFIG_DIR": str(home)}
+        return subprocess.run([sys.executable, str(ROOT / "tools" / "install.py"), *args], env=env, capture_output=True, text=True)
+
+    def test_install_is_idempotent_and_reversible(self):
+        home = Path(tempfile.mkdtemp())
+        try:
+            original = {"model": "x", "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "echo mine"}]}]}}
+            (home / "settings.json").write_text(json.dumps(original), encoding="utf-8")
+            self.assertEqual(self.run_tool(home, "--dry-run").returncode, 0)
+            self.assertFalse((home / "skills").exists(), "dry-run ha escrito")
+            for _ in range(2):
+                r = self.run_tool(home)
+                self.assertEqual(r.returncode, 0, r.stderr)
+            s = json.loads((home / "settings.json").read_text(encoding="utf-8"))
+            self.assertEqual(s["model"], "x")
+            self.assertEqual(len(s["hooks"]["Stop"]), 1)
+            self.assertEqual((len(s["hooks"]["PostToolUse"]), len(s["hooks"]["SessionStart"])), (1, 1))
+            router = (home / "skills" / "skills-index" / "SKILL.md").read_text(encoding="utf-8")
+            self.assertNotIn("{{", router)
+            self.assertIn(ROOT.as_posix(), router)
+            self.assertTrue((home / "agents" / "investigador.md").exists())
+            self.assertTrue(any((home / "backups").rglob("settings.json")))
+            self.assertEqual(self.run_tool(home, "--uninstall").returncode, 0)
+            self.assertFalse((home / "skills" / "skills-index").exists())
+            self.assertEqual(json.loads((home / "settings.json").read_text(encoding="utf-8")), original)
+        finally:
+            shutil.rmtree(home)
+
+    def test_agents_cannot_spawn_agents(self):
+        for f in (ROOT / "orchestrator" / "agents").glob("*.md"):
+            self.assertRegex(f.read_text(encoding="utf-8"), r"(?m)^disallowedTools:.*\bAgent\b", f.name)
+
+
+class UsageHook(unittest.TestCase):
+    def test_logs_only_index_skills_and_nothing_personal(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "tools").mkdir()
+            shutil.copy2(ROOT / "tools" / "log_usage.py", tmp / "tools" / "log_usage.py")
+            skill = tmp / "domains" / "data-engineering" / "skills" / "spark-optimization" / "SKILL.md"
+            skill.parent.mkdir(parents=True)
+            skill.write_text("x", encoding="utf-8")
+            for path in (str(skill), str(tmp / "other" / "SKILL.md"), str(skill.parent / "notes.md")):
+                payload = json.dumps({"tool_input": {"file_path": path}, "session_id": "s", "cwd": "/secret/project"})
+                subprocess.run([sys.executable, str(tmp / "tools" / "log_usage.py")], input=payload.encode(), check=True)
+            rows = [json.loads(x) for x in (tmp / "usage" / "usage.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(len(rows), 1)
+            self.assertEqual((rows[0]["domain"], rows[0]["skill"]), ("data-engineering", "spark-optimization"))
+            self.assertEqual(set(rows[0]), {"ts", "domain", "skill", "agent_type"})
+        finally:
+            shutil.rmtree(tmp)
+
+
+if __name__ == "__main__":
+    unittest.main()
