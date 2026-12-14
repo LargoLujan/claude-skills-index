@@ -1,35 +1,35 @@
-# Kit del proyecto: <nombre>
+# Project kit: <name>
 
-> Generado con `kickoff-proyecto` el <fecha>. Estado: **propuesta** | aprobado el <fecha>.
-> Lo usa el orquestador (`<índice>/orchestrator/ORQUESTACION.md`) en cada tarea de este proyecto.
+> Generated with `project-kickoff` on <date>. Status: **proposal** | approved on <date>.
+> The orchestrator (`<index>/orchestrator/ORCHESTRATION.md`) uses it for every task in this project.
 
-## Qué es
+## What this is
 
-- Objetivo:
+- Goal:
 - Stack:
-- Cómo se prueba:
-- Cómo se despliega (y quién lo aprueba):
-- Reglas propias del proyecto (CLAUDE.md, skills del repo):
+- How it is tested:
+- How it is deployed (and who approves):
+- Project rules (CLAUDE.md, repo skills):
 
-## Skills del índice que se usan
+## Index skills in use
 
-| Skill | Para qué en este proyecto | Ruta |
+| Skill | What for in this project | Path |
 |---|---|---|
-| | | `<índice>/domains/<dominio>/skills/<skill>/SKILL.md` |
+| | | `<index>/domains/<domain>/skills/<skill>/SKILL.md` |
 
-## Equipo de agentes
+## Agent team
 
-| Tarea típica | Agente | Modelo | Skills que lleva en el brief |
+| Typical task | Agent | Model | Skills that go in the brief |
 |---|---|---|---|
 | | | | |
 
-## Herramientas
+## Tools
 
-- MCP ya instalados que se usan:
-- MCP recomendados para este proyecto (scope proyecto, pendientes de OK):
-- Dominios del índice activados como plugin (pendiente de OK):
+- MCP servers already installed that we use:
+- MCP servers recommended for this project (project scope, pending approval):
+- Index domains activated as a plugin (pending approval):
 
-## Límites
+## Limits
 
-- Qué no se toca nunca (entornos, ramas, datos):
-- Qué requiere OK expreso:
+- What is never touched (environments, branches, data):
+- What needs explicit approval:

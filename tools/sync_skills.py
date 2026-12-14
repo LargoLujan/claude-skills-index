@@ -1,15 +1,15 @@
-"""Descarga (vendoriza) las skills de catalog.json a un commit fijo.
+"""Download (vendor) the skills in catalog.json at a pinned commit.
 
-Uso:
-    python tools/sync_skills.py              # trae las que faltan o no coinciden con su commit
-    python tools/sync_skills.py --update     # vuelve a la punta de `ref` y actualiza el commit
-    python tools/sync_skills.py --only a,b   # solo esas skills (por nombre)
-    python tools/sync_skills.py --all        # todos los dominios, no solo los activos en local.json
+Usage:
+    python tools/sync_skills.py              # fetch what is missing or does not match its pin
+    python tools/sync_skills.py --update     # move to the tip of `ref` and update the pin
+    python tools/sync_skills.py --only a,b   # only those skills (by name)
+    python tools/sync_skills.py --all        # every domain, not just the ones active in local.json
 
-Solo descarga de github.com por https, siempre al commit fijado en catalog.json. No ejecuta nada de lo que baja.
+Downloads only from github.com over https, always at the commit pinned in catalog.json. Nothing it downloads is executed.
 
-Cada skill queda en domains/<dominio>/skills/<nombre>/ con un .source.json de procedencia
-y, si el repo tiene LICENSE en la raíz, una copia LICENSE.upstream.
+Each skill lands in domains/<domain>/skills/<name>/ with a .source.json provenance file and, if the
+repo has a root LICENSE, a LICENSE.upstream copy.
 """
 import argparse
 import datetime
@@ -49,7 +49,7 @@ def rmtree(path):
 
 
 def dest_of(entry):
-    """skills/<name> por defecto; `dest` (relativo al dominio) para carpetas de apoyo como `common`."""
+    """skills/<name> by default; `dest` (relative to the domain) for support folders such as `common`."""
     return ROOT / "domains" / entry["domain"] / (entry.get("dest") or f"skills/{entry['name']}")
 
 
@@ -64,20 +64,20 @@ def needs_sync(entry, update):
     meta = json.loads(src.read_text(encoding="utf-8"))
     if meta.get("commit") != entry["commit"]:
         return True
-    # Mismo commit pero contenido tocado en local: se vuelve a bajar.
+    # Same commit but the local content was modified: download it again.
     return bool(meta.get("content_sha256")) and meta["content_sha256"] != tree_hash(dest_of(entry))
 
 
 def fetch(repo, rev, entries, workdir):
-    """Sparse checkout de las rutas de `entries` (y LICENSE de la raíz) en `rev`."""
+    """Sparse checkout of the paths in `entries` (plus the root LICENSE) at `rev`."""
     if not REPO_RE.match(repo):
-        raise RuntimeError(f"repo no válido: {repo!r}")
+        raise RuntimeError(f"invalid repo: {repo!r}")
     d = tempfile.mkdtemp(dir=workdir)
     git("init", "-q", cwd=d)
     git("config", "core.longpaths", "true", cwd=d)
     git("config", "core.autocrlf", "false", cwd=d)
     git("remote", "add", "origin", f"https://github.com/{repo}.git", cwd=d)
-    # Una skill en la raíz del repo (path vacío) necesita el checkout completo.
+    # A skill at the repo root (empty path) needs the full checkout.
     if all(e["path"].strip("/") for e in entries):
         patterns = [f"/{n}" for n in LICENSE_NAMES]
         for e in entries:
@@ -97,16 +97,16 @@ def wrapper_skill(entry, filename):
         f"description: {entry['description']}\n"
         "---\n\n"
         f"# {entry['name']}\n\n"
-        f"Adaptado de [{entry['repo']}/{entry['path']}]({url}) ({entry.get('license', '?')}). "
-        f"Formato original: {entry.get('original_type', 'fichero suelto')}.\n\n"
-        f"Lee `{filename}` en esta carpeta y aplica sus indicaciones a la tarea actual.\n"
+        f"Adapted from [{entry['repo']}/{entry['path']}]({url}) ({entry.get('license', '?')}). "
+        f"Original format: {entry.get('original_type', 'single file')}.\n\n"
+        f"Read `{filename}` in this folder and apply its guidance to the current task.\n"
     )
 
 
 def install(entry, checkout, sha):
     src = checkout / entry["path"].strip("/")
     if not src.exists():
-        raise FileNotFoundError(f"{entry['repo']}: no existe {entry['path']} en {sha[:7]}")
+        raise FileNotFoundError(f"{entry['repo']}: {entry['path']} does not exist at {sha[:7]}")
     dest = dest_of(entry)
     if dest.exists():
         rmtree(dest)
@@ -123,10 +123,10 @@ def install(entry, checkout, sha):
                 shutil.copy2(checkout / n, dest / "LICENSE.upstream")
                 break
         else:
-            # Sin fichero de licencia en el repo: deja constancia de dónde se declara.
+            # No license file in the repo: record where the license is declared.
             (dest / "LICENSE.note.md").write_text(
-                f"Licencia declarada: {entry.get('license', '?')}. {entry.get('license_note', '')}\n"
-                f"Origen: https://github.com/{entry['repo']}/tree/{sha}/{entry['path']}\n",
+                f"Declared license: {entry.get('license', '?')}. {entry.get('license_note', '')}\n"
+                f"Source: https://github.com/{entry['repo']}/tree/{sha}/{entry['path']}\n",
                 encoding="utf-8",
             )
     source = {
@@ -145,9 +145,9 @@ def install(entry, checkout, sha):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--update", action="store_true", help="ir a la punta de ref en vez del commit fijado")
-    ap.add_argument("--only", default="", help="nombres separados por comas")
-    ap.add_argument("--all", action="store_true", help="todos los dominios, no solo los activos")
+    ap.add_argument("--update", action="store_true", help="go to the tip of ref instead of the pinned commit")
+    ap.add_argument("--only", default="", help="comma-separated names")
+    ap.add_argument("--all", action="store_true", help="every domain, not just the active ones")
     args = ap.parse_args()
 
     catalog = load_catalog()
@@ -158,7 +158,7 @@ def main():
         if e["domain"] in active and (not only or e["name"] in only) and needs_sync(e, args.update)
     ]
     if not todo:
-        print("Nada que sincronizar.")
+        print("Nothing to sync.")
         return
 
     groups = defaultdict(list)
@@ -183,7 +183,7 @@ def main():
 
     save_catalog(catalog)
     if errors:
-        print("\nERRORES:")
+        print("\nERRORS:")
         for err in errors:
             print("  -", err)
         sys.exit(1)

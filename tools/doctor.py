@@ -1,10 +1,10 @@
-"""Diagnóstico del índice: comprueba en segundos que todo lo que prometemos sigue siendo verdad.
+"""Health check for the index: confirms in seconds that everything we promise still holds.
 
-Mira: catálogo válido, skills descargadas e íntegras (huella de contenido), índice al día, cuarentena,
-instalación en Claude Code (skills, agentes, hooks), registro de uso vivo, propuestas pendientes y fecha de
-la última revisión. No modifica nada. Sale con 1 si hay algún fallo (✘); los avisos (!) no cuentan.
+It looks at: a valid catalog, skills downloaded and intact (content hash), an up-to-date index, quarantine,
+the Claude Code installation (skills, agents, hooks), a live usage log, pending proposals and the date of the last
+review. It changes nothing. Exits 1 on any failure (x); warnings (!) do not count.
 
-Uso:
+Usage:
     python tools/doctor.py
 """
 import datetime
@@ -20,28 +20,29 @@ from _common import ROOT, enabled_domains, load_catalog, mode_of, skill_dir, tre
 
 REVIEW_MAX_DAYS = 21
 USAGE_MAX_IDLE_DAYS = 21
+OK, BAD, WARN = "\u2714", "\u2718", "!"
 problems = 0
 
 
 def line(mark: str, text: str):
     global problems
-    if mark == "✘":
+    if mark == BAD:
         problems += 1
     print(f" {mark} {text}")
 
 
 def main():
     now = datetime.datetime.now(datetime.timezone.utc)
-    line("✔" if sys.version_info >= (3, 9) else "✘", f"Python {sys.version.split()[0]} (mínimo 3.9)")
-    line("✔" if shutil.which("git") else "✘", "git disponible (lo usa sync)")
+    line(OK if sys.version_info >= (3, 9) else BAD, f"Python {sys.version.split()[0]} (3.9 or newer)")
+    line(OK if shutil.which("git") else BAD, "git available (sync needs it)")
 
     try:
         catalog = load_catalog()
     except ValueError as exc:
-        line("✘", f"catalog.json no es JSON válido: {exc}")
+        line(BAD, f"catalog.json is not valid JSON: {exc}")
         sys.exit(1)
     active = enabled_domains(catalog)
-    line("✔", f"Catálogo: {len(catalog['skills'])} entradas, {len(active)} de {len(catalog['domains'])} dominios activos")
+    line(OK, f"Catalog: {len(catalog['skills'])} entries, {len(active)} of {len(catalog['domains'])} domains active")
 
     vend = [e for e in catalog["skills"] if mode_of(e) in ("vendor", "support") and e["domain"] in active]
     missing, tampered, unpinned = [], [], []
@@ -56,35 +57,37 @@ def main():
         meta = json.loads(src.read_text(encoding="utf-8"))
         if meta.get("commit") != e.get("commit") or (meta.get("content_sha256") and meta["content_sha256"] != tree_hash(d)):
             tampered.append(e["name"])
-    line("✘" if unpinned else "✔", f"Commits fijados: {len(vend) - len(unpinned)}/{len(vend)}" + (f" — sin fijar: {', '.join(unpinned[:6])}" if unpinned else ""))
+    line(BAD if unpinned else OK, f"Pinned commits: {len(vend) - len(unpinned)}/{len(vend)}"
+         + (f" (not pinned: {', '.join(unpinned[:6])})" if unpinned else ""))
     if missing:
-        line("!", f"Sin descargar: {len(missing)} de {len(vend)} → python skills_index.py sync")
+        line(WARN, f"Not downloaded: {len(missing)} of {len(vend)} -> python skills_index.py sync")
     else:
-        line("✔", f"Skills descargadas: {len(vend)}/{len(vend)}")
+        line(OK, f"Skills downloaded: {len(vend)}/{len(vend)}")
     if tampered:
-        line("✘", f"Contenido distinto del que se fijó ({len(tampered)}): {', '.join(tampered[:6])} → vuelve a sincronizar y a auditar")
+        line(BAD, f"Content differs from what was pinned ({len(tampered)}): {', '.join(tampered[:6])} -> sync and audit again")
     elif not missing:
-        line("✔", "Contenido íntegro: coincide con la huella guardada al descargar")
+        line(OK, "Content intact: matches the hash stored at download")
 
     files, warnings, quarantine = build_index.render(catalog, active)
     stale = [p for p, t in files.items() if not (ROOT / p).exists() or (ROOT / p).read_text(encoding="utf-8") != t]
     stale = [p for p in stale if not p.endswith("plugin.json")]
-    line("!" if stale else "✔", "Índice al día" if not stale else f"Índice desfasado ({len(stale)} ficheros) → python skills_index.py build")
+    line(WARN if stale else OK, "Index up to date" if not stale else f"Index stale ({len(stale)} files) -> python skills_index.py build")
     if quarantine:
-        line("!", f"En cuarentena (scripts sin revisar, fuera del índice): {', '.join(quarantine)}")
+        line(WARN, f"Quarantined (unreviewed scripts, left out of the index): {', '.join(quarantine)}")
     for w in warnings:
-        line("!", w)
+        line(WARN, w)
 
     home = inst.claude_home()
     manifest = home / "skills-index.install.json"
     if not manifest.exists():
-        line("!", f"No instalado en {home.as_posix()} → python skills_index.py install")
+        line(WARN, f"Not installed in {home.as_posix()} -> python skills_index.py install")
     else:
         m = json.loads(manifest.read_text(encoding="utf-8"))
         ok_root = m.get("root") == ROOT.as_posix()
-        line("✔" if ok_root else "✘", "Instalación apunta a esta carpeta" if ok_root else f"La instalación apunta a {m.get('root')}: reinstala")
+        line(OK if ok_root else BAD, "Installation points at this folder" if ok_root
+             else f"The installation points at {m.get('root')}: reinstall")
         gone = [f for f in m["files"] if not (home / f).exists()]
-        line("✘" if gone else "✔", f"Skills y agentes instalados: {len(m['files']) - len(gone)}/{len(m['files'])}")
+        line(BAD if gone else OK, f"Skills and agents installed: {len(m['files']) - len(gone)}/{len(m['files'])}")
         if m.get("hooks"):
             try:
                 settings = json.loads((home / "settings.json").read_text(encoding="utf-8"))
@@ -93,7 +96,8 @@ def main():
             found = {ev for ev, groups in (settings.get("hooks") or {}).items() for g in groups
                      for h in g.get("hooks", []) if inst.is_ours(str(h.get("command", "")))}
             lost = set(inst.HOOKS) - found
-            line("✘" if lost else "✔", "Hooks registrados" if not lost else f"Faltan hooks en settings.json: {', '.join(sorted(lost))} → reinstala")
+            line(BAD if lost else OK, "Hooks registered" if not lost
+                 else f"Hooks missing from settings.json: {', '.join(sorted(lost))} -> reinstall")
 
     usage = ROOT / "usage" / "usage.jsonl"
     stamps = []
@@ -104,26 +108,27 @@ def main():
             except (ValueError, KeyError):
                 pass
     if not stamps:
-        line("!", "Registro de uso vacío (normal recién instalado)")
+        line(WARN, "Usage log empty (normal right after installing)")
     else:
         idle = (now - datetime.datetime.fromisoformat(max(stamps))).days
-        line("!" if idle > USAGE_MAX_IDLE_DAYS else "✔",
-             f"Registro de uso: {len(stamps)} lecturas, última hace {idle} días" + (" — ¿se ha parado el hook?" if idle > USAGE_MAX_IDLE_DAYS else ""))
+        line(WARN if idle > USAGE_MAX_IDLE_DAYS else OK, f"Usage log: {len(stamps)} reads, last one {idle} days ago"
+             + (" (has the hook stopped?)" if idle > USAGE_MAX_IDLE_DAYS else ""))
 
     reviews = ROOT / "reviews"
-    pending = [p.name for p in sorted(reviews.glob("propuesta-*.md")) if "Estado: pendiente" in p.read_text(encoding="utf-8")[:600]]
+    pending = [p.name for p in sorted(reviews.glob("proposal-*.md")) if "Status: pending" in p.read_text(encoding="utf-8")[:600]]
     if pending:
-        line("!", f"Propuestas pendientes de tu OK: {', '.join(pending)}")
-    states = sorted(reviews.glob("estado-*.md"))
+        line(WARN, f"Proposals awaiting your approval: {', '.join(pending)}")
+    states = sorted(reviews.glob("status-*.md"))
     if states:
-        age = (now.date() - datetime.date.fromisoformat(states[-1].stem[len("estado-"):])).days
-        line("!" if age > REVIEW_MAX_DAYS else "✔", f"Última revisión hace {age} días" + (" — ¿se ha parado la tarea programada?" if age > REVIEW_MAX_DAYS else ""))
+        age = (now.date() - datetime.date.fromisoformat(states[-1].stem[len("status-"):])).days
+        line(WARN if age > REVIEW_MAX_DAYS else OK, f"Last review {age} days ago"
+             + (" (has the scheduled task stopped?)" if age > REVIEW_MAX_DAYS else ""))
     else:
-        line("!", "Sin revisiones todavía → python skills_index.py check")
+        line(WARN, "No reviews yet -> python skills_index.py check")
 
     rows = build_index.stats(files, catalog, active)
-    line("✔", f"Coste de una consulta: {rows[0][1]} tokens el índice + entre {min(t for _, t in rows[1:])} y {max(t for _, t in rows[1:])} el dominio")
-    print("\nTodo en orden." if not problems else f"\n{problems} fallo(s). Arriba se indica cómo arreglar cada uno.")
+    line(OK, f"Lookup cost: {rows[0][1]} tokens for the index + {min(t for _, t in rows[1:])} to {max(t for _, t in rows[1:])} for the domain")
+    print("\nAll good." if not problems else f"\n{problems} failure(s). Each line above says how to fix it.")
     sys.exit(1 if problems else 0)
 
 

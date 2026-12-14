@@ -1,11 +1,11 @@
-# Skills de terceros: no se redistribuyen. Se descargan con `python skills_index.py sync` al commit fijado.
-# Los índices de domains/ también son locales: reflejan los dominios que actives en esta máquina.
+# Third-party skills are not redistributed. `python skills_index.py sync` downloads them at their pinned commit.
+# The indexes under domains/ are local too: they reflect the domains you activate on this machine.
 /domains/
 /INDEX.md
 /MCP_CATALOG.md
 /AUDIT.md
 /.claude-plugin/
-# Estado de esta máquina
+# State of this machine
 /local.json
 /usage/
 /reviews/*

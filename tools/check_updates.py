@@ -1,13 +1,13 @@
-"""Comprobación determinista del índice (sin LLM): versiones, fuentes archivadas o borradas, licencias y uso.
+"""Deterministic check of the index (no LLM): versions, archived or deleted sources, licenses and usage.
 
-Para cada skill descargada compara el commit fijado con los commits posteriores que tocan SU ruta (no cuenta
-cambios en otras partes del repo), y mira si el repo está archivado, si la ruta ya no existe o si cambió la
-licencia. Para los enlaces de GitHub mira si el repo existe, está archivado y cuándo se movió por última vez.
-Resume el uso registrado por el hook (usage/usage.jsonl).
+For each downloaded skill it compares the pinned commit with later commits that touch ITS path (changes elsewhere
+in the repo do not count), and checks whether the repo is archived, the path is gone or the license changed. For
+GitHub links it checks that the repo exists, whether it is archived and when it last moved. It also summarizes the
+usage recorded by the hook (usage/usage.jsonl). All GitHub access is read-only (tools/ghread.py).
 
-Escribe reviews/estado-AAAA-MM-DD.md y .json. No modifica nada más.
+Writes reviews/status-YYYY-MM-DD.md and .json. Changes nothing else.
 
-Uso:
+Usage:
     python tools/check_updates.py
 """
 import datetime
@@ -22,15 +22,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ghread  # noqa: E402
 from _common import ROOT, enabled_domains, load_catalog, mode_of, utf8_stdout  # noqa: E402
 
-STALE_DAYS = 365          # repo sin movimiento en un año
-USAGE_WINDOW_DAYS = 60    # antes de esto, «sin uso» no significa nada
+STALE_DAYS = 365          # repo with no activity for a year
+USAGE_WINDOW_DAYS = 60    # before this, "unused" means nothing
 
 
-USAGE_STALE_DAYS = 21     # sin lecturas en este tiempo, el registro de uso probablemente está parado
+USAGE_STALE_DAYS = 21     # no reads for this long means the usage log has probably stalled
 
 
 def gh(path: str):
-    """Solo lectura: GET a la API de GitHub (ver tools/ghread.py)."""
+    """Read-only: GET against the GitHub API (see tools/ghread.py)."""
     return ghread.get(path)
 
 
@@ -73,7 +73,7 @@ def main():
             info = repo_info(e["repo"])
             row = {"name": e["name"], "domain": e["domain"], "repo": e["repo"], "path": e["path"], "commit": e.get("commit")}
             if info.get("error"):
-                row["status"] = "repo-inaccesible"
+                row["status"] = "repo-unreachable"
                 row["detail"] = info["error"]
                 vendored.append(row)
                 continue
@@ -81,14 +81,14 @@ def main():
             if e.get("license") and info["license"] and info["license"] not in (e["license"], "NOASSERTION", "NONE"):
                 row["license_change"] = f"{e['license']} → {info['license']}"
             path = e["path"].strip("/")
-            # ¿Sigue existiendo la ruta en la rama principal?
+            # Does the path still exist on the default branch?
             if path:
                 _, err = gh(f"repos/{e['repo']}/contents/{quote(path)}?ref={info['branch']}")
                 row["path_deleted"] = bool(err and err.startswith("404"))
-            # Commits posteriores al fijado que tocan la ruta.
-            pinned, err = gh(f"repos/{e['repo']}/commits/{e.get('commit')}") if e.get("commit") else (None, "sin commit")
+            # Commits after the pinned one that touch the path.
+            pinned, err = gh(f"repos/{e['repo']}/commits/{e.get('commit')}") if e.get("commit") else (None, "no commit")
             if err:
-                row["status"] = "commit-desconocido"
+                row["status"] = "commit-unknown"
                 row["detail"] = err
                 vendored.append(row)
                 continue
@@ -102,13 +102,13 @@ def main():
             row["last_change"] = newer[0]["commit"]["committer"]["date"] if newer else None
             row["newer_messages"] = [c["commit"]["message"].splitlines()[0][:90] for c in newer[:5]]
             if row.get("path_deleted"):
-                row["status"] = "ruta-borrada"
+                row["status"] = "path-deleted"
             elif row["archived"]:
-                row["status"] = "archivado"
+                row["status"] = "archived"
             elif newer:
-                row["status"] = "actualizable"
+                row["status"] = "updatable"
             else:
-                row["status"] = "al-dia"
+                row["status"] = "current"
             vendored.append(row)
         elif mode == "link":
             repo = repo_of_url(e.get("url", ""))
@@ -116,17 +116,17 @@ def main():
             if repo:
                 info = repo_info(repo)
                 if info.get("error"):
-                    row["status"] = "inaccesible"
+                    row["status"] = "unreachable"
                     row["detail"] = info["error"]
                 else:
                     age = (now - parse_date(info["pushed_at"])).days if info.get("pushed_at") else None
                     row["pushed_days_ago"] = age
-                    row["status"] = "archivado" if info["archived"] else ("parado" if age and age > STALE_DAYS else "vivo")
+                    row["status"] = "archived" if info["archived"] else ("stale" if age and age > STALE_DAYS else "alive")
             else:
-                row["status"] = "no-github"
+                row["status"] = "non-github"
             links.append(row)
 
-    # Uso registrado por el hook.
+    # Usage recorded by the hook.
     usage_file = ROOT / "usage" / "usage.jsonl"
     counts, last, by_agent = Counter(), {}, defaultdict(Counter)
     first_ts = None
@@ -139,7 +139,7 @@ def main():
             key = u.get("skill")
             counts[key] += 1
             last[key] = max(last.get(key, ""), u.get("ts", ""))
-            by_agent[key][u.get("agent_type") or "principal"] += 1
+            by_agent[key][u.get("agent_type") or "main"] += 1
             first_ts = min(first_ts or u.get("ts", ""), u.get("ts", ""))
     window_days = (now - parse_date(first_ts)).days if first_ts else 0
     last_ts = max(last.values()) if last else None
@@ -159,60 +159,60 @@ def main():
     }
     out_dir = ROOT / "reviews"
     out_dir.mkdir(exist_ok=True)
-    (out_dir / f"estado-{today}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (out_dir / f"status-{today}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Informe legible.
+    # Human-readable report.
     by_status = defaultdict(list)
     for r in vendored:
         by_status[r["status"]].append(r)
-    L = [f"# Estado del índice — {today}", "",
-         "Generado por `tools/check_updates.py` (sin LLM). Base para la propuesta de revisión.", "",
-         f"- Skills descargadas: {len(vendored)} · al día: {len(by_status['al-dia'])} · actualizables: {len(by_status['actualizable'])}"
-         f" · archivadas: {len(by_status['archivado'])} · ruta borrada: {len(by_status['ruta-borrada'])}"
-         f" · con error: {len(by_status['repo-inaccesible']) + len(by_status['commit-desconocido'])}",
-         f"- Enlaces: {len(links)} · archivados: {sum(1 for l in links if l['status'] == 'archivado')}"
-         f" · parados más de {STALE_DAYS} días: {sum(1 for l in links if l['status'] == 'parado')}"
-         f" · inaccesibles: {sum(1 for l in links if l['status'] == 'inaccesible')}",
-         f"- Uso registrado: {sum(counts.values())} lecturas de {len(counts)} skills en {window_days} días."
-         + (f" **Registro parado**: última lectura hace {idle_days} días; revisa el hook con `python skills_index.py doctor`."
+    L = [f"# Index status — {today}", "",
+         "Generated by `tools/check_updates.py` (no LLM). Input for the review proposal.", "",
+         f"- Skills downloaded: {len(vendored)} · current: {len(by_status['current'])} · updatable: {len(by_status['updatable'])}"
+         f" · archived: {len(by_status['archived'])} · path deleted: {len(by_status['path-deleted'])}"
+         f" · errors: {len(by_status['repo-unreachable']) + len(by_status['commit-unknown'])}",
+         f"- Links: {len(links)} · archived: {sum(1 for l in links if l['status'] == 'archived')}"
+         f" · stale for over {STALE_DAYS} days: {sum(1 for l in links if l['status'] == 'stale')}"
+         f" · unreachable: {sum(1 for l in links if l['status'] == 'unreachable')}",
+         f"- Usage recorded: {sum(counts.values())} reads of {len(counts)} skills over {window_days} days."
+         + (f" **Log stalled**: last read {idle_days} days ago; check the hook with `python skills_index.py doctor`."
             if usage_stalled else "")
-         + ("" if usage_ok else f" **Ventana insuficiente** (< {USAGE_WINDOW_DAYS} días útiles): no proponer quitar por falta de uso."),
+         + ("" if usage_ok else f" **Window too short** (< {USAGE_WINDOW_DAYS} useful days): do not propose removals for lack of use."),
          ""]
-    for status, title in (("ruta-borrada", "Ruta borrada en origen"), ("archivado", "Repo archivado"),
-                          ("actualizable", "Con cambios en origen desde el commit fijado"),
-                          ("repo-inaccesible", "Repo inaccesible"), ("commit-desconocido", "Commit fijado no encontrado")):
+    for status, title in (("path-deleted", "Path deleted upstream"), ("archived", "Repo archived"),
+                          ("updatable", "Changed upstream since the pinned commit"),
+                          ("repo-unreachable", "Repo unreachable"), ("commit-unknown", "Pinned commit not found")):
         rows = by_status.get(status)
         if not rows:
             continue
         L += [f"## {title}", ""]
         for r in rows:
             extra = ""
-            if status == "actualizable":
-                extra = f" — {r['commits_newer']} commits, último {r['last_change'][:10]}: " + "; ".join(r["newer_messages"][:3])
+            if status == "updatable":
+                extra = f" — {r['commits_newer']} commits, latest {r['last_change'][:10]}: " + "; ".join(r["newer_messages"][:3])
             if r.get("license_change"):
-                extra += f" — **licencia cambiada: {r['license_change']}**"
+                extra += f" — **license changed: {r['license_change']}**"
             if r.get("detail"):
                 extra += f" — {r['detail']}"
             L.append(f"- `{r['domain']}/{r['name']}` ({r['repo']}){extra}")
         L.append("")
     lic = [r for r in vendored if r.get("license_change")]
-    if lic and not any(r["status"] == "actualizable" for r in lic):
-        L += ["## Cambios de licencia", ""] + [f"- `{r['domain']}/{r['name']}`: {r['license_change']}" for r in lic] + [""]
-    bad_links = [l for l in links if l["status"] in ("archivado", "parado", "inaccesible")]
+    if lic and not any(r["status"] == "updatable" for r in lic):
+        L += ["## License changes", ""] + [f"- `{r['domain']}/{r['name']}`: {r['license_change']}" for r in lic] + [""]
+    bad_links = [l for l in links if l["status"] in ("archived", "stale", "unreachable")]
     if bad_links:
-        L += ["## Enlaces a revisar", ""]
-        L += [f"- `{l['domain']}/{l['name']}`: {l['status']}" + (f" ({l.get('pushed_days_ago')} días sin push)" if l.get("pushed_days_ago") else "") for l in bad_links]
+        L += ["## Links to review", ""]
+        L += [f"- `{l['domain']}/{l['name']}`: {l['status']}" + (f" ({l.get('pushed_days_ago')} days without a push)" if l.get("pushed_days_ago") else "") for l in bad_links]
         L.append("")
-    L += ["## Uso por skill", ""]
+    L += ["## Usage by skill", ""]
     support = {e["name"] for e in catalog["skills"] if mode_of(e) == "support"}
     names = sorted({(r["domain"], r["name"]) for r in vendored if r["name"] not in support})
     for d, n in names:
         c = counts.get(n, 0)
-        L.append(f"- `{d}/{n}`: {c} lecturas" + (f", última {last[n][:10]}" if n in last else ""))
-    (out_dir / f"estado-{today}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(f"reviews/estado-{today}.md: {len(by_status['actualizable'])} actualizables, "
-          f"{len(by_status['archivado']) + len(by_status['ruta-borrada'])} a quitar o sustituir, "
-          f"{len(bad_links)} enlaces a revisar, uso {sum(counts.values())} lecturas en {window_days} días")
+        L.append(f"- `{d}/{n}`: {c} reads" + (f", last {last[n][:10]}" if n in last else ""))
+    (out_dir / f"status-{today}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(f"reviews/status-{today}.md: {len(by_status['updatable'])} updatable, "
+          f"{len(by_status['archived']) + len(by_status['path-deleted'])} to remove or replace, "
+          f"{len(bad_links)} links to review, usage {sum(counts.values())} reads over {window_days} days")
 
 
 if __name__ == "__main__":

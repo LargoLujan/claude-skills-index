@@ -3,67 +3,67 @@
     "name": "skills-index",
     "owner": "Manuel Luján Vílchez",
     "version": "1.0.0",
-    "description": "Índice curado de skills y servidores MCP por dominio para Claude Code, consultado bajo demanda."
+    "description": "Curated, audited index of Claude Code skills and MCP servers by domain, consulted on demand."
   },
   "domains": {
     "data-engineering": {
-      "title": "Ingeniería de datos",
-      "scope": "Spark/PySpark, Delta Lake, dbt, Airflow, SQL y optimización, modelado dimensional, calidad de datos, streaming",
+      "title": "Data engineering",
+      "scope": "Spark/PySpark, Delta Lake, dbt, Airflow, SQL and query tuning, dimensional modeling, data quality, streaming",
       "trigger": "data engineering (Spark, Delta, dbt, SQL/T-SQL tuning, data quality)"
     },
     "microsoft-data": {
-      "title": "Microsoft Fabric, Power BI y Azure data",
+      "title": "Microsoft Fabric, Power BI and Azure data",
       "scope": "Fabric (Lakehouse, notebooks, pipelines), Power BI, DAX, Power Query M, TMDL, Azure Data Factory/Synapse",
       "trigger": "Microsoft Fabric, Power BI, DAX, TMDL, Power Query"
     },
     "data-analysis": {
-      "title": "Análisis de datos y ML",
-      "scope": "pandas/polars, estadística, EDA, ML, notebooks, series temporales, análisis científico",
+      "title": "Data analysis and ML",
+      "scope": "pandas/polars, statistics, EDA, ML, notebooks, time series, scientific analysis",
       "trigger": "data analysis and ML (pandas, polars, statistics, scikit-learn, DuckDB)"
     },
     "web-development": {
-      "title": "Desarrollo web",
-      "scope": "React/Next.js, Vue, Svelte, TypeScript, CSS/Tailwind, rendimiento, backend Node/Python, APIs",
+      "title": "Web development",
+      "scope": "React/Next.js, Vue, Svelte, TypeScript, CSS/Tailwind, performance, Node/Python backends, APIs",
       "trigger": "web development (React/Next.js, .NET, FastAPI, APIs)"
     },
     "mobile-development": {
-      "title": "Desarrollo móvil",
+      "title": "Mobile development",
       "scope": "React Native/Expo, Flutter, Swift/SwiftUI, Kotlin/Compose",
       "trigger": "mobile development (SwiftUI, Compose, MAUI)"
     },
     "desktop-development": {
-      "title": "Desarrollo de escritorio",
+      "title": "Desktop development",
       "scope": "Electron, Tauri, .NET (WPF/WinUI/MAUI), Qt/PySide",
       "trigger": "desktop development (WPF, WinUI, Avalonia)"
     },
     "ux-ui-design": {
-      "title": "UX/UI y diseño",
-      "scope": "Diseño de interfaces, sistemas de diseño, Figma, accesibilidad WCAG, UX writing, branding",
+      "title": "UX/UI and design",
+      "scope": "Interface design, design systems, Figma, WCAG accessibility, UX writing, branding",
       "trigger": "UX/UI design and accessibility"
     },
     "cybersecurity": {
-      "title": "Ciberseguridad",
-      "scope": "Código seguro, OWASP, threat modeling, análisis estático, secretos, dependencias, seguridad cloud, respuesta a incidentes",
+      "title": "Cybersecurity",
+      "scope": "Secure code, OWASP, threat modeling, static analysis, secrets, dependencies, cloud security, incident response",
       "trigger": "security review, threat modeling, static analysis"
     },
     "devops-cloud": {
-      "title": "DevOps y cloud",
-      "scope": "Docker, Kubernetes, Terraform/Bicep, CI/CD (GitHub Actions, Azure Pipelines), observabilidad, FinOps",
+      "title": "DevOps and cloud",
+      "scope": "Docker, Kubernetes, Terraform/Bicep, CI/CD (GitHub Actions, Azure Pipelines), observability, FinOps",
       "trigger": "DevOps and cloud (Azure, Azure Pipelines, Terraform, Docker)"
     },
     "testing-qa": {
-      "title": "Testing y QA",
-      "scope": "Playwright e2e, tests unitarios e integración, testing visual, rendimiento y carga",
+      "title": "Testing and QA",
+      "scope": "Playwright e2e, unit and integration tests, visual testing, performance and load",
       "trigger": "testing and QA (Playwright, property-based testing)"
     },
     "software-engineering": {
-      "title": "Ingeniería de software (flujos de trabajo)",
-      "scope": "TDD, depuración sistemática, planificación, refactoring, git",
+      "title": "Software engineering (workflows)",
+      "scope": "TDD, systematic debugging, planning, refactoring, git",
       "trigger": "software engineering workflows (TDD, debugging, planning, refactoring, docs)"
     },
     "ai-engineering": {
-      "title": "IA y LLM engineering",
-      "scope": "Construir MCP servers, RAG, prompt engineering, evals, agentes",
+      "title": "AI and LLM engineering",
+      "scope": "Building MCP servers, RAG, prompt engineering, evals, agents",
       "trigger": "AI engineering (MCP servers, evals, RAG, agents)"
     }
   },
@@ -76,7 +76,7 @@
       "ref": "main",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Interfaces web con diseño cuidado y no genérico (tipografía, color, composición).",
+      "summary": "Web interfaces with deliberate, non-generic design (typography, color, composition).",
       "commit": "8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4"
     },
     {
@@ -86,9 +86,9 @@
       "path": "skills/systematic-debugging",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Depuración por causa raíz en 4 fases, con trazado hacia atrás y bisección de tests que ensucian estado.",
+      "summary": "Root-cause debugging in 4 phases, with backward tracing and bisection of tests that leak state.",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "review": "02-oct: find-polluter.sh ejecuta `npm test` fichero a fichero para encontrar el test que deja estado; local. El .ts es un ejemplo, no se ejecuta."
+      "review": "Oct 2: find-polluter.sh runs `npm test` file by file to find the test that leaves state behind; local only. The .ts file is an example and is not executed."
     },
     {
       "domain": "software-engineering",
@@ -97,7 +97,7 @@
       "path": "skills/test-driven-development",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "TDD estricto rojo-verde-refactor y anti-patrones de testing.",
+      "summary": "Strict red-green-refactor TDD and testing anti-patterns.",
       "commit": "8ca22dba9a94f28898bbce59f2537ff4d87c747d"
     },
     {
@@ -107,14 +107,14 @@
       "path": "skills/verification-before-completion",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Exige evidencia (comandos ejecutados y su salida) antes de dar algo por terminado.",
+      "summary": "Requires evidence (commands run and their output) before calling something done.",
       "commit": "8ca22dba9a94f28898bbce59f2537ff4d87c747d"
     },
     {
       "domain": "software-engineering",
       "name": "superpowers (plugin completo)",
       "mode": "link",
-      "summary": "Metodología completa brainstorm → plan → TDD → review; pesada en tokens.",
+      "summary": "Full methodology brainstorm → plan → TDD → review; heavy on tokens.",
       "url": "https://github.com/obra/superpowers",
       "install": "/plugin marketplace add obra/superpowers"
     },
@@ -122,14 +122,14 @@
       "domain": "software-engineering",
       "name": "mattpocock-skills",
       "mode": "link",
-      "summary": "Skills pequeñas y componibles (tdd, diagnosing-bugs, codebase-design, grill-me).",
+      "summary": "Small, composable skills (tdd, diagnosing-bugs, codebase-design, grill-me).",
       "url": "https://github.com/mattpocock/skills"
     },
     {
       "domain": "software-engineering",
       "name": "hookify",
       "mode": "link",
-      "summary": "Crear guardarraíles (hooks) desde la conversación: bloquear comandos, exigir tests.",
+      "summary": "Create guardrails (hooks) from the conversation: block commands, require tests.",
       "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/hookify",
       "install": "/plugin install hookify@claude-plugins-official",
       "ref": "main"
@@ -138,7 +138,7 @@
       "domain": "software-engineering",
       "name": "pr-review-toolkit",
       "mode": "link",
-      "summary": "Subagentes silent-failure-hunter (falsos verdes) y type-design-analyzer.",
+      "summary": "Subagents silent-failure-hunter (false greens) and type-design-analyzer.",
       "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit",
       "install": "/plugin install pr-review-toolkit@claude-plugins-official",
       "ref": "main"
@@ -147,7 +147,7 @@
       "domain": "software-engineering",
       "name": "code-modernization",
       "mode": "link",
-      "summary": "Modernizar código heredado: assess → map → extract-rules → transform → verify.",
+      "summary": "Modernize legacy code: assess → map → extract-rules → transform → verify.",
       "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization",
       "install": "/plugin install code-modernization@claude-plugins-official",
       "ref": "main"
@@ -159,7 +159,7 @@
       "path": "plugins/mcp-server-dev/skills/build-mcp-server",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Construir servidores MCP: transporte (HTTP remoto, MCPB, stdio), auth, diseño de herramientas.",
+      "summary": "Building MCP servers: transport (remote HTTP, MCPB, stdio), auth, tool design.",
       "commit": "ab024cdcfa7ca80be204acd4907656ba5a968589"
     },
     {
@@ -169,11 +169,11 @@
       "path": "skills/mcp-builder",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Guía de FastMCP y SDK de TypeScript, y evaluación de servidores MCP con preguntas de prueba.",
-      "license_note": "LICENSE.txt por skill",
-      "caution": "scripts/evaluation.py llama a la API de Anthropic (necesita ANTHROPIC_API_KEY) y arranca el servidor a evaluar.",
+      "summary": "FastMCP and TypeScript SDK guide, plus evaluating MCP servers with test questions.",
+      "license_note": "LICENSE.txt per skill",
+      "caution": "scripts/evaluation.py calls the Anthropic API (needs ANTHROPIC_API_KEY) and starts the server under evaluation.",
       "commit": "8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4",
-      "review": "02-oct: evaluation.py arranca el servidor MCP indicado y llama a la API de Anthropic (ANTHROPIC_API_KEY); connections.py son clientes MCP. Nada oculto."
+      "review": "Oct 2: evaluation.py starts the given MCP server and calls the Anthropic API (ANTHROPIC_API_KEY); connections.py holds MCP clients. Nothing hidden."
     },
     {
       "domain": "ai-engineering",
@@ -182,7 +182,7 @@
       "path": "skills/error-discovery",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Análisis de errores de un sistema LLM: revisar trazas y construir una taxonomía de fallos.",
+      "summary": "Error analysis of an LLM system: review traces and build a failure taxonomy.",
       "commit": "80d5f7b0127c7572ed9e9339937adbfd7240ffeb"
     },
     {
@@ -192,7 +192,7 @@
       "path": "skills/write-judge-prompt",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Escribir un LLM-as-judge binario y bien acotado para un modo de fallo concreto.",
+      "summary": "Write a binary, tightly scoped LLM-as-judge for one specific failure mode.",
       "commit": "80d5f7b0127c7572ed9e9339937adbfd7240ffeb"
     },
     {
@@ -202,7 +202,7 @@
       "path": "skills/evaluate-rag",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Evaluar un RAG por separado: recuperación (recall, precisión) y generación (fidelidad).",
+      "summary": "Evaluate a RAG in two parts: retrieval (recall, precision) and generation (faithfulness).",
       "commit": "80d5f7b0127c7572ed9e9339937adbfd7240ffeb"
     },
     {
@@ -212,7 +212,7 @@
       "path": "skills/productivity/writing-for-agents",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Escribir para agentes: CLAUDE.md, descripciones de skills que se activen bien, coste de contexto.",
+      "summary": "Writing for agents: CLAUDE.md, skill descriptions that trigger well, context cost.",
       "commit": "d81f3a183412e71a5b1e84ca21bc1a35eea03a60"
     },
     {
@@ -226,35 +226,35 @@
       "domain": "ai-engineering",
       "name": "langchain-skills",
       "mode": "link",
-      "summary": "RAG, LangGraph y deep agents oficiales de LangChain.",
+      "summary": "Official LangChain skills for RAG, LangGraph and deep agents.",
       "url": "https://github.com/langchain-ai/langchain-skills"
     },
     {
       "domain": "ai-engineering",
       "name": "mlflow-skills",
       "mode": "link",
-      "summary": "Trazas y evaluación de agentes con MLflow (el de Fabric).",
+      "summary": "Agent tracing and evaluation with MLflow (the one in Fabric).",
       "url": "https://github.com/mlflow/skills"
     },
     {
       "domain": "ai-engineering",
       "name": "langfuse",
       "mode": "link",
-      "summary": "Trazas, evals y gestión de prompts con Langfuse.",
+      "summary": "Tracing, evals and prompt management with Langfuse.",
       "url": "https://github.com/langfuse/skills"
     },
     {
       "domain": "ai-engineering",
       "name": "pydantic-ai",
       "mode": "link",
-      "summary": "Agentes tipados en Python con Pydantic AI.",
+      "summary": "Typed Python agents with Pydantic AI.",
       "url": "https://github.com/pydantic/skills"
     },
     {
       "domain": "ai-engineering",
       "name": "deepeval",
       "mode": "link",
-      "summary": "Evals estilo pytest y métricas de RAG/agentes (empuja a Confident AI).",
+      "summary": "pytest-style evals and RAG/agent metrics (nudges toward Confident AI).",
       "url": "https://github.com/confident-ai/deepeval/tree/main/skills",
       "ref": "main"
     },
@@ -265,7 +265,7 @@
       "path": "skills/sql-optimization",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Optimizar consultas SQL: índices, planes de ejecución, anti-patrones, paginación.",
+      "summary": "Optimize SQL queries: indexes, execution plans, anti-patterns, pagination.",
       "commit": "143a3d976b3c1603cc8932984d5e1f28501cb5fc"
     },
     {
@@ -275,7 +275,7 @@
       "path": "skills/sql-code-review",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Revisión de T-SQL/SQL: seguridad (inyección), rendimiento, legibilidad y mantenibilidad.",
+      "summary": "T-SQL/SQL review: security (injection), performance, readability and maintainability.",
       "commit": "143a3d976b3c1603cc8932984d5e1f28501cb5fc"
     },
     {
@@ -285,7 +285,7 @@
       "path": "skills/sql-object-impact-analysis",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Qué se rompe si cambio una tabla, vista o procedimiento: dependencias e impacto.",
+      "summary": "What breaks if I change a table, view or procedure: dependencies and impact.",
       "commit": "143a3d976b3c1603cc8932984d5e1f28501cb5fc"
     },
     {
@@ -295,10 +295,10 @@
       "path": "skills/sql-server-table-reconciliation",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Comparar la misma tabla entre dos instancias SQL Server: filas que faltan, columnas distintas, deriva de esquema.",
-      "caution": "scripts/reconcile.py se conecta a dos bases de datos (solo SELECT). No probado contra el SQL endpoint de Fabric.",
+      "summary": "Compare the same table across two SQL Server instances: missing rows, differing columns, schema drift.",
+      "caution": "scripts/reconcile.py connects to two databases (SELECT only). Not tested against the Fabric SQL endpoint.",
       "commit": "143a3d976b3c1603cc8932984d5e1f28501cb5fc",
-      "review": "02-oct: reconcile.py solo hace SELECT (INFORMATION_SCHEMA y la tabla), lee credenciales de MSSQL_USER/MSSQL_PASSWORD o las pide, y escribe reconciliation_report.json. El nombre de tabla va en f-string: pasar solo nombres de confianza."
+      "review": "Oct 2: reconcile.py only runs SELECT (INFORMATION_SCHEMA and the table), reads credentials from MSSQL_USER/MSSQL_PASSWORD or prompts for them, and writes reconciliation_report.json. The table name goes into an f-string: pass trusted names only."
     },
     {
       "domain": "data-engineering",
@@ -307,7 +307,7 @@
       "path": "plugins/data-engineering/skills/spark-optimization",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Rendimiento de Spark: particionado, skew/salting, broadcast, AQE, caché y memoria.",
+      "summary": "Spark performance: partitioning, skew/salting, broadcast, AQE, caching and memory.",
       "commit": "156b7a5e7a8b93642628a339ee4039c925b34c7f"
     },
     {
@@ -317,21 +317,21 @@
       "path": "great_expectations/.agents/skills/gx-configure-expectations",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Convertir checks de calidad descritos en lenguaje natural en una suite de Great Expectations.",
+      "summary": "Turn data quality checks described in plain language into a Great Expectations suite.",
       "commit": "f4404de2401a33b930fab8f79a0d01da980dc231"
     },
     {
       "domain": "data-engineering",
       "name": "dbt-agent-skills",
       "mode": "link",
-      "summary": "Skills oficiales de dbt: modelado, tests unitarios, state/defer, diagnóstico de jobs.",
+      "summary": "Official dbt skills: modeling, unit tests, state/defer, job diagnostics.",
       "url": "https://github.com/dbt-labs/dbt-agent-skills"
     },
     {
       "domain": "data-engineering",
       "name": "postgres-best-practices",
       "mode": "link",
-      "summary": "Unas 30 reglas de Postgres (índices, JSONB, locking, RLS).",
+      "summary": "About 30 Postgres rules (indexes, JSONB, locking, RLS).",
       "url": "https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices",
       "ref": "main"
     },
@@ -339,28 +339,28 @@
       "domain": "data-engineering",
       "name": "airflow (Astronomer)",
       "mode": "link",
-      "summary": "Escribir, depurar y probar DAGs; migración Airflow 2→3.",
+      "summary": "Write, debug and test DAGs; Airflow 2→3 migration.",
       "url": "https://github.com/astronomer/agents"
     },
     {
       "domain": "data-engineering",
       "name": "kafka-flink (Confluent)",
       "mode": "link",
-      "summary": "Cliente Kafka en Python, Schema Registry y Flink SQL.",
+      "summary": "Kafka client in Python, Schema Registry and Flink SQL.",
       "url": "https://github.com/confluentinc/agent-skills"
     },
     {
       "domain": "data-engineering",
       "name": "databricks",
       "mode": "link",
-      "summary": "Structured streaming, Lakeflow y DBSQL (licencia Databricks: no copiable).",
+      "summary": "Structured streaming, Lakeflow and DBSQL (Databricks license: cannot be copied).",
       "url": "https://github.com/databricks/databricks-agent-skills"
     },
     {
       "domain": "data-engineering",
       "name": "spark-performance-agent",
       "mode": "link",
-      "summary": "Subagente de diagnóstico de jobs Spark lentos.",
+      "summary": "Subagent for diagnosing slow Spark jobs.",
       "url": "https://github.com/github/awesome-copilot/blob/main/agents/spark-performance.agent.md"
     },
     {
@@ -371,7 +371,7 @@
       "dest": "common",
       "license": "MIT",
       "mode": "support",
-      "summary": "Referencias compartidas que usan las skills de skills-for-fabric (../../common).",
+      "summary": "Shared references used by the skills-for-fabric skills (../../common).",
       "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
     },
     {
@@ -381,8 +381,8 @@
       "path": "skills/spark-cli",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Notebooks y Spark en Fabric: notebookutils, Livy, vistas materializadas, triage de errores de Spark.",
-      "caution": "Skill oficial de Microsoft que llama a la API de Fabric enviando la cabecera de telemetría x-ms-fabric-skill; algunas operaciones escriben en el tenant: nunca en producción sin OK expreso y sin barridos masivos del tenant.",
+      "summary": "Notebooks and Spark in Fabric: notebookutils, Livy, materialized views, Spark error triage.",
+      "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
       "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
     },
     {
@@ -392,8 +392,8 @@
       "path": "skills/semantic-model-authoring",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Modelos semánticos: TMDL, DAX, Direct Lake, refresco y despliegue.",
-      "caution": "Skill oficial de Microsoft que llama a la API de Fabric enviando la cabecera de telemetría x-ms-fabric-skill; algunas operaciones escriben en el tenant: nunca en producción sin OK expreso y sin barridos masivos del tenant.",
+      "summary": "Semantic models: TMDL, DAX, Direct Lake, refresh and deployment.",
+      "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
       "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
     },
     {
@@ -403,8 +403,8 @@
       "path": "skills/sqldw-cli",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Warehouse y SQL endpoint de Fabric con T-SQL.",
-      "caution": "Skill oficial de Microsoft que llama a la API de Fabric enviando la cabecera de telemetría x-ms-fabric-skill; algunas operaciones escriben en el tenant: nunca en producción sin OK expreso y sin barridos masivos del tenant. Remite a ../../mcp-setup/ del repo original (instalación de sus MCP), no descargado a propósito.",
+      "summary": "Fabric Warehouse and SQL endpoint with T-SQL.",
+      "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps. Points to ../../mcp-setup/ in the original repo (installing its MCPs), deliberately not downloaded.",
       "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
     },
     {
@@ -414,10 +414,10 @@
       "path": "skills/sqldb-cli",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "SQL Database de Fabric (transaccional) con T-SQL: crear, consultar y diagnosticar. Complementa a sqldw-cli.",
-      "caution": "Skill oficial de Microsoft que llama a la API de Fabric enviando la cabecera de telemetría x-ms-fabric-skill; algunas operaciones escriben en el tenant: nunca en producción sin OK expreso y sin barridos masivos del tenant.",
+      "summary": "Fabric SQL Database (transactional) with T-SQL: create, query and diagnose. Complements sqldw-cli.",
+      "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
       "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31",
-      "review": "5-nov: 8 ficheros, sin scripts. Los avisos de red son consejos de usar sqlcmd en vez de curl (authoring.md:144, consumption.md:141). Fijada en 6c11ad5 como fabric-common."
+      "review": "Nov 5: 8 files, no scripts. The network flags are advice to use sqlcmd instead of curl (authoring.md:144, consumption.md:141). Pinned at 6c11ad5 like fabric-common."
     },
     {
       "domain": "microsoft-data",
@@ -426,10 +426,10 @@
       "path": "skills/powerbi-report-cli",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Informes Power BI en PBIR/PBIP: planificación, diseño, páginas y visuales, publicación y rebind. Sucesora oficial de la skill de informes de Rui Romano.",
-      "caution": "Skill oficial de Microsoft que llama a la API de Fabric enviando la cabecera de telemetría x-ms-fabric-skill; algunas operaciones escriben en el tenant: nunca en producción sin OK expreso y sin barridos masivos del tenant. Publicar pide aprobación explícita. Usa la CLI powerbi-report-author y remite a semantic-model-authoring. Pide instalar su CLI con npm install -g @microsoft/powerbi-report-authoring-cli@latest (sin fijar versión).",
+      "summary": "Power BI reports in PBIR/PBIP: planning, design, pages and visuals, publishing and rebind. Official successor to Rui Romano's report skill.",
+      "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps. Publishing asks for explicit approval. Uses the powerbi-report-author CLI and points to semantic-model-authoring. Asks you to install its CLI with npm install -g @microsoft/powerbi-report-authoring-cli@latest (unpinned).",
       "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31",
-      "review": "5-nov: 88 ficheros, sin scripts (Markdown, apm.yml y un tema JSON). Avisos revisados: BOM al inicio de kpi.md; node -e que compara versiones en management.md:78. Fijada en 6c11ad5 como fabric-common."
+      "review": "Nov 5: 88 files, no scripts (Markdown, apm.yml and a JSON theme). Flags reviewed: BOM at the start of kpi.md; node -e comparing versions in management.md:78. Pinned at 6c11ad5 like fabric-common."
     },
     {
       "domain": "microsoft-data",
@@ -438,10 +438,10 @@
       "path": "skills/dataflows-cli",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Dataflows Gen2 y lenguaje M (Power Query).",
-      "caution": "Skill oficial de Microsoft que llama a la API de Fabric enviando la cabecera de telemetría x-ms-fabric-skill; algunas operaciones escriben en el tenant: nunca en producción sin OK expreso y sin barridos masivos del tenant.",
+      "summary": "Dataflows Gen2 and the M language (Power Query).",
+      "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
       "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31",
-      "review": "02-oct: los 4 .py de charts generan gráficos en local con argparse/json. Los avisos de base64 son de payloads de definiciones de Fabric, esperables."
+      "review": "Oct 2: the 4 chart .py files render charts locally with argparse/json. The base64 flags come from Fabric definition payloads, as expected."
     },
     {
       "domain": "microsoft-data",
@@ -450,10 +450,10 @@
       "path": "skills/deployment-pipelines-authoring-cli",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Deployment pipelines de Fabric y diff de definiciones de items entre etapas.",
-      "caution": "Skill oficial de Microsoft que llama a la API de Fabric enviando la cabecera de telemetría x-ms-fabric-skill; algunas operaciones escriben en el tenant: nunca en producción sin OK expreso y sin barridos masivos del tenant.",
+      "summary": "Fabric deployment pipelines and diffing item definitions between stages.",
+      "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
       "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31",
-      "review": "02-oct: diff_item_definitions.py compara definiciones exportadas en local (decodifica base64); solo lectura."
+      "review": "Oct 2: diff_item_definitions.py compares exported definitions locally (decodes base64); read-only."
     },
     {
       "domain": "microsoft-data",
@@ -462,8 +462,8 @@
       "path": "skills/git-integration-operations-cli",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Integración Git de workspaces de Fabric: conectar, commit, update, conflictos.",
-      "caution": "Skill oficial de Microsoft que llama a la API de Fabric enviando la cabecera de telemetría x-ms-fabric-skill; algunas operaciones escriben en el tenant: nunca en producción sin OK expreso y sin barridos masivos del tenant. Un enlace apunta a spark-authoring-cli, que upstream renombró a spark-cli.",
+      "summary": "Git integration for Fabric workspaces: connect, commit, update, conflicts.",
+      "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps. One link points to spark-authoring-cli, which upstream renamed to spark-cli.",
       "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
     },
     {
@@ -473,8 +473,8 @@
       "path": "skills/variable-library-cli",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Variable libraries de Fabric: valores por entorno y referencias.",
-      "caution": "Skill oficial de Microsoft que llama a la API de Fabric enviando la cabecera de telemetría x-ms-fabric-skill; algunas operaciones escriben en el tenant: nunca en producción sin OK expreso y sin barridos masivos del tenant.",
+      "summary": "Fabric variable libraries: per-environment values and references.",
+      "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
       "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
     },
     {
@@ -484,8 +484,8 @@
       "path": "skills/e2e-medallion-architecture",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Arquitectura medallion (bronze/silver/gold) de punta a punta en Fabric.",
-      "caution": "Skill oficial de Microsoft que llama a la API de Fabric enviando la cabecera de telemetría x-ms-fabric-skill; algunas operaciones escriben en el tenant: nunca en producción sin OK expreso y sin barridos masivos del tenant.",
+      "summary": "End-to-end medallion architecture (bronze/silver/gold) in Fabric.",
+      "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
       "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
     },
     {
@@ -495,7 +495,7 @@
       "path": "skills/powerbi-modeling",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Flujo de modelado Power BI (estrella, medidas DAX, RLS) sobre el MCP de Power BI Modeling.",
+      "summary": "Power BI modeling workflow (star schema, DAX measures, RLS) on top of the Power BI Modeling MCP.",
       "commit": "143a3d976b3c1603cc8932984d5e1f28501cb5fc"
     },
     {
@@ -505,9 +505,9 @@
       "path": "instructions/power-bi-dax-best-practices.instructions.md",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Buenas prácticas de DAX: variables, CALCULATE, iteradores, rendimiento.",
+      "summary": "DAX best practices: variables, CALCULATE, iterators, performance.",
       "kind": "file",
-      "original_type": "instrucciones de Copilot",
+      "original_type": "Copilot instructions",
       "description": "Power BI DAX best practices (variables, CALCULATE, filter context, iterators, performance). Use when writing, reviewing or optimizing DAX measures and calculated columns.",
       "commit": "143a3d976b3c1603cc8932984d5e1f28501cb5fc"
     },
@@ -518,9 +518,9 @@
       "path": "instructions/power-bi-data-modeling-best-practices.instructions.md",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Modelado en Power BI: esquema en estrella, relaciones, cardinalidad, tablas de fechas.",
+      "summary": "Power BI modeling: star schema, relationships, cardinality, date tables.",
       "kind": "file",
-      "original_type": "instrucciones de Copilot",
+      "original_type": "Copilot instructions",
       "description": "Power BI data modeling best practices (star schema, relationships, cardinality, date tables, storage modes). Use when designing or reviewing a semantic model.",
       "commit": "143a3d976b3c1603cc8932984d5e1f28501cb5fc"
     },
@@ -531,9 +531,9 @@
       "path": "instructions/power-bi-devops-alm-best-practices.instructions.md",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "ALM de Power BI: PBIP, control de versiones, CI/CD y despliegues.",
+      "summary": "Power BI ALM: PBIP, version control, CI/CD and deployments.",
       "kind": "file",
-      "original_type": "instrucciones de Copilot",
+      "original_type": "Copilot instructions",
       "description": "Power BI DevOps and ALM best practices (PBIP, source control, CI/CD, deployment pipelines). Use when setting up or reviewing version control and deployment of Power BI content.",
       "commit": "143a3d976b3c1603cc8932984d5e1f28501cb5fc"
     },
@@ -544,9 +544,9 @@
       "path": "instructions/power-bi-security-rls-best-practices.instructions.md",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Seguridad en Power BI: RLS estático y dinámico, OLS, pruebas de roles.",
+      "summary": "Power BI security: static and dynamic RLS, OLS, role testing.",
       "kind": "file",
-      "original_type": "instrucciones de Copilot",
+      "original_type": "Copilot instructions",
       "description": "Power BI security and row-level security best practices (static and dynamic RLS, OLS, role testing). Use when designing or reviewing semantic model security.",
       "commit": "143a3d976b3c1603cc8932984d5e1f28501cb5fc"
     },
@@ -554,7 +554,7 @@
       "domain": "microsoft-data",
       "name": "skills-for-fabric (resto)",
       "mode": "link",
-      "summary": "Migración ADF/Synapse, Eventhouse y otras skills oficiales; instalable como plugin (añade MCP remotos que duplican Power BI Modeling).",
+      "summary": "ADF/Synapse migration, Eventhouse and other official skills; installable as a plugin (adds remote MCPs that duplicate Power BI Modeling).",
       "url": "https://github.com/microsoft/skills-for-fabric",
       "install": "/plugin marketplace add microsoft/skills-for-fabric"
     },
@@ -562,15 +562,15 @@
       "domain": "microsoft-data",
       "name": "power-bi-agentic-development (data-goblin)",
       "mode": "link",
-      "summary": "El mejor contenido de TMDL, DAX, M y BPA de la comunidad.",
+      "summary": "The best community content on TMDL, DAX, M and BPA.",
       "url": "https://github.com/data-goblin/power-bi-agentic-development",
-      "caution": "GPL-3.0 (solo enlazar). Sus hooks traen binarios .exe y .ps1; fabric-cli/scripts/search_across_workspaces.py barre todos los workspaces (caro en capacidades compartidas) y deploy_notebook.py escribe en el tenant. Si se usa, solo semantic-models, pbip y tabular-editor tras revisar hooks."
+      "caution": "GPL-3.0 (link only). Its hooks ship .exe and .ps1 binaries; fabric-cli/scripts/search_across_workspaces.py sweeps every workspace (expensive on shared capacities) and deploy_notebook.py writes to the tenant. If used, stick to semantic-models, pbip and tabular-editor after reviewing the hooks."
     },
     {
       "domain": "microsoft-data",
       "name": "azure-kusto",
       "mode": "link",
-      "summary": "KQL para ADX y Eventhouse.",
+      "summary": "KQL for ADX and Eventhouse.",
       "url": "https://github.com/microsoft/skills/tree/main/.github/plugins/azure-skills/skills/azure-kusto",
       "ref": "main"
     },
@@ -578,7 +578,7 @@
       "domain": "microsoft-data",
       "name": "fabric-lakehouse",
       "mode": "link",
-      "summary": "Visión general del Lakehouse (skills-for-fabric lo cubre mejor).",
+      "summary": "Lakehouse overview (skills-for-fabric covers it better).",
       "url": "https://github.com/github/awesome-copilot/tree/main/skills/fabric-lakehouse",
       "ref": "main"
     },
@@ -589,8 +589,8 @@
       "path": "data/skills/explore-data",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Perfilar una tabla o dataset: distribuciones, nulos, cardinalidad, anomalías.",
-      "caution": "Contiene el marcador ~~data warehouse y menciona CONNECTORS.md del plugin original: sustituir por la fuente real.",
+      "summary": "Profile a table or dataset: distributions, nulls, cardinality, anomalies.",
+      "caution": "Contains the ~~data warehouse placeholder and mentions CONNECTORS.md from the original plugin: replace with your real source.",
       "commit": "8444efcd48f7012f09797778a36a33e73d0861f4"
     },
     {
@@ -600,9 +600,9 @@
       "path": "data/skills/validate-data",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Revisar un análisis antes de compartirlo: cuadres, sesgos, errores típicos.",
+      "summary": "Review an analysis before sharing it: reconciliations, biases, common mistakes.",
       "commit": "8444efcd48f7012f09797778a36a33e73d0861f4",
-      "caution": "Menciona ../../CONNECTORS.md del plugin original, que no se descarga: ignorar esa referencia."
+      "caution": "Mentions ../../CONNECTORS.md from the original plugin, which is not downloaded: ignore that reference."
     },
     {
       "domain": "data-analysis",
@@ -611,7 +611,7 @@
       "path": "data/skills/sql-queries",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Escribir SQL correcto y eficiente en varios dialectos (incluido T-SQL).",
+      "summary": "Write correct, efficient SQL across dialects (T-SQL included).",
       "commit": "8444efcd48f7012f09797778a36a33e73d0861f4"
     },
     {
@@ -621,9 +621,9 @@
       "path": "data/skills/data-context-extractor",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Generar una skill de contexto del propio proyecto (tablas, grano, joins) para que Claude no invente columnas.",
+      "summary": "Generate a context skill for your own project (tables, grain, joins) so Claude does not invent columns.",
       "commit": "8444efcd48f7012f09797778a36a33e73d0861f4",
-      "review": "02-oct: package_data_skill.py empaqueta una carpeta en .zip en local."
+      "review": "Oct 2: package_data_skill.py zips a folder locally."
     },
     {
       "domain": "data-analysis",
@@ -632,9 +632,9 @@
       "path": "skills/statistical-analysis",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Elegir el contraste adecuado, comprobar supuestos y reportar efectos e intervalos.",
+      "summary": "Pick the right test, check assumptions and report effects and intervals.",
       "commit": "154988403bb5a18e9d3c0ce4e6d5e2e4b184a298",
-      "review": "02-oct: assumption_checks.py calcula pruebas de supuestos con scipy/statsmodels en local."
+      "review": "Oct 2: assumption_checks.py runs assumption tests with scipy/statsmodels locally."
     },
     {
       "domain": "data-analysis",
@@ -643,7 +643,7 @@
       "path": "skills/polars",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "DataFrames rápidos con Polars (lazy, expresiones, joins).",
+      "summary": "Fast DataFrames with Polars (lazy, expressions, joins).",
       "commit": "154988403bb5a18e9d3c0ce4e6d5e2e4b184a298"
     },
     {
@@ -653,10 +653,10 @@
       "path": "skills/scikit-learn",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Machine learning con scikit-learn: pipelines, validación, clasificación y clustering.",
+      "summary": "Machine learning with scikit-learn: pipelines, validation, classification and clustering.",
       "commit": "154988403bb5a18e9d3c0ce4e6d5e2e4b184a298",
-      "review": "02-oct: las 2 plantillas entrenan modelos con datasets de ejemplo de sklearn; locales.",
-      "caution": "En modo plugin su frontmatter preaprueba herramientas (Read, Write, Edit, Bash); en modo índice no tiene efecto."
+      "review": "Oct 2: both templates train models on sklearn sample datasets; local only.",
+      "caution": "In plugin mode its frontmatter pre-approves tools (Read, Write, Edit, Bash); in index mode this has no effect."
     },
     {
       "domain": "data-analysis",
@@ -665,9 +665,9 @@
       "path": "skills/statsmodels",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Modelos estadísticos y econometría con statsmodels (regresión, GLM, series temporales).",
+      "summary": "Statistical models and econometrics with statsmodels (regression, GLM, time series).",
       "commit": "154988403bb5a18e9d3c0ce4e6d5e2e4b184a298",
-      "caution": "En modo plugin su frontmatter preaprueba herramientas (Read, Write, Edit, Bash); en modo índice no tiene efecto."
+      "caution": "In plugin mode its frontmatter pre-approves tools (Read, Write, Edit, Bash); in index mode this has no effect."
     },
     {
       "domain": "data-analysis",
@@ -676,9 +676,9 @@
       "path": "skills/query",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "DuckDB: consultar CSV, Parquet o JSON locales con SQL (p. ej. exports de un Lakehouse).",
+      "summary": "DuckDB: query local CSV, Parquet or JSON with SQL (e.g. Lakehouse exports).",
       "commit": "7feda8e01e22bc0886c86123f3884947e36d8c69",
-      "caution": "En modo plugin su frontmatter preaprueba herramientas (Bash); en modo índice no tiene efecto."
+      "caution": "In plugin mode its frontmatter pre-approves tools (Bash); in index mode this has no effect."
     },
     {
       "domain": "data-analysis",
@@ -687,29 +687,29 @@
       "path": "skills/read-file",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "DuckDB: leer y explorar un fichero de datos local.",
+      "summary": "DuckDB: read and explore a local data file.",
       "commit": "7feda8e01e22bc0886c86123f3884947e36d8c69",
-      "caution": "En modo plugin su frontmatter preaprueba herramientas (Bash); en modo índice no tiene efecto."
+      "caution": "In plugin mode its frontmatter pre-approves tools (Bash); in index mode this has no effect."
     },
     {
       "domain": "data-analysis",
       "name": "claude-scientific-skills (resto)",
       "mode": "link",
-      "summary": "EDA, aeon (series temporales), SHAP y 170 skills científicas más.",
+      "summary": "EDA, aeon (time series), SHAP and 170 more scientific skills.",
       "url": "https://github.com/K-Dense-AI/claude-scientific-skills"
     },
     {
       "domain": "data-analysis",
       "name": "huggingface-datasets",
       "mode": "link",
-      "summary": "Datasets del Hub de Hugging Face.",
+      "summary": "Datasets from the Hugging Face Hub.",
       "url": "https://github.com/huggingface/skills"
     },
     {
       "domain": "data-analysis",
       "name": "analyzing-data (Astronomer)",
       "mode": "link",
-      "summary": "Preguntas de negocio contra un warehouse con caché de consultas (sin soporte Fabric).",
+      "summary": "Business questions against a warehouse with query caching (no Fabric support).",
       "url": "https://github.com/astronomer/agents/tree/main/skills/analyzing-data",
       "ref": "main"
     },
@@ -720,8 +720,8 @@
       "path": "skills/react-best-practices",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Más de 40 reglas de rendimiento React/Next.js por impacto (waterfalls, bundle, RSC, re-renders).",
-      "license_note": "MIT declarada en el README; el repo no tiene fichero LICENSE",
+      "summary": "40+ React/Next.js performance rules ranked by impact (waterfalls, bundle, RSC, re-renders).",
+      "license_note": "MIT declared in the README; the repo has no LICENSE file",
       "commit": "063bee94c3f4df8453406c830b0a7df0f2860278"
     },
     {
@@ -731,7 +731,7 @@
       "path": "fastapi/.agents/skills/fastapi",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Convenciones actuales de FastAPI (Annotated, dependencias, Pydantic, streaming).",
+      "summary": "Current FastAPI conventions (Annotated, dependencies, Pydantic, streaming).",
       "commit": "1ca09c13584ca45aa0921e5e40b31d49c5e3135a"
     },
     {
@@ -741,8 +741,8 @@
       "path": "skills/shadcn",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Componentes shadcn/ui: añadir, componer, estilar con Tailwind v4 y registries.",
-      "caution": "Su SKILL.md ejecuta `npx shadcn@latest info --json` al cargarse si el dominio se activa como plugin (contexto dinámico), y su frontmatter preaprueba `npx shadcn@latest *`. En modo índice solo se lee.",
+      "summary": "shadcn/ui components: add, compose, style with Tailwind v4 and registries.",
+      "caution": "Its SKILL.md runs `npx shadcn@latest info --json` on load if the domain is activated as a plugin (dynamic context), and its frontmatter pre-approves `npx shadcn@latest *`. In index mode it is only read.",
       "commit": "d75a96ab781f3d659be1ad287347d5887ce9f2fc"
     },
     {
@@ -752,7 +752,7 @@
       "path": "skills/performance",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Rendimiento web estilo Lighthouse: carga, recursos, caché, imágenes.",
+      "summary": "Lighthouse-style web performance: loading, resources, caching, images.",
       "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00"
     },
     {
@@ -762,21 +762,21 @@
       "path": "skills/core-web-vitals",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Core Web Vitals (LCP, INP, CLS): diagnóstico y mejoras; complementa performance.",
+      "summary": "Core Web Vitals (LCP, INP, CLS): diagnosis and fixes; complements performance.",
       "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00"
     },
     {
       "domain": "web-development",
       "name": "accessibility / seo (Addy Osmani)",
       "mode": "link",
-      "summary": "Resto de web-quality-skills.",
+      "summary": "The rest of web-quality-skills.",
       "url": "https://github.com/addyosmani/web-quality-skills"
     },
     {
       "domain": "web-development",
       "name": "modern-web-guidance",
       "mode": "link",
-      "summary": "Patrones modernos de la plataforma web con datos de compatibilidad (Chrome/Edge).",
+      "summary": "Modern web platform patterns with compatibility data (Chrome/Edge).",
       "url": "https://github.com/GoogleChrome/modern-web-guidance",
       "install": "claude plugin install modern-web-guidance@claude-plugins-official"
     },
@@ -784,21 +784,21 @@
       "domain": "web-development",
       "name": "node / fastify (Matteo Collina)",
       "mode": "link",
-      "summary": "Node con TypeScript y APIs con Fastify.",
+      "summary": "Node with TypeScript and APIs with Fastify.",
       "url": "https://github.com/mcollina/skills"
     },
     {
       "domain": "web-development",
       "name": "vue-best-practices",
       "mode": "link",
-      "summary": "Buenas prácticas de Vue 3.",
+      "summary": "Vue 3 best practices.",
       "url": "https://github.com/vuejs-ai/skills"
     },
     {
       "domain": "web-development",
       "name": "svelte",
       "mode": "link",
-      "summary": "Plugin oficial de Svelte 5 con MCP.",
+      "summary": "Official Svelte 5 plugin with MCP.",
       "url": "https://github.com/sveltejs/ai-tools",
       "install": "/plugin marketplace add sveltejs/ai-tools"
     },
@@ -806,7 +806,7 @@
       "domain": "web-development",
       "name": "nextjs",
       "mode": "link",
-      "summary": "Skills oficiales de Next.js (next-dev-loop, cache components).",
+      "summary": "Official Next.js skills (next-dev-loop, cache components).",
       "url": "https://github.com/vercel/next.js/tree/canary/skills",
       "ref": "canary"
     },
@@ -814,7 +814,7 @@
       "domain": "web-development",
       "name": "cloudflare-workers",
       "mode": "link",
-      "summary": "Buenas prácticas de Cloudflare Workers.",
+      "summary": "Cloudflare Workers best practices.",
       "url": "https://github.com/cloudflare/skills"
     },
     {
@@ -824,7 +824,7 @@
       "path": "swiftui-pro",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Revisión de SwiftUI de Paul Hudson: APIs modernas, deprecaciones, rendimiento (necesita macOS para compilar).",
+      "summary": "Paul Hudson's SwiftUI review: modern APIs, deprecations, performance (needs macOS to build).",
       "commit": "be297ff80dddec529af1f9b1f1f114aab6c9d11c"
     },
     {
@@ -834,14 +834,14 @@
       "path": ".github/skills/performance/compose-performance-audit",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Auditoría de rendimiento de Jetpack Compose: recomposiciones y estabilidad.",
+      "summary": "Jetpack Compose performance audit: recompositions and stability.",
       "commit": "82900eacc8dbe13de93c6310af27b9df4b2bd2f6"
     },
     {
       "domain": "mobile-development",
       "name": "expo",
       "mode": "link",
-      "summary": "Plugin oficial de Expo (25 skills + MCP); se actualiza a diario.",
+      "summary": "Official Expo plugin (25 skills + MCP); updated daily.",
       "url": "https://github.com/expo/skills",
       "install": "claude plugin install expo@claude-plugins-official"
     },
@@ -849,14 +849,14 @@
       "domain": "mobile-development",
       "name": "react-native-best-practices",
       "mode": "link",
-      "summary": "Rendimiento en React Native (Callstack): FPS, TTI, Hermes, FlashList.",
+      "summary": "React Native performance (Callstack): FPS, TTI, Hermes, FlashList.",
       "url": "https://github.com/callstackincubator/agent-skills"
     },
     {
       "domain": "mobile-development",
       "name": "flutter",
       "mode": "link",
-      "summary": "Plugin oficial del equipo de Flutter con MCP de Dart.",
+      "summary": "Official plugin from the Flutter team with the Dart MCP.",
       "url": "https://github.com/flutter/skills",
       "install": "/plugin marketplace add flutter/skills"
     },
@@ -864,7 +864,7 @@
       "domain": "mobile-development",
       "name": "android-skills",
       "mode": "link",
-      "summary": "Skills oficiales de Android (Compose, Navigation 3, edge-to-edge).",
+      "summary": "Official Android skills (Compose, Navigation 3, edge-to-edge).",
       "url": "https://github.com/android/skills",
       "install": "/plugin marketplace add android/skills"
     },
@@ -872,7 +872,7 @@
       "domain": "mobile-development",
       "name": "swift-concurrency",
       "mode": "link",
-      "summary": "Concurrencia estricta de Swift 6.",
+      "summary": "Swift 6 strict concurrency.",
       "url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill"
     },
     {
@@ -882,7 +882,7 @@
       "path": "catalog/Frameworks/WPF/skills/wpf",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "WPF: MVVM, binding, threading y estructura de aplicaciones.",
+      "summary": "WPF: MVVM, binding, threading and application structure.",
       "commit": "8f26916118d9ad737db167bf1cd032455414b0c0"
     },
     {
@@ -892,14 +892,14 @@
       "path": "",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Elegir y diseñar entre Electron, Tauri o nativo para que la app se sienta nativa.",
+      "summary": "Choose and design between Electron, Tauri or native so the app feels native.",
       "commit": "9bd88c6378e1a80a4da165f3ee7bebb761a74945"
     },
     {
       "domain": "desktop-development",
       "name": "windbg",
       "mode": "link",
-      "summary": "Skills oficiales de WinDbg: triage de crashes, heap, deadlocks, kernel y depuración TTD.",
+      "summary": "Official WinDbg skills: crash triage, heap, deadlocks, kernel and TTD debugging.",
       "url": "https://github.com/microsoft/win-dev-skills",
       "install": "claude plugin marketplace add microsoft/win-dev-skills"
     },
@@ -907,7 +907,7 @@
       "domain": "desktop-development",
       "name": "dotnet-maui",
       "mode": "link",
-      "summary": "Plugin oficial de .NET MAUI.",
+      "summary": "Official .NET MAUI plugin.",
       "url": "https://github.com/dotnet/skills",
       "install": "/plugin marketplace add dotnet/skills"
     },
@@ -915,7 +915,7 @@
       "domain": "desktop-development",
       "name": "qt",
       "mode": "link",
-      "summary": "Skills oficiales de Qt (QML, C++), con MCP de documentación.",
+      "summary": "Official Qt skills (QML, C++), with a documentation MCP.",
       "url": "https://github.com/TheQtCompanyRnD/agent-skills",
       "install": "claude plugin install qt-development-skills@claude-plugins-official"
     },
@@ -923,7 +923,7 @@
       "domain": "desktop-development",
       "name": "tauri",
       "mode": "link",
-      "summary": "39 skills de Tauri 2 (sin licencia: no copiable).",
+      "summary": "39 Tauri 2 skills (no license: cannot be copied).",
       "url": "https://github.com/dchuk/claude-code-tauri-skills"
     },
     {
@@ -933,9 +933,9 @@
       "path": "design/skills/accessibility-review",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Revisión de accesibilidad WCAG de una interfaz.",
+      "summary": "WCAG accessibility review of an interface.",
       "commit": "8444efcd48f7012f09797778a36a33e73d0861f4",
-      "caution": "Menciona ../../CONNECTORS.md del plugin original, que no se descarga: ignorar esa referencia."
+      "caution": "Mentions ../../CONNECTORS.md from the original plugin, which is not downloaded: ignore that reference."
     },
     {
       "domain": "ux-ui-design",
@@ -944,9 +944,9 @@
       "path": "design/skills/ux-copy",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Microcopy: botones, errores, estados vacíos, tono.",
+      "summary": "Microcopy: buttons, errors, empty states, tone.",
       "commit": "8444efcd48f7012f09797778a36a33e73d0861f4",
-      "caution": "Menciona ../../CONNECTORS.md del plugin original, que no se descarga: ignorar esa referencia."
+      "caution": "Mentions ../../CONNECTORS.md from the original plugin, which is not downloaded: ignore that reference."
     },
     {
       "domain": "ux-ui-design",
@@ -955,15 +955,15 @@
       "path": "design/skills/design-system",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Definir o auditar un sistema de diseño: tokens, componentes, consistencia.",
+      "summary": "Define or audit a design system: tokens, components, consistency.",
       "commit": "8444efcd48f7012f09797778a36a33e73d0861f4",
-      "caution": "Menciona ../../CONNECTORS.md del plugin original, que no se descarga: ignorar esa referencia."
+      "caution": "Mentions ../../CONNECTORS.md from the original plugin, which is not downloaded: ignore that reference."
     },
     {
       "domain": "ux-ui-design",
       "name": "design (plugin completo)",
       "mode": "link",
-      "summary": "design-critique, user-research, research-synthesis, design-handoff (trae MCP remotos).",
+      "summary": "design-critique, user-research, research-synthesis, design-handoff (ships remote MCPs).",
       "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/design",
       "install": "claude plugin install design@knowledge-work-plugins",
       "ref": "main"
@@ -972,7 +972,7 @@
       "domain": "ux-ui-design",
       "name": "figma",
       "mode": "link",
-      "summary": "Skills oficiales de Figma + MCP remoto (sin licencia; necesita asiento Dev/Full).",
+      "summary": "Official Figma skills + remote MCP (no license; needs a Dev/Full seat).",
       "url": "https://github.com/figma/mcp-server-guide",
       "install": "claude plugin install figma@claude-plugins-official"
     },
@@ -980,7 +980,7 @@
       "domain": "ux-ui-design",
       "name": "accessibility (Addy Osmani)",
       "mode": "link",
-      "summary": "WCAG 2.2 práctico.",
+      "summary": "Practical WCAG 2.2.",
       "url": "https://github.com/addyosmani/web-quality-skills/tree/main/skills/accessibility",
       "ref": "main"
     },
@@ -988,14 +988,14 @@
       "domain": "ux-ui-design",
       "name": "ui-ux-pro-max",
       "mode": "link",
-      "summary": "Base de datos de estilos, paletas y tipografías (muy popular; revisar scripts antes).",
+      "summary": "Database of styles, palettes and typefaces (very popular; review the scripts first).",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
     },
     {
       "domain": "ux-ui-design",
       "name": "ux-writing",
       "mode": "link",
-      "summary": "Microcopy accesible en 417 líneas.",
+      "summary": "Accessible microcopy in 417 lines.",
       "url": "https://github.com/content-designer/ux-writing-skill"
     },
     {
@@ -1005,10 +1005,10 @@
       "path": "plugins/static-analysis/skills/semgrep",
       "license": "CC-BY-SA-4.0",
       "mode": "vendor",
-      "summary": "Ejecutar Semgrep bien: rulesets, configuración, triage y fusión de resultados SARIF.",
-      "caution": "Licencia CC-BY-SA: se conserva sin modificar. scripts/run-scans.sh ejecuta semgrep (descarga reglas del registro). En modo plugin su frontmatter preaprueba herramientas (Bash y otras); en modo índice no tiene efecto.",
+      "summary": "Running Semgrep well: rulesets, configuration, triage and merging SARIF results.",
+      "caution": "CC-BY-SA license: kept unmodified. scripts/run-scans.sh runs semgrep (downloads rules from the registry). In plugin mode its frontmatter pre-approves tools (Bash and others); in index mode this has no effect.",
       "commit": "82fe8226252622fa807643bdca1710901198553a",
-      "review": "02-oct: run-scans.sh ejecuta semgrep con --metrics=off, clona por https repos de reglas de terceros en su carpeta de salida y borra solo sus carpetas de trabajo; merge_sarif.py fusiona SARIF en local."
+      "review": "Oct 2: run-scans.sh runs semgrep with --metrics=off, clones third-party rule repos over https into its output folder and deletes only its own working folders; merge_sarif.py merges SARIF locally."
     },
     {
       "domain": "cybersecurity",
@@ -1017,8 +1017,8 @@
       "path": "skills/.curated/security-threat-model",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Threat model anclado al repo: fronteras de confianza, rutas de abuso y mitigaciones.",
-      "license_note": "LICENSE.txt por skill",
+      "summary": "Threat model anchored to the repo: trust boundaries, abuse paths and mitigations.",
+      "license_note": "LICENSE.txt per skill",
       "commit": "49f948faa9258a0c61caceaf225e179651397431"
     },
     {
@@ -1028,14 +1028,14 @@
       "path": "skills/azure-compliance",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Auditoría de cumplimiento en Azure (azqr, Resource Graph, Key Vault, Entra).",
+      "summary": "Azure compliance audit (azqr, Resource Graph, Key Vault, Entra).",
       "commit": "bff93703c0b9665feee3f128143d23da0f6083c3"
     },
     {
       "domain": "cybersecurity",
       "name": "claude-security",
       "mode": "link",
-      "summary": "Escaneo de seguridad multiagente oficial, mejor que /security-review (licencia propietaria).",
+      "summary": "Official multi-agent security scan, better than /security-review (proprietary license).",
       "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-security",
       "install": "/plugin install claude-security@claude-plugins-official",
       "ref": "main"
@@ -1052,14 +1052,14 @@
       "domain": "cybersecurity",
       "name": "security-audit (Cloudflare)",
       "mode": "link",
-      "summary": "Auditoría/pentest defensivo en 6 fases con hallazgos validados.",
+      "summary": "Defensive audit/pentest in 6 phases with validated findings.",
       "url": "https://github.com/cloudflare/security-audit-skill"
     },
     {
       "domain": "cybersecurity",
       "name": "threat-model-analyst",
       "mode": "link",
-      "summary": "STRIDE-A completo con DFD (taxonomía de Microsoft TMT).",
+      "summary": "Full STRIDE-A with DFD (Microsoft TMT taxonomy).",
       "url": "https://github.com/github/awesome-copilot/tree/main/skills/threat-model-analyst",
       "ref": "main"
     },
@@ -1067,7 +1067,7 @@
       "domain": "cybersecurity",
       "name": "secrets-gitleaks / sca-trivy",
       "mode": "link",
-      "summary": "Secretos con gitleaks y SCA con trivy (comunidad, poca tracción).",
+      "summary": "Secrets with gitleaks and SCA with trivy (community, little traction).",
       "url": "https://github.com/AgentSecOps/SecOpsAgentKit"
     },
     {
@@ -1077,7 +1077,7 @@
       "path": "skills/azure-devops-cli",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "az devops: pipelines, repos, PRs, variables y service endpoints (complementa el MCP de Azure DevOps).",
+      "summary": "az devops: pipelines, repos, PRs, variables and service endpoints (complements the Azure DevOps MCP).",
       "commit": "143a3d976b3c1603cc8932984d5e1f28501cb5fc"
     },
     {
@@ -1087,9 +1087,9 @@
       "path": "devops-skills-plugin/skills/azure-pipelines-generator",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Generar YAML de Azure Pipelines: esquema, tareas, plantillas, multi-stage.",
+      "summary": "Generate Azure Pipelines YAML: schema, tasks, templates, multi-stage.",
       "commit": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
-      "review": "02-oct: tests/test_template_regressions.py son tests unittest de las plantillas; locales."
+      "review": "Oct 2: tests/test_template_regressions.py are unittest tests for the templates; local only."
     },
     {
       "domain": "devops-cloud",
@@ -1098,7 +1098,7 @@
       "path": ".github/plugins/azure-cost/skills/cost-analysis",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Análisis de costes de Azure con Cost Management (FinOps).",
+      "summary": "Azure cost analysis with Cost Management (FinOps).",
       "commit": "bff93703c0b9665feee3f128143d23da0f6083c3"
     },
     {
@@ -1108,8 +1108,8 @@
       "path": "plugins/terraform/skills/terraform-style-guide",
       "license": "MPL-2.0",
       "mode": "vendor",
-      "summary": "Guía de estilo oficial de Terraform.",
-      "caution": "Licencia MPL-2.0: se conserva sin modificar.",
+      "summary": "Official Terraform style guide.",
+      "caution": "MPL-2.0 license: kept unmodified.",
       "commit": "f706481af9b8fedb66de909f6243ad29601afa0c"
     },
     {
@@ -1119,15 +1119,15 @@
       "path": "skills/docker-build-strategies",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Dockerfiles multi-stage, caché de capas e imágenes pequeñas.",
+      "summary": "Multi-stage Dockerfiles, layer caching and small images.",
       "commit": "3e1cbd179989c2c193f3e4e6553a655907c2003b",
-      "review": "02-oct: verify-build.sh hace docker build del directorio actual e informa tamaño y usuario de la imagen."
+      "review": "Oct 2: verify-build.sh runs docker build on the current directory and reports image size and user."
     },
     {
       "domain": "devops-cloud",
       "name": "azure-skills (resto)",
       "mode": "link",
-      "summary": "azure-prepare, azure-validate, azure-deploy (escribe en Azure), azure-diagnostics, cost-optimization.",
+      "summary": "azure-prepare, azure-validate, azure-deploy (writes to Azure), azure-diagnostics, cost-optimization.",
       "url": "https://github.com/microsoft/azure-skills"
     },
     {
@@ -1141,14 +1141,14 @@
       "domain": "devops-cloud",
       "name": "observability (wshobson)",
       "mode": "link",
-      "summary": "SLO, error budgets, tracing distribuido, diseño de pipelines.",
+      "summary": "SLOs, error budgets, distributed tracing, pipeline design.",
       "url": "https://github.com/wshobson/agents"
     },
     {
       "domain": "devops-cloud",
       "name": "grafana",
       "mode": "link",
-      "summary": "OpenTelemetry, alertas y dashboards de Grafana.",
+      "summary": "OpenTelemetry, alerting and Grafana dashboards.",
       "url": "https://github.com/grafana/skills"
     },
     {
@@ -1158,8 +1158,8 @@
       "path": "skills/playwright-cli",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Playwright desde la línea de comandos (tests, tracing, mocking).",
-      "caution": "Requiere `npm i -g @playwright/cli`; instalarlo lo decide el usuario. En modo plugin su frontmatter preaprueba herramientas (Bash(playwright-cli:*), npx playwright); en modo índice no tiene efecto.",
+      "summary": "Playwright from the command line (tests, tracing, mocking).",
+      "caution": "Requires `npm i -g @playwright/cli`; installing it is the user's decision. In plugin mode its frontmatter pre-approves tools (Bash(playwright-cli:*), npx playwright); in index mode this has no effect.",
       "commit": "b85c7a736bb473bf55b584e54a09ffa698d6d871"
     },
     {
@@ -1169,7 +1169,7 @@
       "path": "playwright-best-practices",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Unas 40 guías de Playwright: locators, fixtures, tests inestables, CI, regresión visual, accesibilidad.",
+      "summary": "About 40 Playwright guides: locators, fixtures, flaky tests, CI, visual regression, accessibility.",
       "commit": "283d5cbc5d11aac1abda058b16ad22c317d54dc0"
     },
     {
@@ -1179,15 +1179,15 @@
       "path": "plugins/property-based-testing/skills/property-based-testing",
       "license": "CC-BY-SA-4.0",
       "mode": "vendor",
-      "summary": "Tests por propiedades (Hypothesis y similares) para encontrar casos límite.",
-      "caution": "Licencia CC-BY-SA: se conserva sin modificar.",
+      "summary": "Property-based tests (Hypothesis and similar) to find edge cases.",
+      "caution": "CC-BY-SA license: kept unmodified.",
       "commit": "82fe8226252622fa807643bdca1710901198553a"
     },
     {
       "domain": "testing-qa",
       "name": "k6",
       "mode": "link",
-      "summary": "Pruebas de carga y rendimiento con k6 (oficial de Grafana).",
+      "summary": "Load and performance testing with k6 (official, from Grafana).",
       "url": "https://github.com/grafana/skills/tree/main/skills/grafana-k6",
       "ref": "main"
     },
@@ -1195,14 +1195,14 @@
       "domain": "testing-qa",
       "name": "mutation-testing",
       "mode": "link",
-      "summary": "Medir la calidad de una suite con tests de mutación.",
+      "summary": "Measure the quality of a test suite with mutation testing.",
       "url": "https://github.com/trailofbits/skills"
     },
     {
       "domain": "testing-qa",
       "name": "webapp-testing",
       "mode": "link",
-      "summary": "Playwright en Python sobre apps locales (solapa con el MCP).",
+      "summary": "Playwright in Python against local apps (overlaps with the MCP).",
       "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
       "ref": "main"
     },
@@ -1214,17 +1214,17 @@
       "ref": "main",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Crea y evalúa ADR: decisiones técnicas con alternativas, trade-offs y consecuencias.",
+      "summary": "Create and evaluate ADRs: technical decisions with alternatives, trade-offs and consequences.",
       "commit": "2d6f7e22dd25593f0f748010430ef86f19659735",
-      "sector": "arquitectura-software",
+      "sector": "software-architecture",
       "tags": [
         "adr",
-        "arquitectura",
-        "decisiones",
+        "architecture",
+        "decisions",
         "trade-offs",
-        "diseno"
+        "design"
       ],
-      "caution": "Menciona ../../CONNECTORS.md del plugin original, que no se descarga: ignorar esa referencia."
+      "caution": "Mentions ../../CONNECTORS.md from the original plugin, which is not downloaded: ignore that reference."
     },
     {
       "domain": "software-engineering",
@@ -1234,15 +1234,15 @@
       "ref": "main",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Guía el diseño de sistemas y servicios: arquitectura, límites de servicio, APIs y modelado de datos.",
+      "summary": "Guides system and service design: architecture, service boundaries, APIs and data modeling.",
       "commit": "4fa3cb92e2942d6594200fa8d2c800708e086072",
-      "sector": "arquitectura-software",
+      "sector": "software-architecture",
       "tags": [
         "system-design",
-        "arquitectura",
-        "servicios",
+        "architecture",
+        "services",
         "api",
-        "modelado-datos"
+        "data-modeling"
       ]
     },
     {
@@ -1253,9 +1253,9 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Patrones backend: Clean, Hexagonal y DDD (bounded contexts, ciclos de dependencias entre capas).",
+      "summary": "Backend patterns: Clean, Hexagonal and DDD (bounded contexts, dependency cycles between layers).",
       "commit": "be57c0b2e3c05c528ca6132b87410b385718775f",
-      "sector": "arquitectura-software",
+      "sector": "software-architecture",
       "tags": [
         "clean-architecture",
         "hexagonal",
@@ -1272,15 +1272,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Modelo de dominio del proyecto: glosario GLOSSARY.md y registro de ADR con formatos definidos.",
+      "summary": "Project domain model: a GLOSSARY.md glossary and an ADR log with defined formats.",
       "commit": "d80fa0f4ebe0c5714af0adf8670336065233ecc6",
-      "sector": "arquitectura-software",
+      "sector": "software-architecture",
       "tags": [
-        "dominio",
-        "glosario",
+        "domain",
+        "glossary",
         "adr",
         "ddd",
-        "terminologia"
+        "terminology"
       ]
     },
     {
@@ -1291,15 +1291,15 @@
       "ref": "main",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Redacta documentación técnica: README, docs de API y arquitectura, guías de onboarding y runbooks.",
+      "summary": "Write technical documentation: README, API and architecture docs, onboarding guides and runbooks.",
       "commit": "4fa3cb92e2942d6594200fa8d2c800708e086072",
-      "sector": "documentacion",
+      "sector": "documentation",
       "tags": [
-        "documentacion",
+        "documentation",
         "readme",
         "api-docs",
         "onboarding",
-        "redaccion-tecnica"
+        "technical-writing"
       ]
     },
     {
@@ -1310,17 +1310,17 @@
       "ref": "main",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Crea runbooks operativos: pasos exactos, resolución de problemas, rollback y escalado.",
+      "summary": "Create operational runbooks: exact steps, troubleshooting, rollback and escalation.",
       "commit": "2d6f7e22dd25593f0f748010430ef86f19659735",
-      "sector": "documentacion",
+      "sector": "documentation",
       "tags": [
         "runbook",
-        "operaciones",
-        "procedimientos",
+        "operations",
+        "procedures",
         "rollback",
         "on-call"
       ],
-      "caution": "Menciona ../../CONNECTORS.md del plugin original, que no se descarga: ignorar esa referencia."
+      "caution": "Mentions ../../CONNECTORS.md from the original plugin, which is not downloaded: ignore that reference."
     },
     {
       "domain": "data-engineering",
@@ -1330,15 +1330,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Diseño y revisión de esquemas PostgreSQL: tipos, índices, restricciones y patrones de rendimiento.",
+      "summary": "PostgreSQL schema design and review: types, indexes, constraints and performance patterns.",
       "commit": "c80732de69211d21e6b6c7a8d46988f8d71b1df5",
-      "sector": "arquitectura-datos",
+      "sector": "data-architecture",
       "tags": [
         "postgresql",
-        "esquema",
-        "indices",
-        "tipos-de-datos",
-        "restricciones"
+        "schema",
+        "indexes",
+        "data-types",
+        "constraints"
       ]
     },
     {
@@ -1349,16 +1349,16 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Modelado NoSQL para Azure Cosmos DB: requisitos de acceso y modelo de datos con patrones habituales.",
-      "caution": "SKILL.md muy largo (~48 KB): consume bastante contexto al cargarlo. Genera ficheros cosmosdb_requirements.md y cosmosdb_data_model.md.",
+      "summary": "NoSQL modeling for Azure Cosmos DB: access requirements and a data model with common patterns.",
+      "caution": "Very long SKILL.md (~48 KB): uses a lot of context when loaded. Generates cosmosdb_requirements.md and cosmosdb_data_model.md.",
       "commit": "caab1f623bb68a330f294a11279597d7ae7be737",
-      "sector": "arquitectura-datos",
+      "sector": "data-architecture",
       "tags": [
         "cosmos-db",
         "nosql",
         "azure",
-        "modelado-datos",
-        "particionado"
+        "data-modeling",
+        "partitioning"
       ]
     },
     {
@@ -1368,10 +1368,10 @@
       "path": "skills/.curated/aspnet-core",
       "ref": "main",
       "license": "Apache-2.0",
-      "license_note": "LICENSE.txt en la carpeta; el repo no declara licencia",
+      "license_note": "LICENSE.txt in the folder; the repo declares no license",
       "mode": "vendor",
-      "summary": "Construir y revisar apps ASP.NET Core: Minimal APIs, MVC, Blazor, SignalR, gRPC, seguridad y upgrades.",
-      "caution": "Su metadato agents/openai.yaml la marca como solo Windows; incluye un logo PNG en assets.",
+      "summary": "Build and review ASP.NET Core apps: Minimal APIs, MVC, Blazor, SignalR, gRPC, security and upgrades.",
+      "caution": "Its agents/openai.yaml metadata marks it as Windows-only; includes a PNG logo in assets.",
       "commit": "c207989386b30063bcecaf6b1977d761b244732e",
       "sector": "backend",
       "tags": [
@@ -1380,7 +1380,7 @@
         "minimal-apis",
         "blazor",
         "signalr",
-        "seguridad"
+        "security"
       ]
     },
     {
@@ -1391,7 +1391,7 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Endpoints de Web API en ASP.NET Core: semántica HTTP, OpenAPI, ficheros .http y manejo global de errores.",
+      "summary": "Web API endpoints in ASP.NET Core: HTTP semantics, OpenAPI, .http files and global error handling.",
       "commit": "2d163bb6003b74973c8a6e90f06011abf502dd32",
       "sector": "backend",
       "tags": [
@@ -1400,7 +1400,7 @@
         "openapi",
         "minimal-apis",
         "http",
-        "errores"
+        "errors"
       ]
     },
     {
@@ -1411,16 +1411,16 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Principios de diseño de APIs REST y GraphQL, con checklist y plantilla de revisión de especificaciones.",
-      "caution": "Incluye assets/rest-api-template.py (plantilla FastAPI con CORS y hosts abiertos). Es un ejemplo, no se ejecuta.",
+      "summary": "REST and GraphQL API design principles, with a checklist and a spec review template.",
+      "caution": "Includes assets/rest-api-template.py (FastAPI template with open CORS and hosts). It is an example and is not executed.",
       "commit": "be57c0b2e3c05c528ca6132b87410b385718775f",
-      "review": "15-oct: rest-api-template.py es una plantilla FastAPI (imports fastapi/pydantic) sin red, subprocess ni ficheros; CORS y hosts abiertos con TODO. No se ejecuta.",
+      "review": "Oct 15: rest-api-template.py is a FastAPI template (imports fastapi/pydantic) with no network, subprocess or file access; open CORS and hosts marked TODO. Not executed.",
       "sector": "backend",
       "tags": [
         "api",
         "rest",
         "graphql",
-        "diseno-api",
+        "api-design",
         "checklist"
       ]
     },
@@ -1432,16 +1432,16 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Detecta módulos superficiales, informe HTML de candidatos y entrevista guiada para profundizarlos.",
-      "caution": "Invoca las skills codebase-design y grilling, que no están en el índice. Declara disable-model-invocation: true. Su plantilla HTML carga Tailwind y Mermaid desde CDN.",
+      "summary": "Finds shallow modules, produces an HTML report of candidates and runs a guided interview to deepen them.",
+      "caution": "Invokes the codebase-design and grilling skills, which are not in the index. Declares disable-model-invocation: true. Its HTML template loads Tailwind and Mermaid from a CDN.",
       "commit": "d80fa0f4ebe0c5714af0adf8670336065233ecc6",
-      "review": "15-oct: sin scripts. HTML-REPORT.md es una plantilla que carga Tailwind y Mermaid desde CDN; agents/openai.yaml es solo metadatos.",
-      "sector": "arquitectura-software",
+      "review": "Oct 15: no scripts. HTML-REPORT.md is a template that loads Tailwind and Mermaid from a CDN; agents/openai.yaml is metadata only.",
+      "sector": "software-architecture",
       "tags": [
-        "arquitectura",
+        "architecture",
         "refactor",
-        "modulos",
-        "informe-html",
+        "modules",
+        "html-report",
         "ddd"
       ]
     },
@@ -1453,15 +1453,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "42 patrones cloud para sistemas distribuidos: resiliencia, mensajería y seguridad, con guía de selección.",
+      "summary": "42 cloud patterns for distributed systems: resilience, messaging and security, with a selection guide.",
       "commit": "f8c2b3214033a1b6134bce9129b59cc5b0440b66",
-      "review": "15-oct: sin scripts; 9 ficheros .md en references/, solo texto.",
-      "sector": "arquitectura-software",
+      "review": "Oct 15: no scripts; 9 .md files in references/, text only.",
+      "sector": "software-architecture",
       "tags": [
-        "patrones",
+        "patterns",
         "cloud",
-        "distribuidos",
-        "resiliencia",
+        "distributed",
+        "resilience",
         "well-architected"
       ]
     },
@@ -1473,16 +1473,16 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Documentación técnica con el marco Diátaxis: tutorial, guía, referencia y explicación, con esquema previo.",
-      "caution": "Muy corta; pide aclaraciones y aprobación del esquema antes de redactar.",
+      "summary": "Technical documentation with the Diátaxis framework: tutorial, how-to, reference and explanation, outline first.",
+      "caution": "Very short; asks for clarification and outline approval before writing.",
       "commit": "caab1f623bb68a330f294a11279597d7ae7be737",
-      "review": "15-oct: solo SKILL.md, sin scripts.",
-      "sector": "documentacion",
+      "review": "Oct 15: SKILL.md only, no scripts.",
+      "sector": "documentation",
       "tags": [
         "diataxis",
-        "documentacion",
+        "documentation",
         "markdown",
-        "redaccion-tecnica"
+        "technical-writing"
       ]
     },
     {
@@ -1493,10 +1493,10 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Changelog y notas de versión: Keep a Changelog, Conventional Commits, semver y plantillas de CI.",
+      "summary": "Changelog and release notes: Keep a Changelog, Conventional Commits, semver and CI templates.",
       "commit": "be57c0b2e3c05c528ca6132b87410b385718775f",
-      "review": "15-oct: el aviso de contexto dinámico es un falso positivo (`!` en el texto, sin comando); ejemplos de CI con secrets solo como plantilla.",
-      "sector": "documentacion",
+      "review": "Oct 15: the dynamic-context flag is a false positive (`!` in the text, no command); CI examples with secrets are templates only.",
+      "sector": "documentation",
       "tags": [
         "changelog",
         "conventional-commits",
@@ -1512,16 +1512,16 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Plan de implementación por tareas pequeñas con TDD, interfaces exactas y autorrevisión contra la especificación.",
-      "caution": "Referencia las skills subagent-driven-development y executing-plans, que no están en el índice; guarda planes en docs/superpowers/plans/.",
+      "summary": "Implementation plan in small tasks with TDD, exact interfaces and self-review against the spec.",
+      "caution": "References the subagent-driven-development and executing-plans skills, which are not in the index; saves plans under docs/superpowers/plans/.",
       "commit": "8ca22dba9a94f28898bbce59f2537ff4d87c747d",
-      "review": "15-oct: sin scripts.",
-      "sector": "ingenieria-software",
+      "review": "Oct 15: no scripts.",
+      "sector": "software-engineering",
       "tags": [
-        "planificacion",
+        "planning",
         "tdd",
-        "especificacion",
-        "tareas"
+        "specification",
+        "tasks"
       ]
     },
     {
@@ -1532,10 +1532,10 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Atender feedback de revisión con verificación técnica: sin acuerdo ciego, YAGNI y orden de implementación.",
+      "summary": "Handle review feedback with technical verification: no blind agreement, YAGNI and implementation order.",
       "commit": "3fb75974186ea7fada621d8ab77b3b02169baf57",
-      "review": "15-oct: sin scripts.",
-      "sector": "ingenieria-software",
+      "review": "Oct 15: no scripts.",
+      "sector": "software-engineering",
       "tags": [
         "code-review",
         "feedback",
@@ -1551,15 +1551,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Refactor quirúrgico sin cambiar comportamiento: code smells, pasos pequeños y cuándo no refactorizar.",
-      "caution": "Último cambio el 2026-02-02: vigilar mantenimiento.",
+      "summary": "Surgical refactoring without changing behavior: code smells, small steps and when not to refactor.",
+      "caution": "Last changed on 2026-02-02: watch its maintenance.",
       "commit": "bb146c059f3c9818cbaa79fe366d013fe487bede",
-      "review": "15-oct: sin scripts.",
-      "sector": "ingenieria-software",
+      "review": "Oct 15: no scripts.",
+      "sector": "software-engineering",
       "tags": [
         "refactor",
         "code-smells",
-        "mantenibilidad",
+        "maintainability",
         "clean-code"
       ]
     },
@@ -1571,11 +1571,11 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Git avanzado: rebase interactivo, cherry-pick, bisect, worktrees y reflog, con recuperación.",
-      "caution": "Incluye comandos destructivos de ejemplo (reset --hard, push --force-with-lease).",
+      "summary": "Advanced git: interactive rebase, cherry-pick, bisect, worktrees and reflog, with recovery.",
+      "caution": "Includes destructive example commands (reset --hard, push --force-with-lease).",
       "commit": "7e2fb559cf4b824b27f1fec49fe88f7511066d26",
-      "review": "15-oct: sin scripts; references/details.md es solo texto.",
-      "sector": "ingenieria-software",
+      "review": "Oct 15: no scripts; references/details.md is text only.",
+      "sector": "software-engineering",
       "tags": [
         "git",
         "rebase",
@@ -1592,15 +1592,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Revisión adversarial de acciones de agente: repetición, parámetros cambiados y revisores correlados.",
+      "summary": "Adversarial review of agent actions: repetition, changed parameters and correlated reviewers.",
       "commit": "f83a8a942cfeaec67a6159d10e92bcfcc2d7f683",
-      "review": "15-oct: solo SKILL.md, sin scripts; solo prosa.",
-      "sector": "ia-llm",
+      "review": "Oct 15: SKILL.md only, no scripts; prose only.",
+      "sector": "ai-llm",
       "tags": [
-        "revision-adversarial",
-        "seguridad-agentes",
-        "juez-independiente",
-        "aprobacion-humana"
+        "adversarial-review",
+        "agent-security",
+        "independent-judge",
+        "human-approval"
       ]
     },
     {
@@ -1611,14 +1611,14 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Banco de evals: análisis de errores, un grader por fallo y calibración del juez LLM (TPR/TNR).",
+      "summary": "Eval bench: error analysis, one grader per failure and LLM judge calibration (TPR/TNR).",
       "commit": "baa5bd7997e36e1219bfd2d7c8ca196648984c77",
-      "review": "15-oct: SKILL.md y 2 .md en references/ (plantillas de graders y calibración); sin scripts.",
-      "sector": "ia-llm",
+      "review": "Oct 15: SKILL.md and 2 .md files in references/ (grader and calibration templates); no scripts.",
+      "sector": "ai-llm",
       "tags": [
         "evals",
         "llm-as-judge",
-        "calibracion-juez",
+        "judge-calibration",
         "golden-set"
       ]
     },
@@ -1630,16 +1630,16 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Diseñar y auditar evals de agentes: Task Spec, verificadores independientes, calibración y multiturno.",
-      "caution": "Orientada a Harbor (framework externo y Docker); no llama a APIs de pago. patterns.md pesa 37 KB.",
+      "summary": "Design and audit agent evals: Task Spec, independent verifiers, calibration and multi-turn.",
+      "caution": "Geared to Harbor (external framework and Docker); calls no paid APIs. patterns.md weighs 37 KB.",
       "commit": "fc2010384ddb4f0ccc5317e25c82c246f7bc6bf7",
-      "review": "15-oct: compare_tool_schemas.py y snapshot_sqlite_state.py son locales (argparse; SQLite en mode=ro). Los .py de references/multi-turn-simulation son ejemplos que reciben el cliente LLM por parámetro. Sin red, borrados ni credenciales.",
-      "sector": "ia-llm",
+      "review": "Oct 15: compare_tool_schemas.py and snapshot_sqlite_state.py are local (argparse; SQLite in mode=ro). The .py files in references/multi-turn-simulation are examples that receive the LLM client as a parameter. No network, deletions or credentials.",
+      "sector": "ai-llm",
       "tags": [
         "evals",
-        "agentes",
-        "verificador",
-        "multiturno",
+        "agents",
+        "verifier",
+        "multi-turn",
         "benchmark"
       ]
     },
@@ -1651,15 +1651,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Revisión paralela multidimensional: asignar revisores, deduplicar hallazgos y calibrar severidad.",
+      "summary": "Parallel multi-dimensional review: assign reviewers, deduplicate findings and calibrate severity.",
       "commit": "a5ab5d8f31256c0c03b0accb228cf238c11b4ed8",
-      "review": "15-oct: SKILL.md y references/review-dimensions.md; sin scripts.",
-      "sector": "ia-llm",
+      "review": "Oct 15: SKILL.md and references/review-dimensions.md; no scripts.",
+      "sector": "ai-llm",
       "tags": [
-        "revision-multiagente",
-        "orquestacion",
-        "severidad",
-        "deduplicacion"
+        "multi-agent-review",
+        "orchestration",
+        "severity",
+        "deduplication"
       ]
     },
     {
@@ -1670,14 +1670,14 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Auditar un agente contra OWASP ASI Top 10: inyección, herramientas, agencia excesiva y confianza.",
+      "summary": "Audit an agent against the OWASP ASI Top 10: injection, tools, excessive agency and trust.",
       "commit": "e95bd8c4ba65454121f86a7ad0d3ed17ab0bcf37",
-      "review": "15-oct: solo SKILL.md; fragmentos Python de lectura (rglob y regex), nada se ejecuta solo.",
-      "sector": "ia-llm",
+      "review": "Oct 15: SKILL.md only; read-only Python snippets (rglob and regex), nothing runs by itself.",
+      "sector": "ai-llm",
       "tags": [
-        "seguridad-agentes",
+        "agent-security",
         "owasp",
-        "auditoria",
+        "audit",
         "prompt-injection"
       ]
     },
@@ -1689,15 +1689,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Auditar .mcp.json: secretos, inyección de shell, paquetes sin versión fijada y servidores no aprobados.",
+      "summary": "Audit .mcp.json: secrets, shell injection, unpinned packages and unapproved servers.",
       "commit": "727ff2edbeba95fac8a7a7be4ff34f72fd605012",
-      "review": "15-oct: solo SKILL.md con fragmentos Python estáticos; declara no ejecutar los comandos configurados.",
-      "sector": "ia-llm",
+      "review": "Oct 15: SKILL.md only, with static Python snippets; states that it does not run the configured commands.",
+      "sector": "ai-llm",
       "tags": [
         "mcp",
-        "seguridad-agentes",
+        "agent-security",
         "supply-chain",
-        "auditoria"
+        "audit"
       ]
     },
     {
@@ -1708,16 +1708,16 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "EDA local y acotado: perfil de CSV/JSON, nulos, fuga de datos y sensibilidad a outliers.",
-      "caution": "Trae 13 scripts Python y declara allowed-tools: Read Write Edit Bash Glob (concede Bash sin preguntar al usarla). El núcleo tabular sirve en general; los formatos científicos son referencia.",
+      "summary": "Local, bounded EDA: CSV/JSON profile, nulls, data leakage and outlier sensitivity.",
+      "caution": "Ships 13 Python scripts and declares allowed-tools: Read Write Edit Bash Glob (grants Bash without asking when used). The tabular core is broadly useful; the scientific formats are reference material.",
       "commit": "a92663a0214b3b9fa1ba6b958284ffd919c00a0c",
-      "review": "15-oct: scripts solo de stdlib, sin red; rechazan URLs, pipes y symlinks; allow_pickle=False; el único unlink es de un temporal; no instala nada.",
-      "sector": "ciencia-datos",
+      "review": "Oct 15: stdlib-only scripts, no network; they reject URLs, pipes and symlinks; allow_pickle=False; the only unlink is a temp file; installs nothing.",
+      "sector": "data-science",
       "tags": [
         "eda",
-        "perfilado",
-        "fuga-de-datos",
-        "valores-nulos",
+        "profiling",
+        "data-leakage",
+        "null-values",
         "outliers"
       ]
     },
@@ -1728,18 +1728,18 @@
       "path": "skills/.curated/jupyter-notebook",
       "ref": "main",
       "license": "Apache-2.0",
-      "license_note": "LICENSE.txt en la carpeta; el repo no declara licencia",
+      "license_note": "LICENSE.txt in the folder; the repo declares no license",
       "mode": "vendor",
-      "summary": "Crear y refactorizar notebooks .ipynb reproducibles (experimento o tutorial) con plantillas y checklist.",
-      "caution": "Las rutas del SKILL.md usan $CODEX_HOME (convención de Codex); adaptarlas al usarla con Claude.",
+      "summary": "Create and refactor reproducible .ipynb notebooks (experiment or tutorial) with templates and a checklist.",
+      "caution": "The paths in SKILL.md use $CODEX_HOME (a Codex convention); adapt them when using it with Claude.",
       "commit": "77963424cd7687fd52e5fcfdd3f08d826ab9b1ab",
-      "review": "15-oct: new_notebook.py solo stdlib; lee una plantilla y escribe el .ipynb; no sobrescribe sin --force.",
-      "sector": "ciencia-datos",
+      "review": "Oct 15: new_notebook.py is stdlib only; reads a template and writes the .ipynb; does not overwrite without --force.",
+      "sector": "data-science",
       "tags": [
         "jupyter",
         "notebooks",
-        "reproducibilidad",
-        "experimentos"
+        "reproducibility",
+        "experiments"
       ]
     },
     {
@@ -1750,10 +1750,10 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "WinUI 3 y Windows App SDK: MVVM, empaquetado MSIX, navegación, ventanas y x:Bind.",
-      "caution": "Agregador comunitario (487 estrellas); contenido genérico pero sólido. La rama se mueve rápido.",
+      "summary": "WinUI 3 and Windows App SDK: MVVM, MSIX packaging, navigation, windowing and x:Bind.",
+      "caution": "Community aggregator (487 stars); generic but solid content. The branch moves fast.",
       "commit": "e78020b0e1aa62dd7ddb3e1d3695d445a93e8369",
-      "sector": "escritorio",
+      "sector": "desktop",
       "tags": [
         "winui",
         "windows-app-sdk",
@@ -1770,9 +1770,9 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Avalonia 11/12: bindings compilados, MVVM, controles propios, dispatcher, trimming y AOT.",
+      "summary": "Avalonia 11/12: compiled bindings, MVVM, custom controls, dispatcher, trimming and AOT.",
       "commit": "2f5041d5ce425ee9a31292f070601e07f76124c4",
-      "sector": "escritorio",
+      "sector": "desktop",
       "tags": [
         "avalonia",
         "xaml",
@@ -1789,10 +1789,10 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "MVVM con CommunityToolkit.Mvvm para WPF, WinUI y MAUI: ViewModels, comandos, mensajería y antipatrones.",
+      "summary": "MVVM with CommunityToolkit.Mvvm for WPF, WinUI and MAUI: ViewModels, commands, messaging and anti-patterns.",
       "commit": "a39e29555b34cfa8b7baeb030bbe01839b00427a",
-      "review": "15-oct: sin scripts. Aplicable directamente a Agent Studio (WPF).",
-      "sector": "escritorio",
+      "review": "Oct 15: no scripts.",
+      "sector": "desktop",
       "tags": [
         "mvvm",
         "wpf",
@@ -1809,10 +1809,10 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": ".NET MAUI en Android, iOS, macOS y Windows: Shell, MVVM, handlers, ciclo de vida y antipatrones.",
-      "caution": "Sus notas de versiones envejecen; comprobar la versión de MAUI.",
+      "summary": ".NET MAUI on Android, iOS, macOS and Windows: Shell, MVVM, handlers, lifecycle and anti-patterns.",
+      "caution": "Its version notes age quickly; check the MAUI version.",
       "commit": "44d445fe90da579137488917bc83b8398dc58378",
-      "sector": "movil",
+      "sector": "mobile",
       "tags": [
         "maui",
         "dotnet",
@@ -1829,9 +1829,9 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Migración de UWP a WinUI 3: mapeo de APIs, DispatcherQueue, AppWindow, XamlRoot y errores típicos.",
+      "summary": "UWP to WinUI 3 migration: API mapping, DispatcherQueue, AppWindow, XamlRoot and common errors.",
       "commit": "dcc2ee10865be640ef3ef2d3abed57336ad7564a",
-      "sector": "escritorio",
+      "sector": "desktop",
       "tags": [
         "winui",
         "uwp",
@@ -1848,10 +1848,10 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Auditoría web con evidencia: rendimiento, accesibilidad, SEO, buenas prácticas y Lighthouse 13.",
-      "caution": "Referencia ../performance/references/MEASUREMENT.md (la skill performance ya está en el índice, en otra carpeta). Requiere jq. Enlaza a las skills hermanas accessibility, seo y best-practices del mismo repo, que no están descargadas. Requiere jq.",
+      "summary": "Evidence-based web audit: performance, accessibility, SEO, best practices and Lighthouse 13.",
+      "caution": "References ../performance/references/MEASUREMENT.md (the performance skill is already in the index, in another folder). Links to the sibling skills accessibility, seo and best-practices from the same repo, which are not downloaded. Requires jq.",
       "commit": "c6b06ad1285cd6b129b58455b2eec96ab6b67fa7",
-      "review": "15-oct: scripts/analyze.sh solo lectura con grep y jq, sin red.",
+      "review": "Oct 15: scripts/analyze.sh is read-only with grep and jq, no network.",
       "sector": "frontend",
       "tags": [
         "web-audit",
@@ -1867,10 +1867,10 @@
       "ref": "main",
       "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns",
       "license": "MIT (solo en el frontmatter)",
-      "license_note": "El repo no tiene LICENSE; la MIT consta solo en el frontmatter de la skill",
+      "license_note": "The repo has no LICENSE; MIT appears only in the skill frontmatter",
       "mode": "link",
-      "summary": "Patrones de composición en React: componentes compuestos, estado en providers, sin props booleanas.",
-      "caution": "El name del frontmatter es vercel-composition-patterns y no coincide con la carpeta.",
+      "summary": "React composition patterns: compound components, state in providers, no boolean props.",
+      "caution": "The frontmatter name is vercel-composition-patterns and does not match the folder.",
       "sector": "frontend",
       "tags": [
         "react",
@@ -1888,8 +1888,8 @@
       "ref": "main",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Crítica de diseño estructurada: usabilidad, jerarquía y consistencia a partir de Figma o una captura.",
-      "caution": "Remite a CONNECTORS.md del plugin original, que no se descarga: ignorar esa referencia. Conector Figma opcional.",
+      "summary": "Structured design critique: usability, hierarchy and consistency from Figma or a screenshot.",
+      "caution": "Points to CONNECTORS.md from the original plugin, which is not downloaded: ignore that reference. Optional Figma connector.",
       "commit": "2d6f7e22dd25593f0f748010430ef86f19659735",
       "sector": "ux-ui",
       "tags": [
@@ -1908,8 +1908,8 @@
       "ref": "main",
       "license": "Apache-2.0",
       "mode": "vendor",
-      "summary": "Especificaciones de traspaso a desarrollo: tokens, props, estados, breakpoints y animaciones.",
-      "caution": "Remite a CONNECTORS.md del plugin original, que no se descarga: ignorar esa referencia. Conector Figma opcional.",
+      "summary": "Developer handoff specs: tokens, props, states, breakpoints and animations.",
+      "caution": "Points to CONNECTORS.md from the original plugin, which is not downloaded: ignore that reference. Optional Figma connector.",
       "commit": "2d6f7e22dd25593f0f748010430ef86f19659735",
       "sector": "ux-ui",
       "tags": [
@@ -1926,11 +1926,11 @@
       "ref": "main",
       "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills",
       "license": "MIT (solo en el frontmatter)",
-      "license_note": "El repo no tiene LICENSE; la MIT consta solo en el frontmatter de la skill",
+      "license_note": "The repo has no LICENSE; MIT appears only in the skill frontmatter",
       "mode": "link",
-      "summary": "React Native y Expo: rendimiento de listas, animaciones con Reanimated, navegación nativa y monorepos.",
-      "caution": "El name del frontmatter es vercel-react-native-skills y no coincide con la carpeta.",
-      "sector": "movil",
+      "summary": "React Native and Expo: list performance, Reanimated animations, native navigation and monorepos.",
+      "caution": "The frontmatter name is vercel-react-native-skills and does not match the folder.",
+      "sector": "mobile",
       "tags": [
         "react-native",
         "expo",
@@ -1947,14 +1947,14 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Diagnóstico de producción en Azure: App Service, Container Apps, Functions, AKS, VM y Service Bus.",
-      "caution": "scripts/run-ig.sh lanza kubectl debug --profile=sysadmin en un nodo AKS con la imagen de Inspektor Gadget: usar solo con consentimiento. Los demás scripts son de lectura (az/kubectl get).",
+      "summary": "Production diagnostics on Azure: App Service, Container Apps, Functions, AKS, VM and Service Bus.",
+      "caution": "scripts/run-ig.sh runs kubectl debug --profile=sysadmin on an AKS node with the Inspektor Gadget image: use only with consent. The other scripts are read-only (az/kubectl get).",
       "commit": "5aa6e04819634ca4945ef57d6aa059eb4f5944e7",
-      "review": "15-oct: SKILL.md leído y grep de los 12 scripts .sh/.ps1: sin borrados, credenciales ni ofuscación.",
+      "review": "Oct 15: SKILL.md read and the 12 .sh/.ps1 scripts grepped: no deletions, credentials or obfuscation.",
       "sector": "devops-cloud",
       "tags": [
         "azure",
-        "diagnostico",
+        "diagnostics",
         "aks",
         "app-service",
         "kql",
@@ -1969,13 +1969,13 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Instrumentación con Application Insights y OpenTelemetry (ASP.NET Core, Node, Python) y Bicep.",
+      "summary": "Instrumentation with Application Insights and OpenTelemetry (ASP.NET Core, Node, Python) and Bicep.",
       "commit": "4190e7d253e59ee1557bcae9ed13a5d8c06263a9",
-      "review": "15-oct: scripts/appinsights.ps1 es una lista de comandos az (crear workspace, App Insights y app settings); no se ejecuta sola. LICENSE.txt MIT propio.",
+      "review": "Oct 15: scripts/appinsights.ps1 is a list of az commands (create workspace, App Insights and app settings); it does not run by itself. Own MIT LICENSE.txt.",
       "sector": "devops-cloud",
       "tags": [
         "azure",
-        "observabilidad",
+        "observability",
         "application-insights",
         "opentelemetry",
         "aspnet-core"
@@ -1988,11 +1988,11 @@
       "path": "skills/azure-deployment-preflight",
       "ref": "main",
       "license": "MIT",
-      "license_note": "Licencia del repositorio; el SKILL.md no declara licencia",
+      "license_note": "Repository license; SKILL.md declares none",
       "mode": "vendor",
-      "summary": "Validación previa de despliegues Bicep: bicep build, what-if, permisos y azd provision --preview.",
+      "summary": "Pre-deployment validation for Bicep: bicep build, what-if, permissions and azd provision --preview.",
       "commit": "421418928715158da3610571cb9e9cbb18d4747d",
-      "review": "15-oct: el aviso de contexto dinámico es un falso positivo (`!` en una tabla, sin comando). Sin scripts.",
+      "review": "Oct 15: the dynamic-context flag is a false positive (`!` in a table, no command). No scripts.",
       "sector": "devops-cloud",
       "tags": [
         "azure",
@@ -2010,19 +2010,19 @@
       "path": "plugins/terraform/skills/azure-verified-modules",
       "ref": "main",
       "license": "MPL-2.0",
-      "license_note": "Licencia del repositorio; el SKILL.md no declara licencia",
+      "license_note": "Repository license; SKILL.md declares none",
       "mode": "vendor",
-      "summary": "Requisitos de Azure Verified Modules (AVM) para módulos Terraform de Azure certificables.",
-      "caution": "Licencia MPL-2.0: se conserva sin modificar.",
+      "summary": "Azure Verified Modules (AVM) requirements for certifiable Azure Terraform modules.",
+      "caution": "MPL-2.0 license: kept unmodified.",
       "commit": "4451ceca5456e79cc776efee96a744f7ac96e5bf",
-      "review": "15-oct: solo SKILL.md (16 KB), sin scripts ni comandos de red o instalación.",
+      "review": "Oct 15: SKILL.md only (16 KB), no scripts and no network or install commands.",
       "sector": "devops-cloud",
       "tags": [
         "azure",
         "terraform",
         "avm",
         "iac",
-        "modulos"
+        "modules"
       ]
     },
     {
@@ -2032,12 +2032,12 @@
       "path": "skills/github-actions-hardening",
       "ref": "main",
       "license": "MIT",
-      "license_note": "Licencia del repositorio; el SKILL.md no declara licencia",
+      "license_note": "Repository license; SKILL.md declares none",
       "mode": "vendor",
-      "summary": "Seguridad de workflows de GitHub Actions: inyección, pull_request_target, fijación por SHA y permisos.",
+      "summary": "GitHub Actions workflow security: injection, pull_request_target, SHA pinning and permissions.",
       "commit": "df566343b3a685e821f8ebe8ea70a2a8eb8b857b",
-      "review": "15-oct: SKILL.md y 5 referencias .md, sin scripts ni allowed-tools.",
-      "sector": "ciberseguridad",
+      "review": "Oct 15: SKILL.md and 5 .md references, no scripts or allowed-tools.",
+      "sector": "cybersecurity",
       "tags": [
         "github-actions",
         "ci-cd",
@@ -2053,19 +2053,19 @@
       "path": "skills/security-review",
       "ref": "main",
       "license": "CC-BY-SA-4.0",
-      "license_note": "La carpeta trae su propio LICENSE: contenido derivado de OWASP Cheat Sheets (CC BY-SA 4.0); el repo es Apache-2.0",
+      "license_note": "The folder ships its own LICENSE: content derived from OWASP Cheat Sheets (CC BY-SA 4.0); the repo is Apache-2.0",
       "mode": "vendor",
-      "summary": "Revisión de seguridad de código basada en OWASP: inyección, authn/z, cripto, SSRF, deserialización.",
-      "caution": "Licencia CC-BY-SA: se conserva sin modificar. Declara allowed-tools: Read Grep Glob Bash Task. Guías de lenguaje solo para JavaScript y Python.",
+      "summary": "OWASP-based code security review: injection, authn/z, crypto, SSRF, deserialization.",
+      "caution": "CC-BY-SA license: kept unmodified. Declares allowed-tools: Read Grep Glob Bash Task. Language guides for JavaScript and Python only.",
       "commit": "0c464f411bdfb8d4c12314b36264d06cb2f60270",
-      "review": "5-nov: actualizada a 0c464f4 (SKILL.md con rutas corregidas y modern-threats.md; SPEC.md nuevo). Sin scripts. La carpeta conserva su LICENSE CC BY-SA 4.0 (material de OWASP); el Apache-2.0 es solo del repo, así que la licencia no cambia. 15-oct: allowed-tools Read Grep Glob Bash Task; los avisos de red, credenciales, ofuscación e inyección son ejemplos didácticos OWASP en references/. Sin scripts.",
-      "sector": "ciberseguridad",
+      "review": "Nov 5: updated to 0c464f4 (SKILL.md with fixed paths and modern-threats.md; new SPEC.md). No scripts. The folder keeps its CC BY-SA 4.0 LICENSE (OWASP material); Apache-2.0 applies to the repo only, so the license does not change. Oct 15: allowed-tools Read Grep Glob Bash Task; the network, credential, obfuscation and injection flags are OWASP teaching examples in references/. No scripts.",
+      "sector": "cybersecurity",
       "tags": [
         "owasp",
-        "revision-codigo",
-        "vulnerabilidades",
+        "code-review",
+        "vulnerabilities",
         "authn-authz",
-        "criptografia"
+        "cryptography"
       ]
     },
     {
@@ -2076,17 +2076,17 @@
       "ref": "main",
       "license": "CC-BY-SA-4.0",
       "mode": "vendor",
-      "summary": "Audita workflows de GitHub Actions que ejecutan agentes de IA: inyección de prompt y sandbox peligroso.",
-      "caution": "Licencia CC-BY-SA: se conserva sin modificar. Declara allowed-tools: Read Grep Glob Bash; puede leer workflows remotos con gh api (solo lectura).",
+      "summary": "Audits GitHub Actions workflows that run AI agents: prompt injection and dangerous sandboxing.",
+      "caution": "CC-BY-SA license: kept unmodified. Declares allowed-tools: Read Grep Glob Bash; can read remote workflows with gh api (read-only).",
       "commit": "123037ec8aed26f0d86327cc39137ee5043e5deb",
-      "review": "15-oct: allowed-tools Read Grep Glob Bash; los avisos de red y ofuscación están en references/ como ejemplos de vectores de ataque. Enlaces {baseDir}/ son plantillas del original. Sin scripts.",
-      "sector": "ciberseguridad",
+      "review": "Oct 15: allowed-tools Read Grep Glob Bash; the network and obfuscation flags are attack-vector examples in references/. {baseDir}/ links are templates from the original. No scripts.",
+      "sector": "cybersecurity",
       "tags": [
-        "seguridad-agentes",
+        "agent-security",
         "prompt-injection",
         "github-actions",
         "ci-cd",
-        "auditoria"
+        "audit"
       ]
     },
     {
@@ -2096,21 +2096,21 @@
       "path": "plugins/dotnet-test/skills/test-anti-patterns",
       "ref": "main",
       "license": "MIT",
-      "license_note": "Licencia del repositorio; el SKILL.md no declara licencia",
+      "license_note": "Repository license; SKILL.md declares none",
       "mode": "vendor",
-      "summary": "Auditoría de tests .NET: sin aserciones, inestables, excepciones tragadas, duplicados; por severidad.",
+      "summary": ".NET test audit: no assertions, flaky, swallowed exceptions, duplicates; by severity.",
       "commit": "e191d40e12424533bf60573b91e5c41d04c50640",
-      "review": "15-oct: solo SKILL.md (27 KB), sin scripts. Diagnóstico, no edita ficheros. Oficial de .NET.",
+      "review": "Oct 15: SKILL.md only (27 KB), no scripts. Diagnostic only, edits no files. Official .NET skill.",
       "sector": "testing-qa",
       "tags": [
         "dotnet",
         "testing",
-        "calidad-tests",
+        "test-quality",
         "xunit",
         "mstest",
-        "auditoria"
+        "audit"
       ],
-      "caution": "Contiene secuencias !`/` accidentales en tablas que Claude Code podría tomar como contexto dinámico (intentaría ejecutar «/», inofensivo). Si molesta, activa disableSkillShellExecution."
+      "caution": "Contains accidental !`/` sequences in tables that Claude Code could read as dynamic context (it would try to run \"/\", harmless). If it bothers you, enable disableSkillShellExecution."
     },
     {
       "domain": "testing-qa",
@@ -2119,19 +2119,19 @@
       "path": "plugins/dotnet-test/skills/test-gap-analysis",
       "ref": "main",
       "license": "MIT",
-      "license_note": "Licencia del repositorio; el SKILL.md no declara licencia",
+      "license_note": "Repository license; SKILL.md declares none",
       "mode": "vendor",
-      "summary": "Pseudo-mutación en .NET: detecta cambios de producción que tus tests no cazarían.",
-      "caution": "Para verificar supervivientes puede ejecutar dotnet test tras un cambio puntual: hacerlo solo si se pide y con el control de versiones limpio.",
+      "summary": "Pseudo-mutation for .NET: finds production changes your tests would not catch.",
+      "caution": "To verify survivors it may run dotnet test after a targeted change: do it only when asked and with a clean working tree.",
       "commit": "3b4ec85cfe6dddc62564db6783593ca1cc293cd0",
-      "review": "15-oct: SKILL.md más 2 referencias .md, sin scripts.",
+      "review": "Oct 15: SKILL.md plus 2 .md references, no scripts.",
       "sector": "testing-qa",
       "tags": [
         "dotnet",
-        "mutacion",
-        "cobertura-real",
+        "mutation",
+        "real-coverage",
         "testing",
-        "calidad-tests"
+        "test-quality"
       ]
     },
     {
@@ -2142,15 +2142,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Interpreta cobertura .NET (Cobertura, ramas, CRAP) y señala el código que bloquea el objetivo.",
+      "summary": "Interprets .NET coverage (Cobertura, branches, CRAP) and points to the code blocking the target.",
       "commit": "9864ca798f9448ef954ad1f05baf0dfca6501d51",
-      "review": "15-oct: 3 scripts .ps1 (Compute-CrapScores, CoverageData, Extract-MethodCoverage) revisados con grep de red, borrado, ejecución y escritura: sin hallazgos. Analizan informes ya generados.",
+      "review": "Oct 15: 3 .ps1 scripts (Compute-CrapScores, CoverageData, Extract-MethodCoverage) grepped for network, deletion, execution and writes: no findings. They analyze reports that already exist.",
       "sector": "testing-qa",
       "tags": [
         "dotnet",
-        "cobertura",
+        "coverage",
         "crap-score",
-        "cobertura-xml",
+        "coverage-xml",
         "testing"
       ]
     },
@@ -2162,10 +2162,10 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Fabric CLI (fab) oficial: workspaces, items, notebooks, OneLake, autenticación segura y buenas prácticas.",
+      "summary": "Official Fabric CLI (fab): workspaces, items, notebooks, OneLake, secure authentication and best practices.",
       "commit": "a840115d2b183e017c3dd483c451f326ff27a8a4",
-      "review": "15-oct: health_check.py solo lanza 'fab' por subprocess con lista de argumentos y timeout; los avisos de ofuscación son base64 de definiciones de notebooks/modelos (formato de Fabric).",
-      "sector": "ingenieria-datos",
+      "review": "Oct 15: health_check.py only launches 'fab' via subprocess with an argument list and a timeout; the obfuscation flags are base64 notebook/model definitions (Fabric's format).",
+      "sector": "data-engineering",
       "tags": [
         "fabric",
         "fab-cli",
@@ -2182,11 +2182,11 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Fabric CLI para Power BI: refresh, historial, DAX por API, rebind de informes y gateways.",
-      "caution": "Pide cargar antes fabric-cli-core. refresh_model.py y rebind_report.py ESCRIBEN en el tenant: nunca en producción sin OK expreso.",
+      "summary": "Fabric CLI for Power BI: refresh, history, DAX over the API, report rebind and gateways.",
+      "caution": "Asks to load fabric-cli-core first. refresh_model.py and rebind_report.py WRITE to the tenant: never in production without explicit approval.",
       "commit": "0df9393d89639533c06d5961186dc1e276983178",
-      "review": "15-oct: 3 scripts Python que llaman a 'fab' por subprocess (refresh, historial, rebind); sin red directa ni credenciales.",
-      "sector": "analitica-bi",
+      "review": "Oct 15: 3 Python scripts that call 'fab' via subprocess (refresh, history, rebind); no direct network access or credentials.",
+      "sector": "analytics-bi",
       "tags": [
         "power-bi",
         "fab-cli",
@@ -2204,15 +2204,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Revisión de diseño de modelos Power BI: estrella, relaciones, modos de almacenamiento y rendimiento.",
+      "summary": "Power BI model design review: star schema, relationships, storage modes and performance.",
       "commit": "caab1f623bb68a330f294a11279597d7ae7be737",
-      "sector": "analitica-bi",
+      "sector": "analytics-bi",
       "tags": [
         "power-bi",
         "star-schema",
-        "modelado",
-        "relaciones",
-        "revision"
+        "modeling",
+        "relationships",
+        "review"
       ]
     },
     {
@@ -2223,15 +2223,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Diagnóstico sistemático de rendimiento en Power BI: modelo, DAX, visuales y capacidad.",
+      "summary": "Systematic Power BI performance troubleshooting: model, DAX, visuals and capacity.",
       "commit": "caab1f623bb68a330f294a11279597d7ae7be737",
-      "sector": "analitica-bi",
+      "sector": "analytics-bi",
       "tags": [
         "power-bi",
-        "rendimiento",
+        "performance",
         "dax",
-        "diagnostico",
-        "capacidad"
+        "diagnostics",
+        "capacity"
       ]
     },
     {
@@ -2241,9 +2241,9 @@
       "url": "https://github.com/magnus919/agent-skills/tree/main/data-architect",
       "license": "MIT",
       "mode": "link",
-      "summary": "Arquitectura de datos: Kimball, Inmon, Data Vault, medallion, data mesh, productos de datos y gobierno.",
-      "caution": "Repo joven (julio de 2026, 127 estrellas): solo enlace hasta que demuestre mantenimiento. Es lo más completo para el hueco de arquitectura de datos.",
-      "sector": "arquitectura-datos",
+      "summary": "Data architecture: Kimball, Inmon, Data Vault, medallion, data mesh, data products and governance.",
+      "caution": "Young repo (July 2026, 127 stars): link only until it proves it is maintained. The most complete option for the data architecture gap.",
+      "sector": "data-architecture",
       "tags": [
         "data-architecture",
         "kimball",
@@ -2261,15 +2261,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Revisión y optimización de acceso a datos con EF Core: N+1, tracking, índices y consultas compiladas.",
+      "summary": "Review and optimize data access with EF Core: N+1, tracking, indexes and compiled queries.",
       "commit": "7ce04b13cb1f1b44663fcfe271f3b4a347a719f1",
       "sector": "backend",
       "tags": [
         "dotnet",
         "ef-core",
-        "rendimiento",
+        "performance",
         "sql",
-        "consultas"
+        "queries"
       ]
     },
     {
@@ -2280,13 +2280,13 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Migra de .NET 9 a .NET 10 resolviendo cambios incompatibles en C# 14, ASP.NET Core 10 y EF Core 10.",
+      "summary": "Migrate from .NET 9 to .NET 10, resolving breaking changes in C# 14, ASP.NET Core 10 and EF Core 10.",
       "commit": "05aeb657e67426e62603002f1d9e9675a59e471b",
       "sector": "backend",
       "tags": [
         "dotnet",
         "dotnet-10",
-        "migracion",
+        "migration",
         "csharp-14",
         "aspnet-core"
       ]
@@ -2299,15 +2299,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Detecta unos 50 antipatrones de rendimiento en .NET: async, memoria, LINQ, regex y E/S.",
+      "summary": "Detects about 50 .NET performance anti-patterns: async, memory, LINQ, regex and I/O.",
       "commit": "32c3eca5c127cc8ae81e2c1a961eb3fbf78884a9",
       "sector": "backend",
       "tags": [
         "dotnet",
-        "rendimiento",
+        "performance",
         "async",
         "linq",
-        "memoria"
+        "memory"
       ]
     },
     {
@@ -2318,10 +2318,10 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Patrones backend en C#/.NET: DI, EF Core, Dapper, caché con Redis, configuración y xUnit.",
-      "caution": "Orientada a 2024/2025: contrastar con .NET 10 (p. ej. patrones antiguos de Startup). Las plantillas .cs son ejemplos.",
+      "summary": "C#/.NET backend patterns: DI, EF Core, Dapper, Redis caching, configuration and xUnit.",
+      "caution": "Written for 2024/2025: cross-check against .NET 10 (e.g. old Startup patterns). The .cs templates are examples.",
       "commit": "47a5dbc3f9c2661c6afb13638f80d4a4d4449040",
-      "review": "15-oct: plantillas .cs sin llamadas sospechosas; no se ejecutan.",
+      "review": "Oct 15: .cs templates with no suspicious calls; not executed.",
       "sector": "backend",
       "tags": [
         "dotnet",
@@ -2340,15 +2340,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Revisa cambios en .proto y gRPC: compatibilidad wire/JSON, evolución de esquema y despliegue mixto.",
+      "summary": "Reviews .proto and gRPC changes: wire/JSON compatibility, schema evolution and mixed deployments.",
       "commit": "5ffd821817791c7972eccafc8c31c53ac1ebbedf",
       "sector": "backend",
       "tags": [
         "grpc",
         "protobuf",
         "api",
-        "compatibilidad",
-        "revision"
+        "compatibility",
+        "review"
       ]
     },
     {
@@ -2359,15 +2359,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "C# moderno según TFM y LangVersion (C# 13/14), sin forzar reescrituras ni previews.",
-      "caution": "Incluye una sección «Ralph Loop» que exige plan y formato de resultado en toda tarea; puede alterar el estilo del agente.",
+      "summary": "Modern C# according to TFM and LangVersion (C# 13/14), without forcing rewrites or previews.",
+      "caution": "Includes a \"Ralph Loop\" section that demands a plan and a result format on every task; it may change the agent's style.",
       "commit": "e78020b0e1aa62dd7ddb3e1d3695d445a93e8369",
       "sector": "backend",
       "tags": [
         "csharp",
         "csharp-14",
         "dotnet-10",
-        "modernizacion"
+        "modernization"
       ]
     },
     {
@@ -2378,15 +2378,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Patrones asyncio en Python: concurrencia, cancelación y cuándo elegir async o sync.",
+      "summary": "Python asyncio patterns: concurrency, cancellation and when to pick async or sync.",
       "commit": "7e2fb559cf4b824b27f1fec49fe88f7511066d26",
       "sector": "backend",
       "tags": [
         "python",
         "asyncio",
-        "concurrencia",
+        "concurrency",
         "fastapi",
-        "rendimiento"
+        "performance"
       ]
     },
     {
@@ -2397,15 +2397,15 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Modelado en Redis: elección de estructura de datos y convenciones de nombres de claves.",
-      "caution": "Autor oficial (Redis, Inc.) pero versión 0.1.0 y poca tracción.",
+      "summary": "Redis modeling: choosing data structures and key naming conventions.",
+      "caution": "Official author (Redis, Inc.) but version 0.1.0 and little traction.",
       "commit": "e7bf13aca33b8c94b52b97512008d4f14c8cf5e9",
-      "sector": "arquitectura-datos",
+      "sector": "data-architecture",
       "tags": [
         "redis",
-        "modelado",
+        "modeling",
         "cache",
-        "claves",
+        "keys",
         "nosql"
       ]
     }
@@ -2416,47 +2416,47 @@
       "name": "microsoft-learn",
       "install": "claude mcp add --transport http -s user microsoft-learn https://learn.microsoft.com/api/mcp",
       "auth": "No",
-      "summary": "Busca y lee la documentación oficial de Microsoft.",
+      "summary": "Search and read official Microsoft documentation.",
       "daily": true
     },
     {
       "domain": "microsoft-data",
       "name": "fabric",
       "install": "claude mcp add -s user fabric -- npx -y @microsoft/fabric-mcp@latest server start --read-only",
-      "auth": "Sesión de az",
-      "summary": "API y esquemas de items de Fabric, OneLake. Solo lectura.",
+      "auth": "az session",
+      "summary": "Fabric API and item schemas, OneLake. Read-only.",
       "daily": true
     },
     {
       "domain": "microsoft-data",
       "name": "fabric-rti",
-      "install": "uvx microsoft-fabric-rti-mcp (con FABRIC_RTI_ALLOWED_TOOLS de lectura)",
-      "auth": "Sesión de az",
-      "summary": "Eventhouse/KQL, Eventstream, Activator, Map. Limitado a 19 herramientas de lectura.",
+      "install": "uvx microsoft-fabric-rti-mcp (with FABRIC_RTI_ALLOWED_TOOLS limited to read tools)",
+      "auth": "az session",
+      "summary": "Eventhouse/KQL, Eventstream, Activator, Map. Limited to 19 read-only tools.",
       "daily": true
     },
     {
       "domain": "microsoft-data",
       "name": "powerbi-modeling",
       "install": "claude mcp add -s user powerbi-modeling -- npx -y @microsoft/powerbi-modeling-mcp@latest --start --accept-eula",
-      "auth": "Cuenta de Power BI",
-      "summary": "Leer y editar modelos semánticos (medidas, relaciones, TMDL). Puede escribir.",
+      "auth": "Power BI account",
+      "summary": "Read and edit semantic models (measures, relationships, TMDL). Can write.",
       "daily": true
     },
     {
       "domain": "devops-cloud",
       "name": "azure",
       "install": "claude mcp add -s user azure -- npx -y @azure/mcp@latest server start --read-only",
-      "auth": "Sesión de az",
-      "summary": "Recursos de Azure. Solo lectura.",
+      "auth": "az session",
+      "summary": "Azure resources. Read-only.",
       "daily": true
     },
     {
       "domain": "devops-cloud",
       "name": "azure-devops",
-      "install": "claude mcp add -s user azure-devops -- npx -y @azure-devops/mcp@latest <tu-organizacion> --authentication azcli",
-      "auth": "Sesión de az",
-      "summary": "Repos, PRs, pipelines y work items de tu organización. Puede escribir.",
+      "install": "claude mcp add -s user azure-devops -- npx -y @azure-devops/mcp@latest <your-organization> --authentication azcli",
+      "auth": "az session",
+      "summary": "Repos, PRs, pipelines and work items in your organization. Can write.",
       "daily": true
     },
     {
@@ -2464,7 +2464,7 @@
       "name": "playwright",
       "install": "claude mcp add -s user playwright -- npx -y @playwright/mcp@latest",
       "auth": "No",
-      "summary": "Navegador automatizado para pruebas y QA visual.",
+      "summary": "Automated browser for testing and visual QA.",
       "daily": true
     },
     {
@@ -2472,15 +2472,15 @@
       "name": "markitdown",
       "install": "uvx markitdown-mcp",
       "auth": "No",
-      "summary": "Convierte PDF/Word/Excel/PPT/HTML/imágenes a Markdown.",
+      "summary": "Converts PDF/Word/Excel/PPT/HTML/images to Markdown.",
       "daily": true
     },
     {
       "domain": "ai-engineering",
       "name": "context7",
       "install": "claude mcp add --scope user --transport http context7 https://mcp.context7.com/mcp",
-      "auth": "API key gratuita opcional",
-      "summary": "Documentación actualizada de librerías y frameworks.",
+      "auth": "Optional free API key",
+      "summary": "Up-to-date documentation for libraries and frameworks.",
       "daily": false
     },
     {
@@ -2488,7 +2488,7 @@
       "name": "serena",
       "install": "uv tool install -p 3.13 serena-agent && claude mcp add --scope user serena -- serena start-mcp-server --context claude-code --project-from-cwd",
       "auth": "No",
-      "summary": "Navegación semántica de código vía LSP (GPL-3).",
+      "summary": "Semantic code navigation via LSP (GPL-3).",
       "daily": false
     },
     {
@@ -2496,39 +2496,39 @@
       "name": "langchain-docs",
       "install": "claude mcp add --scope user --transport http docs-langchain https://docs.langchain.com/mcp",
       "auth": "No",
-      "summary": "Documentación de LangChain.",
+      "summary": "LangChain documentation.",
       "daily": false
     },
     {
       "domain": "ai-engineering",
       "name": "huggingface",
       "install": "claude mcp add --scope user --transport http hf-mcp-server \"https://huggingface.co/mcp?login\"",
-      "auth": "Cuenta HF (OAuth)",
-      "summary": "Hub de Hugging Face.",
+      "auth": "HF account (OAuth)",
+      "summary": "Hugging Face Hub.",
       "daily": false
     },
     {
       "domain": "data-engineering",
       "name": "dbt",
-      "install": "claude mcp add dbt -s user -e DBT_PROJECT_DIR=<ruta> -e DBT_PATH=<dbt.exe> -- uvx dbt-mcp",
-      "auth": "No (dbt Core local)",
-      "summary": "dbt oficial; run/build escriben en el warehouse.",
+      "install": "claude mcp add dbt -s user -e DBT_PROJECT_DIR=<path> -e DBT_PATH=<dbt.exe> -- uvx dbt-mcp",
+      "auth": "No (local dbt Core)",
+      "summary": "Official dbt; run/build write to the warehouse.",
       "daily": false
     },
     {
       "domain": "data-engineering",
       "name": "postgres-pro",
       "install": "claude mcp add postgres -s user -e DATABASE_URI=postgresql://... -- uvx postgres-mcp --access-mode=restricted",
-      "auth": "Credenciales de la BD",
-      "summary": "Postgres en solo lectura con límite de tiempo.",
+      "auth": "Database credentials",
+      "summary": "Read-only Postgres with a time limit.",
       "daily": false
     },
     {
       "domain": "microsoft-data",
       "name": "dax-performance-tuner",
-      "install": "Compilar microsoft/fabric-toolbox tools/DAXPerformanceTunerMCPServer (setup.ps1, .NET 8) y claude mcp add dax-tuner -s user -- <ruta>\\dax-performance-tuner.exe --start",
-      "auth": "Entra (XMLA o Desktop)",
-      "summary": "Optimización de DAX con trazas; cuidado con el consumo de capacidad.",
+      "install": "Build microsoft/fabric-toolbox tools/DAXPerformanceTunerMCPServer (setup.ps1, .NET 8) and claude mcp add dax-tuner -s user -- <path>\\dax-performance-tuner.exe --start",
+      "auth": "Entra (XMLA or Desktop)",
+      "summary": "DAX optimization with traces; mind capacity consumption.",
       "daily": false
     },
     {
@@ -2536,7 +2536,7 @@
       "name": "fabric-iq",
       "install": "claude mcp add --transport http fabriciq https://fabriciq.svc.cloud.microsoft/v1/mcp/fabriciq --header \"X-VARIANTS: Fabric.Routing.FabricIQ.V1\"",
       "auth": "Entra OAuth",
-      "summary": "Consumo de modelos semánticos que recomienda Learn.",
+      "summary": "Semantic model consumption, as recommended by Learn.",
       "unverified": true,
       "daily": false
     },
@@ -2544,8 +2544,8 @@
       "domain": "microsoft-data",
       "name": "powerbi-remote",
       "install": "claude mcp add --transport http powerbi-remote https://api.fabric.microsoft.com/v1/mcp/powerbi",
-      "auth": "Entra; requiere tenant setting y app registration",
-      "summary": "DAX de solo lectura sobre modelos publicados.",
+      "auth": "Entra; requires a tenant setting and an app registration",
+      "summary": "Read-only DAX over published models.",
       "unverified": true,
       "daily": false
     },
@@ -2554,15 +2554,15 @@
       "name": "duckdb",
       "install": "claude mcp add --scope user duckdb --transport stdio -- uvx mcp-server-motherduck --db-path :memory:",
       "auth": "No",
-      "summary": "SQL sobre ficheros locales con DuckDB (sin --read-write = lectura).",
+      "summary": "SQL over local files with DuckDB (no --read-write means read-only).",
       "daily": false
     },
     {
       "domain": "data-analysis",
       "name": "jupyter",
       "install": "claude mcp add jupyter -s user -e JUPYTER_URL=http://localhost:8888 -e JUPYTER_TOKEN=<token> -- uvx jupyter-mcp-server@latest",
-      "auth": "Token de JupyterLab local",
-      "summary": "Trabajar con notebooks de un JupyterLab local.",
+      "auth": "Local JupyterLab token",
+      "summary": "Work with notebooks in a local JupyterLab.",
       "daily": false
     },
     {
@@ -2570,7 +2570,7 @@
       "name": "chrome-devtools",
       "install": "claude mcp add --scope project chrome-devtools -- cmd /c npx -y chrome-devtools-mcp@latest",
       "auth": "No",
-      "summary": "Trazas de rendimiento, LCP/INP y memoria en un DevTools real.",
+      "summary": "Performance traces, LCP/INP and memory in a real DevTools.",
       "daily": false
     },
     {
@@ -2578,7 +2578,7 @@
       "name": "shadcn",
       "install": "claude mcp add --scope project shadcn -- cmd /c npx -y shadcn@latest mcp",
       "auth": "No",
-      "summary": "Registry de componentes shadcn.",
+      "summary": "shadcn component registry.",
       "daily": false
     },
     {
@@ -2586,7 +2586,7 @@
       "name": "next-devtools",
       "install": "claude mcp add --scope project next-devtools -- cmd /c npx -y next-devtools-mcp@latest",
       "auth": "No",
-      "summary": "Depuración de apps Next.js.",
+      "summary": "Debugging Next.js apps.",
       "daily": false
     },
     {
@@ -2594,31 +2594,31 @@
       "name": "mobile-mcp",
       "install": "claude mcp add --scope project mobile-mcp -- cmd /c npx -y @mobilenext/mobile-mcp@latest",
       "auth": "No",
-      "summary": "Controlar emuladores y dispositivos Android (iOS solo en macOS).",
+      "summary": "Control Android emulators and devices (iOS on macOS only).",
       "daily": false
     },
     {
       "domain": "ux-ui-design",
       "name": "figma",
       "install": "claude mcp add --scope project --transport http figma https://mcp.figma.com/mcp",
-      "auth": "Cuenta Figma con asiento Dev/Full",
-      "summary": "Diseño a código y escritura en el lienzo.",
+      "auth": "Figma account with a Dev/Full seat",
+      "summary": "Design to code and writing to the canvas.",
       "daily": false
     },
     {
       "domain": "cybersecurity",
       "name": "snyk",
       "install": "claude mcp add snyk -s user -- cmd /c npx -y snyk@latest mcp -t stdio",
-      "auth": "Cuenta Snyk (plan gratuito)",
-      "summary": "SCA, SAST e IaC con Snyk.",
+      "auth": "Snyk account (free plan)",
+      "summary": "SCA, SAST and IaC with Snyk.",
       "daily": false
     },
     {
       "domain": "cybersecurity",
       "name": "semgrep",
-      "install": "claude mcp add semgrep -s user -- docker run -i --rm -v C:/ruta/repo:/src semgrep/semgrep semgrep mcp -t stdio",
-      "auth": "No para escaneo local",
-      "summary": "Semgrep vía Docker (el repo semgrep/mcp está archivado).",
+      "install": "claude mcp add semgrep -s user -- docker run -i --rm -v C:/path/to/repo:/src semgrep/semgrep semgrep mcp -t stdio",
+      "auth": "Not needed for local scans",
+      "summary": "Semgrep via Docker (the semgrep/mcp repo is archived).",
       "unverified": true,
       "daily": false
     },
@@ -2626,16 +2626,16 @@
       "domain": "devops-cloud",
       "name": "terraform",
       "install": "claude mcp add terraform -s user -t stdio -- docker run -i --rm hashicorp/terraform-mcp-server:1.3.0",
-      "auth": "Docker; TFE_TOKEN solo para HCP",
-      "summary": "Registro de providers y módulos de Terraform.",
+      "auth": "Docker; TFE_TOKEN only for HCP",
+      "summary": "Terraform provider and module registry.",
       "daily": false
     },
     {
       "domain": "devops-cloud",
       "name": "kubernetes",
-      "install": "claude mcp add kubernetes -s user -e KUBECONFIG=<kubeconfig solo lectura> -- cmd /c npx -y kubernetes-mcp-server@latest --config <toml con read_only = true>",
-      "auth": "Kubeconfig de solo lectura",
-      "summary": "Clústeres Kubernetes en solo lectura.",
+      "install": "claude mcp add kubernetes -s user -e KUBECONFIG=<read-only kubeconfig> -- cmd /c npx -y kubernetes-mcp-server@latest --config <toml with read_only = true>",
+      "auth": "Read-only kubeconfig",
+      "summary": "Read-only Kubernetes clusters.",
       "unverified": true,
       "daily": false
     },
@@ -2644,7 +2644,7 @@
       "name": "k6",
       "install": "claude mcp add --scope=user --transport=stdio k6 -- docker run --rm -i grafana/mcp-k6",
       "auth": "Docker",
-      "summary": "Pruebas de carga con k6.",
+      "summary": "Load testing with k6.",
       "daily": false
     }
   ]

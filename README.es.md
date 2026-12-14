@@ -28,8 +28,8 @@ Claude solo ve siempre una skill pequeña, el router. Lo demás se queda en disc
 | Paso | Qué lee Claude | Coste estimado |
 |---|---|---|
 | Siempre cargado | descripción del router (nombra tus dominios activos) | ~240 tokens |
-| 1 | `INDEX.md`: la tabla de dominios | ~650 tokens (340 con tres dominios) |
-| 2 | `domains/<dominio>/INDEX.md`: una línea por skill | de 430 a 1.350 tokens |
+| 1 | `INDEX.md`: la tabla de dominios | ~630 tokens (330 con tres dominios) |
+| 2 | `domains/<dominio>/INDEX.md`: una línea por skill | de 420 a 1.340 tokens |
 | 3 | el único `SKILL.md` elegido | lo que pese esa skill |
 
 La primera versión del índice tenía dos niveles y una consulta de ingeniería de datos costaba unos 8.400 tokens.
@@ -48,7 +48,7 @@ MCP (recomendados, nunca instalados por ti) en **12 dominios**. Ver [CATALOG.md]
 | `audit` | lista scripts y patrones de riesgo de cada skill y escribe `AUDIT.md` |
 | `build [--stats]` | regenera los índices y mide su coste en tokens |
 | `install [--dry-run]` / `uninstall` | pone o quita router, agentes y hooks en `~/.claude` |
-| `check` | compara cada commit con su origen, en solo lectura, y escribe `reviews/estado-*.md` |
+| `check` | compara cada commit con su origen, en solo lectura, y escribe `reviews/status-*.md` |
 | `doctor` | comprueba que todo sigue siendo verdad: commits, huellas, índice, hooks, registro de uso, revisiones |
 
 ## Seguridad, en corto
@@ -71,13 +71,13 @@ coste no se multiplica.
 
 | Agente | Modelo | Para qué |
 |---|---|---|
-| `investigador` | Haiku | buscar y resumir, solo lectura |
-| `implementador` | Sonnet | un cambio acotado, verificado con tests |
-| `revisor` | Sonnet | revisar un diff contra su especificación, solo lectura |
-| `analista-datos` | Sonnet | validar datos y SQL con herramientas MCP de lectura |
-| `documentador` | Haiku | documentación |
+| `researcher` | Haiku | buscar y resumir, solo lectura |
+| `implementer` | Sonnet | un cambio acotado, verificado con tests |
+| `reviewer` | Sonnet | revisar un diff contra su especificación, solo lectura |
+| `data-analyst` | Sonnet | validar datos y SQL con herramientas MCP de lectura |
+| `documenter` | Haiku | documentación |
 
-El manual es [orchestrator/ORQUESTACION.md](orchestrator/ORQUESTACION.md). La skill `kickoff-proyecto` escribe una
+El manual es [orchestrator/ORCHESTRATION.md](orchestrator/ORCHESTRATION.md). La skill `project-kickoff` escribe una
 propuesta `.claude/PROJECT_KIT.md` por proyecto (qué skills, agentes y MCP usar) y no instala nada sin tu OK.
 
 ## Mantenerlo al día
@@ -87,7 +87,7 @@ determinista sin LLM y después Claude sin interfaz, que solo puede leer, buscar
 `reviews/`. En el README en inglés tienes cómo programarla cada dos semanas en Windows y con cron.
 
 Un hook de SessionStart te avisa cuando hay una propuesta esperando. Aplicarla es siempre decisión tuya (skill
-`revisar-indice`).
+`review-index`).
 
 ## Añadir una skill
 
@@ -96,7 +96,7 @@ Añade una entrada a `catalog.json` (`"mode": "vendor"` para descargarla, `"link
 
 ## Estado y límites
 
-- Los resúmenes del catálogo, los prompts de los agentes y los mensajes de las herramientas están en castellano.
+- Todo el repo está en inglés (catálogo, agentes, herramientas y documentación). Este README es la única página en castellano.
 - Probado sin red con `python -m unittest discover -s tests` y de punta a punta en Linux: clon limpio, 121 skills
   descargadas a su commit, instalación, doctor y desinstalación. Los scripts de la revisión programada vienen de
   la instalación del autor en Windows y no se han ejecutado en CI.

@@ -1,5 +1,5 @@
-# Cada lunes compara las skills fijadas con su origen (solo lectura) y abre un issue con el informe.
-# No actualiza nada: aplicar cambios sigue siendo una decisión humana.
+# Every Monday: compare the pinned skills with upstream (read-only) and open an issue with the report.
+# It updates nothing: applying changes stays a human decision.
 name: check-upstream
 on:
   schedule:
@@ -16,11 +16,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Comprobar orígenes
+      - name: Check upstream
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/check_updates.py
-      - name: Abrir issue con el informe
+      - name: Open an issue with the report
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "Estado del índice $(date +%F)" --body-file "$(ls reviews/estado-*.md | tail -1)"
+        run: gh issue create --title "Index status $(date +%F)" --body-file "$(ls reviews/status-*.md | tail -1)"

@@ -1,4 +1,4 @@
-"""Pruebas sin red. Ejecutar: python -m unittest discover -s tests -v"""
+"""Offline tests. Run: python -m unittest discover -s tests -v"""
 import json
 import os
 import re
@@ -25,12 +25,12 @@ class Catalog(unittest.TestCase):
         for e in self.c["skills"]:
             self.assertIn(e["domain"], self.c["domains"], e["name"])
             self.assertTrue(e.get("summary"), e["name"])
-            self.assertNotIn((e["domain"], e["name"]), names, "duplicada")
+            self.assertNotIn((e["domain"], e["name"]), names, "duplicate")
             names.add((e["domain"], e["name"]))
             if _common.mode_of(e) in ("vendor", "support"):
-                self.assertRegex(e.get("commit", ""), r"^[0-9a-f]{40}$", f"{e['name']} sin commit fijado")
+                self.assertRegex(e.get("commit", ""), r"^[0-9a-f]{40}$", f"{e['name']} has no pinned commit")
                 self.assertRegex(e["repo"], r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
-                self.assertTrue(e.get("license"), f"{e['name']} sin licencia")
+                self.assertTrue(e.get("license"), f"{e['name']} has no license")
             else:
                 self.assertTrue(e.get("url") or e.get("repo"), e["name"])
 
@@ -59,7 +59,7 @@ class Index(unittest.TestCase):
     def test_generated_files_are_portable(self):
         for path, text in self.files.items():
             self.assertNotIn(ROOT.as_posix(), text, path)
-            self.assertNotIn("Generado el", text, path)
+            self.assertNotIn("Generated on", text, path)
 
     def test_lookup_is_cheap(self):
         self.assertLess(_common.est_tokens(self.files["INDEX.md"]), 1000)
@@ -68,7 +68,7 @@ class Index(unittest.TestCase):
 
     def test_committed_index_is_current(self):
         for path in build_index.TRACKED:
-            self.assertEqual((ROOT / path).read_text(encoding="utf-8"), self.files[path], f"{path} desfasado: python skills_index.py build")
+            self.assertEqual((ROOT / path).read_text(encoding="utf-8"), self.files[path], f"{path} is stale: python skills_index.py build")
 
     def test_scripts_without_review_are_quarantined(self):
         tmp = Path(tempfile.mkdtemp())
@@ -84,7 +84,7 @@ class Index(unittest.TestCase):
             by, _, q = build_index.collect(cat, ["data-engineering"])
             self.assertEqual(q, ["data-engineering/x"])
             self.assertEqual(by["data-engineering"]["local"], [])
-            by, _, q = build_index.collect({**cat, "skills": [{**entry, "review": "leído"}]}, ["data-engineering"])
+            by, _, q = build_index.collect({**cat, "skills": [{**entry, "review": "read"}]}, ["data-engineering"])
             self.assertEqual((len(by["data-engineering"]["local"]), q), (1, []))
         finally:
             _common.ROOT = old
@@ -102,7 +102,7 @@ class Install(unittest.TestCase):
             original = {"model": "x", "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "echo mine"}]}]}}
             (home / "settings.json").write_text(json.dumps(original), encoding="utf-8")
             self.assertEqual(self.run_tool(home, "--dry-run").returncode, 0)
-            self.assertFalse((home / "skills").exists(), "dry-run ha escrito")
+            self.assertFalse((home / "skills").exists(), "dry-run wrote files")
             for _ in range(2):
                 r = self.run_tool(home)
                 self.assertEqual(r.returncode, 0, r.stderr)
@@ -113,7 +113,7 @@ class Install(unittest.TestCase):
             router = (home / "skills" / "skills-index" / "SKILL.md").read_text(encoding="utf-8")
             self.assertNotIn("{{", router)
             self.assertIn(ROOT.as_posix(), router)
-            self.assertTrue((home / "agents" / "investigador.md").exists())
+            self.assertTrue((home / "agents" / "researcher.md").exists())
             self.assertTrue(any((home / "backups").rglob("settings.json")))
             self.assertEqual(self.run_tool(home, "--uninstall").returncode, 0)
             self.assertFalse((home / "skills" / "skills-index").exists())

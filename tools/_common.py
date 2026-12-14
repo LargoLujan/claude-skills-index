@@ -1,4 +1,4 @@
-"""Piezas compartidas por las herramientas del índice. Solo biblioteca estándar."""
+"""Shared pieces for the index tools. Standard library only."""
 import hashlib
 import json
 import re
@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog.json"
-LOCAL = ROOT / "local.json"          # ajustes de esta máquina (no se sube a git)
+LOCAL = ROOT / "local.json"          # settings for this machine (not committed)
 SCRIPT_EXT = {".py", ".sh", ".bash", ".js", ".mjs", ".cjs", ".ts", ".ps1", ".psm1", ".bat", ".cmd", ".rb", ".go", ".pl", ".exe"}
 META_FILES = (".source.json", "LICENSE.upstream", "LICENSE.note.md")
 
@@ -42,7 +42,7 @@ def save_local(data: dict):
 
 
 def enabled_domains(catalog: dict) -> list:
-    """Dominios activos en esta máquina. Sin local.json, todos."""
+    """Domains active on this machine. Without local.json, all of them."""
     chosen = load_local().get("domains")
     if not chosen:
         return list(catalog["domains"])
@@ -54,12 +54,12 @@ def mode_of(entry: dict) -> str:
 
 
 def skill_dir(entry: dict) -> Path:
-    """skills/<name> por defecto; `dest` (relativo al dominio) para carpetas de apoyo."""
+    """skills/<name> by default; `dest` (relative to the domain) for support folders."""
     return ROOT / "domains" / entry["domain"] / (entry.get("dest") or f"skills/{entry['name']}")
 
 
 def tree_hash(folder: Path) -> str:
-    """sha256 del contenido de una skill (rutas y bytes), sin los ficheros de procedencia."""
+    """sha256 of a skill's content (paths and bytes), excluding the provenance files."""
     h = hashlib.sha256()
     for f in sorted(p for p in folder.rglob("*") if p.is_file() and p.name not in META_FILES):
         h.update(f.relative_to(folder).as_posix().encode("utf-8") + b"\0")
@@ -72,8 +72,8 @@ def count_scripts(folder: Path) -> int:
 
 
 def frontmatter(text: str) -> dict:
-    """name y description del frontmatter de un SKILL.md, sin dependencias externas."""
-    m = re.match(r"^﻿?---\s*\n(.*?)\n---\s*(\n|$)", text, re.DOTALL)
+    """name and description from a SKILL.md frontmatter, with no external dependencies."""
+    m = re.match(r"^\ufeff?---\s*\n(.*?)\n---\s*(\n|$)", text, re.DOTALL)
     out = {"_raw": m.group(1) if m else ""}
     for key in ("name", "description"):
         km = re.search(rf"^{key}:\s*(.+)$", out["_raw"], re.MULTILINE)
@@ -83,5 +83,5 @@ def frontmatter(text: str) -> dict:
 
 
 def est_tokens(text: str) -> int:
-    """Estimación gruesa (4 caracteres por token); sirve para comparar, no para facturar."""
+    """Rough estimate (4 characters per token); good for comparing, not for billing."""
     return (len(text) + 3) // 4

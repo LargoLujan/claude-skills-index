@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""skills-index: un índice local de skills para Claude Code que se consulta bajo demanda.
+"""skills-index: a local index of Claude Code skills, consulted on demand.
 
-    python skills_index.py setup                 todo de una vez: descarga, audita, indexa e instala
+    python skills_index.py setup                 everything in one go: download, audit, index and install
     python skills_index.py setup --domains data-engineering,microsoft-data
-                                                 lo mismo, pero solo con esos dominios
-    python skills_index.py domains               lista los dominios y cuáles tienes activos
-    python skills_index.py sync [--update]       descarga las skills al commit fijado (o las actualiza)
-    python skills_index.py audit                 busca scripts y patrones peligrosos -> AUDIT.md
-    python skills_index.py build [--stats]       regenera los índices (y mide su coste en tokens)
-    python skills_index.py install [--dry-run]   instala router, agentes y hooks en ~/.claude
-    python skills_index.py uninstall             quita solo lo que instaló
-    python skills_index.py check                 compara con el origen (solo lectura) -> reviews/estado-*.md
-    python skills_index.py doctor                comprueba que todo sigue en orden
+                                                 the same, with only those domains
+    python skills_index.py domains               list the domains and which ones are active here
+    python skills_index.py sync [--update]       download skills at their pinned commit (or move the pins)
+    python skills_index.py audit                 look for scripts and risky patterns -> AUDIT.md
+    python skills_index.py build [--stats]       regenerate the indexes (and measure their token cost)
+    python skills_index.py install [--dry-run]   install the router, agents and hooks into ~/.claude
+    python skills_index.py uninstall             remove only what it installed
+    python skills_index.py check                 compare with upstream (read-only) -> reviews/status-*.md
+    python skills_index.py doctor                verify that everything still holds
 
-Solo necesita Python 3.9+ y git. Sin dependencias que instalar.
+Needs only Python 3.9+ and git. No dependencies to install.
 """
 import subprocess
 import sys
@@ -40,7 +40,7 @@ def set_domains(value: str):
         chosen = [d.strip() for d in value.split(",") if d.strip()]
         unknown = [d for d in chosen if d not in catalog["domains"]]
         if unknown:
-            sys.exit(f"Dominio desconocido: {', '.join(unknown)}. Válidos: {', '.join(catalog['domains'])}")
+            sys.exit(f"Unknown domain: {', '.join(unknown)}. Valid: {', '.join(catalog['domains'])}")
         local["domains"] = chosen
     save_local(local)
 
@@ -51,7 +51,7 @@ def show_domains():
     for slug, meta in catalog["domains"].items():
         n = sum(1 for e in catalog["skills"] if e["domain"] == slug and e.get("mode", "vendor") == "vendor")
         print(f" [{'x' if slug in active else ' '}] {slug:<22} {n:>3} skills  {meta['title']}")
-    print("\nCambiar: python skills_index.py setup --domains a,b   (o --domains all)")
+    print("\nChange with: python skills_index.py setup --domains a,b   (or --domains all)")
 
 
 def main():
@@ -73,7 +73,7 @@ def main():
         for step in ("sync", "audit", "build"):
             print(f"\n== {step} ==")
             if run(step):
-                sys.exit(f"\n«{step}» ha fallado: no instalo nada. Corrige lo de arriba y repite setup.")
+                sys.exit(f"\n'{step}' failed: nothing was installed. Fix the above and run setup again.")
         print("\n== install ==")
         if run("install", *rest):
             sys.exit(1)
@@ -82,7 +82,7 @@ def main():
     elif cmd in TOOLS:
         sys.exit(run(cmd, *rest))
     else:
-        sys.exit(f"Orden desconocida: {cmd}\n{__doc__}")
+        sys.exit(f"Unknown command: {cmd}\n{__doc__}")
 
 
 if __name__ == "__main__":

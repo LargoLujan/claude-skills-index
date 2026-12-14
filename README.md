@@ -28,8 +28,8 @@ Claude only ever sees one small skill, the router. Everything else stays on disk
 | Step | What Claude reads | Estimated cost |
 |---|---|---|
 | Always loaded | router description (lists your active domains) | ~240 tokens |
-| 1 | `INDEX.md`: the domain table | ~650 tokens (340 with three domains) |
-| 2 | `domains/<domain>/INDEX.md`: one line per skill | 430 to 1,350 tokens |
+| 1 | `INDEX.md`: the domain table | ~630 tokens (330 with three domains) |
+| 2 | `domains/<domain>/INDEX.md`: one line per skill | 420 to 1,340 tokens |
 | 3 | the one `SKILL.md` it picked | whatever that skill weighs |
 
 The first version of this index used two levels and cost about 8,400 tokens for a data-engineering lookup.
@@ -48,7 +48,7 @@ What is in the catalog today: **121 skills** pinned to a commit, **60** link-onl
 | `audit` | list scripts and risky patterns in every skill, write `AUDIT.md` |
 | `build [--stats]` | regenerate the indexes and measure their token cost |
 | `install [--dry-run]` / `uninstall` | add or remove the router, agents and hooks in `~/.claude` |
-| `check` | compare every pin with upstream, read-only, write `reviews/estado-*.md` |
+| `check` | compare every pin with upstream, read-only, write `reviews/status-*.md` |
 | `doctor` | verify everything still holds: pins, content hashes, index, hooks, usage log, pending reviews |
 
 ## Safety, in short
@@ -70,13 +70,13 @@ the right skills from the index. No agent can spawn other agents, so cost does n
 
 | Agent | Model | Job |
 |---|---|---|
-| `investigador` | Haiku | search and summarize, read-only |
-| `implementador` | Sonnet | one scoped change, verified with tests |
-| `revisor` | Sonnet | review a diff against its spec, read-only |
-| `analista-datos` | Sonnet | validate data and SQL through read-only MCP tools |
-| `documentador` | Haiku | documentation |
+| `researcher` | Haiku | search and summarize, read-only |
+| `implementer` | Sonnet | one scoped change, verified with tests |
+| `reviewer` | Sonnet | review a diff against its spec, read-only |
+| `data-analyst` | Sonnet | validate data and SQL through read-only MCP tools |
+| `documenter` | Haiku | documentation |
 
-The manual is [orchestrator/ORQUESTACION.md](orchestrator/ORQUESTACION.md). The `kickoff-proyecto` skill writes a
+The manual is [orchestrator/ORCHESTRATION.md](orchestrator/ORCHESTRATION.md). The `project-kickoff` skill writes a
 `.claude/PROJECT_KIT.md` proposal per project (which skills, agents and MCP servers to use) and installs nothing
 without your OK.
 
@@ -98,7 +98,7 @@ Register-ScheduledTask -TaskName 'Skills index review' -Action $a -Trigger $t
 30 9 1,15 * * /path/to/claude-skills-index/tools/refresh.sh
 ```
 
-A SessionStart hook tells you when a proposal is waiting. Applying it is always your call (`revisar-indice` skill).
+A SessionStart hook tells you when a proposal is waiting. Applying it is always your call (`review-index` skill).
 
 ## Add a skill
 
@@ -107,8 +107,8 @@ Add an entry to `catalog.json` (`"mode": "vendor"` to download, `"link"` to only
 
 ## Status and limits
 
-- Catalog summaries, agent prompts and tool messages are in Spanish. Claude does not care; humans might.
-- Tested offline with `python -m unittest discover -s tests`, and end to end on Linux: clean clone, 121 skills
+- Everything is in English. A Spanish README is kept as a courtesy.
+- Tested offline with `python -m unittest discover -s tests` (CI runs it on Linux and Windows), and end to end on Linux: clean clone, 121 skills
   downloaded at their pins, install, doctor, uninstall. The scheduled review scripts are ported from the author's
   Windows setup and have not been run in CI.
 - Token figures are estimates (4 characters per token), good for comparing layouts.

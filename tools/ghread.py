@@ -1,16 +1,16 @@
-"""Cliente de GitHub de SOLO LECTURA.
+"""READ-ONLY GitHub client.
 
-Hace únicamente peticiones GET a https://api.github.com. No existe forma de crear, modificar ni borrar nada
-con este fichero, aunque el token que se use tenga permisos de escritura. Es lo único que se le permite
-ejecutar a la revisión automática (en lugar de `gh api`, que admite POST y DELETE).
+It only sends GET requests to https://api.github.com. There is no way to create, modify or delete anything with
+this file, even if the token in use has write permissions. It is the only GitHub access the unattended review is
+allowed to run (instead of `gh api`, which accepts POST and DELETE).
 
-Uso:
+Usage:
     python tools/ghread.py repos/anthropics/skills
     python tools/ghread.py "repos/owner/repo/commits?path=skills/x&per_page=5"
     python tools/ghread.py "search/repositories?q=fabric+skills&per_page=5"
 
-Token (opcional, sube el límite de peticiones): variable GH_TOKEN o GITHUB_TOKEN; si no hay, se intenta
-`gh auth token`. Sin token funciona con el límite anónimo de GitHub.
+Token (optional, raises the rate limit): GH_TOKEN or GITHUB_TOKEN; if neither is set, `gh auth token` is tried.
+Without a token it works within GitHub's anonymous limit.
 """
 import json
 import os
@@ -42,12 +42,12 @@ def token() -> str:
 def check_path(path: str) -> str:
     path = path.lstrip("/")
     if not path.startswith(ALLOWED_PREFIX) or not SAFE.match(path) or ".." in path:
-        raise ValueError(f"ruta no permitida: {path!r}")
+        raise ValueError(f"path not allowed: {path!r}")
     return path
 
 
 def get(path: str):
-    """Devuelve (datos, None) o (None, 'código mensaje'). Nunca lanza por errores de red."""
+    """Returns (data, None) or (None, 'code message'). Never raises on network errors."""
     try:
         url = API + check_path(path)
     except ValueError as exc:
@@ -63,7 +63,7 @@ def get(path: str):
     except urllib.error.HTTPError as exc:
         return None, f"{exc.code} {exc.reason}"
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
-        return None, f"red: {exc}"
+        return None, f"network: {exc}"
 
 
 def main():

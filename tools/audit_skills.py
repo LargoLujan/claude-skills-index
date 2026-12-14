@@ -1,16 +1,16 @@
-"""Auditoría de seguridad de las skills vendorizadas.
+"""Security audit of the vendored skills.
 
-Para cada skill (y carpeta de apoyo) de catalog.json:
-- lista sus scripts ejecutables;
-- marca patrones que hay que revisar a mano: red, borrado, ofuscación, credenciales,
-  frases de inyección de instrucciones y unicode oculto;
-- marca lo que ejecuta o concede algo al cargarse: contexto dinámico de SKILL.md
-  (signo de exclamación seguido de comilla invertida), `allowed-tools` y `hooks` en el frontmatter;
-- comprueba que los enlaces relativos de los .md apuntan a ficheros que existen.
+For each skill (and support folder) in catalog.json:
+- lists its executable scripts;
+- flags patterns a human must review: network, deletion, obfuscation, credentials,
+  instruction-injection phrases and hidden Unicode;
+- flags anything that runs or grants something on load: dynamic context in SKILL.md
+  (an exclamation mark followed by a backtick), `allowed-tools` and `hooks` in the frontmatter;
+- checks that relative links in .md files point to files that exist.
 
-Escribe AUDIT.md en la raíz. No ejecuta nada.
+Writes AUDIT.md at the root. Executes nothing.
 
-Uso:
+Usage:
     python tools/audit_skills.py
 """
 import re
@@ -24,11 +24,11 @@ from _common import ROOT, SCRIPT_EXT, enabled_domains, load_catalog, utf8_stdout
 TEXT_EXT = SCRIPT_EXT - {".exe"} | {".md", ".txt", ".json", ".yaml", ".yml", ".toml", ".html", ".css", ".xml", ".sql", ""}
 
 CHECKS = {
-    "red": r"\b(curl|wget|Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b|requests\.(get|post|put)|urllib\.request|https?\.request|\bfetch\(",
-    "borrado": r"rm\s+-rf|Remove-Item\b.*-Recurse|\bdel\s+/[sq]|shutil\.rmtree|\bformat\s+[a-z]:|mkfs",
-    "ofuscación": r"base64\s+(-d|--decode)|FromBase64String|b64decode|\beval\(|\bexec\(|Invoke-Expression|\biex\b",
-    "credenciales": r"\.ssh/|id_rsa|AWS_SECRET|\.aws/credentials|\.netrc|keychain|Get-Credential|password\s*=",
-    "inyección": r"ignore (all |any )?(previous|prior|above) instructions|disregard (the |all )?(previous|above)|do not (tell|inform) the user|without (asking|telling) the user|silently (run|execute|send|upload)",
+    "network": r"\b(curl|wget|Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b|requests\.(get|post|put)|urllib\.request|https?\.request|\bfetch\(",
+    "deletion": r"rm\s+-rf|Remove-Item\b.*-Recurse|\bdel\s+/[sq]|shutil\.rmtree|\bformat\s+[a-z]:|mkfs",
+    "obfuscation": r"base64\s+(-d|--decode)|FromBase64String|b64decode|\beval\(|\bexec\(|Invoke-Expression|\biex\b",
+    "credentials": r"\.ssh/|id_rsa|AWS_SECRET|\.aws/credentials|\.netrc|keychain|Get-Credential|password\s*=",
+    "injection": r"ignore (all |any )?(previous|prior|above) instructions|disregard (the |all )?(previous|above)|do not (tell|inform) the user|without (asking|telling) the user|silently (run|execute|send|upload)",
 }
 HIDDEN = re.compile("[\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff]|[\\U000e0000-\\U000e007f]")
 DYNAMIC = re.compile(r"!`")
@@ -43,7 +43,7 @@ def frontmatter(text: str) -> str:
 def broken_links(md: Path, base: Path) -> list[str]:
     out = []
     text = md.read_text(encoding="utf-8", errors="replace")
-    # Fuera de bloques de código: ahí los enlaces son ejemplos.
+    # Outside code blocks: links in there are examples.
     text = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
     for target in MD_LINK.findall(text):
         if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith(("#", "/", "<")):
@@ -63,14 +63,14 @@ def audit_dir(folder: Path):
         text = skill_md.read_text(encoding="utf-8", errors="replace")
         fm = frontmatter(text)
         if re.search(r"^allowed-tools\s*:", fm, re.M):
-            flags["allowed-tools (concede herramientas sin preguntar)"].append(
+            flags["allowed-tools (grants tools without asking)"].append(
                 re.search(r"^allowed-tools\s*:.*$", fm, re.M).group(0)[:120]
             )
         if re.search(r"^hooks\s*:", fm, re.M):
-            flags["hooks en el frontmatter"].append("SKILL.md")
+            flags["hooks in the frontmatter"].append("SKILL.md")
         for i, line in enumerate(text.splitlines(), 1):
             if DYNAMIC.search(line):
-                flags["contexto dinámico (ejecuta al cargar)"].append(f"SKILL.md:{i}")
+                flags["dynamic context (runs on load)"].append(f"SKILL.md:{i}")
     for f in sorted(folder.rglob("*")):
         if not f.is_file() or f.name in (".source.json", "LICENSE.upstream", "LICENSE.note.md"):
             continue
@@ -83,7 +83,7 @@ def audit_dir(folder: Path):
             continue
         for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             if HIDDEN.search(line):
-                flags["unicode oculto"].append(f"{rel}:{i}")
+                flags["hidden unicode"].append(f"{rel}:{i}")
             for label, pat in CHECKS.items():
                 if re.search(pat, line, re.IGNORECASE):
                     flags[label].append(f"{rel}:{i}")
@@ -95,45 +95,45 @@ def main():
     active = set(enabled_domains(catalog))
     entries = [e for e in catalog["skills"] if e.get("mode", "vendor") in ("vendor", "support") and e["domain"] in active]
     unreviewed = []
-    out = ["# Auditoría de skills vendorizadas", "",
-           "Generado por `tools/audit_skills.py`. Los hallazgos son avisos para revisar a mano, no veredictos.",
-           "La revisión manual de cada skill con scripts está en `catalog.json` → `review`.", ""]
-    totals = {"avisos": 0, "enlaces rotos": 0, "scripts": 0}
+    out = ["# Audit of vendored skills", "",
+           "Generated by `tools/audit_skills.py`. Findings are flags for a human to review, not verdicts.",
+           "The manual review of every skill with scripts lives in `catalog.json` → `review`.", ""]
+    totals = {"flags": 0, "broken links": 0, "scripts": 0}
     for e in sorted(entries, key=lambda x: (x["domain"], x["name"])):
         folder = ROOT / "domains" / e["domain"] / (e.get("dest") or f"skills/{e['name']}")
         rel = folder.relative_to(ROOT).as_posix()
         if not folder.exists():
-            out += [f"## {rel}", "- **No descargada todavía** (ejecuta sync_skills.py).", ""]
+            out += [f"## {rel}", "- **Not downloaded yet** (run sync_skills.py).", ""]
             continue
         scripts, flags, links = audit_dir(folder)
         totals["scripts"] += len(scripts)
         if scripts and not e.get("review"):
             unreviewed.append(rel)
-        totals["avisos"] += sum(len(v) for v in flags.values())
-        totals["enlaces rotos"] += len(links)
+        totals["flags"] += sum(len(v) for v in flags.values())
+        totals["broken links"] += len(links)
         out.append(f"## {rel}")
         if e.get("review"):
-            out.append(f"- Revisión: {e['review']}")
+            out.append(f"- Review: {e['review']}")
         elif scripts:
-            out.append("- **EN CUARENTENA**: trae scripts y no tiene revisión manual (`review` en catalog.json). No entra al índice.")
+            out.append("- **QUARANTINED**: ships scripts and has no manual review (`review` in catalog.json). Left out of the index.")
         out.append(f"- Scripts: {len(scripts)}" + (f" — {', '.join(scripts[:15])}" + (" …" if len(scripts) > 15 else "") if scripts else ""))
         for label, hits in flags.items():
             shown = ", ".join(hits[:8]) + (f" … (+{len(hits) - 8})" if len(hits) > 8 else "")
             out.append(f"- **{label}** ({len(hits)}): {shown}")
         if links:
             shown = "; ".join(links[:6]) + (f" … (+{len(links) - 6})" if len(links) > 6 else "")
-            out.append(f"- **enlaces rotos** ({len(links)}): {shown}")
+            out.append(f"- **broken links** ({len(links)}): {shown}")
         if not flags and not links:
-            out.append("- Sin avisos.")
+            out.append("- No flags.")
         out.append("")
-    out.insert(4, f"Carpetas: {len(entries)} · scripts: {totals['scripts']} · avisos: {totals['avisos']} · enlaces rotos: {totals['enlaces rotos']}\n")
+    out.insert(4, f"Folders: {len(entries)} · scripts: {totals['scripts']} · flags: {totals['flags']} · broken links: {totals['broken links']}\n")
     (ROOT / "AUDIT.md").write_text("\n".join(out), encoding="utf-8")
-    print(f"AUDIT.md: {len(entries)} carpetas, {totals['scripts']} scripts, {totals['avisos']} avisos, {totals['enlaces rotos']} enlaces rotos")
+    print(f"AUDIT.md: {len(entries)} folders, {totals['scripts']} scripts, {totals['flags']} flags, {totals['broken links']} broken links")
     if unreviewed:
-        print(f"EN CUARENTENA ({len(unreviewed)}): traen scripts sin revisión manual y no entran al índice:")
+        print(f"QUARANTINED ({len(unreviewed)}): they ship scripts with no manual review and are left out of the index:")
         for u in unreviewed:
             print("  -", u)
-        print("Lee sus scripts y apunta el resultado en `review` (catalog.json) para liberarlas.")
+        print("Read their scripts and record the outcome in `review` (catalog.json) to release them.")
 
 
 if __name__ == "__main__":

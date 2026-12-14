@@ -22,7 +22,7 @@ read your files and run commands. This index treats every third-party skill as u
 - The audit is pattern matching. It finds things to read; it does not prove a skill is safe. The human review is
   the control, the audit only tells you where to look.
 - A pinned commit protects against upstream changes, not against a skill that was already bad when it was pinned.
-- Skills marked with «Ojo» in the index can write to real systems (for example Microsoft Fabric CLIs). The rules
+- Skills flagged with a caution in the index can write to real systems (for example Microsoft Fabric CLIs). The rules
   the router and agents carry (never write to production without explicit approval, no tenant-wide sweeps) are
   instructions to a model, not a sandbox. Use read-only credentials and read-only MCP modes wherever they exist.
 - Activating a whole domain as a plugin loads those skills permanently, including anything that runs on load.

@@ -1,22 +1,22 @@
-"""Instala (o quita) el índice en Claude Code: skills propias, agentes y los dos hooks.
+"""Install (or remove) the index in Claude Code: its own skills, the agents and the two hooks.
 
-Qué toca, y nada más:
-- ~/.claude/skills/<skill>/     las skills de user-skills/ (router, orquestador, kickoff-proyecto, revisar-indice)
-- ~/.claude/agents/<agente>.md  los agentes de orchestrator/agents/
-- ~/.claude/settings.json       añade dos hooks (uso y aviso de propuestas); el resto del fichero no cambia
+What it touches, and nothing else:
+- ~/.claude/skills/<skill>/    the skills in user-skills/ (router, orchestrator, project-kickoff, review-index)
+- ~/.claude/agents/<agent>.md  the agents in orchestrator/agents/
+- ~/.claude/settings.json      adds two hooks (usage log and pending-proposal notice); the rest is left as is
 
-Garantías:
-- `--dry-run` enseña el plan sin escribir nada.
-- Antes de sobrescribir un fichero distinto se guarda copia en ~/.claude/backups/skills-index-<fecha>/.
-- Se apunta todo en ~/.claude/skills-index.install.json, y `--uninstall` quita solo eso (y solo lo que no hayas
-  cambiado tú después).
-- No instala servidores MCP ni plugins: eso lo decide siempre el usuario.
+Guarantees:
+- `--dry-run` shows the plan without writing anything.
+- Before overwriting a file that differs, a copy is saved under ~/.claude/backups/skills-index-<timestamp>/.
+- Everything is recorded in ~/.claude/skills-index.install.json, and `--uninstall` removes only that (and only
+  what you have not changed since).
+- It installs no MCP servers and no plugins: that is always the user's decision.
 
-Uso:
+Usage:
     python tools/install.py [--dry-run] [--no-agents] [--no-hooks]
     python tools/install.py --uninstall [--dry-run]
 
-La carpeta de Claude Code se puede cambiar con la variable CLAUDE_CONFIG_DIR.
+Set CLAUDE_CONFIG_DIR to use a different Claude Code folder.
 """
 import argparse
 import datetime
@@ -42,7 +42,7 @@ def sha(data: bytes) -> str:
 
 
 def router_description(catalog: dict) -> str:
-    """La descripción del router es lo único que ocupa contexto siempre: solo nombra los dominios activos."""
+    """The router description is the only thing that always costs context: it names only the active domains."""
     covers = "; ".join(catalog["domains"][d].get("trigger", catalog["domains"][d]["title"]) for d in enabled_domains(catalog))
     return (f"Local curated index of specialist skills and MCP servers at {ROOT.as_posix()} covering: {covers}. "
             "Use it at the start of any substantial task in those areas when no already-loaded skill covers it, "
@@ -54,7 +54,7 @@ def render(text: str, catalog: dict) -> str:
 
 
 def plan_files(catalog: dict, agents: bool) -> dict:
-    """{destino: bytes} de todo lo que se copiaría."""
+    """{destination: bytes} for everything that would be copied."""
     home, out = claude_home(), {}
     for src in sorted((ROOT / "user-skills").rglob("*")):
         if src.is_file():
@@ -76,7 +76,7 @@ def is_ours(command: str) -> bool:
 
 
 def strip_hooks(settings: dict) -> bool:
-    """Quita de settings los hooks de este índice. Devuelve True si cambió algo."""
+    """Remove this index's hooks from settings. Returns True if anything changed."""
     changed = False
     hooks = settings.get("hooks") or {}
     for event in list(hooks):
@@ -107,7 +107,7 @@ def add_hooks(settings: dict):
 
 def backup(path: Path, stamp: str, dry: bool):
     dest = claude_home() / "backups" / f"skills-index-{stamp}" / path.relative_to(claude_home())
-    print(f"  copia de seguridad: {dest.as_posix()}")
+    print(f"  backup: {dest.as_posix()}")
     if not dry:
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, dest)
@@ -119,17 +119,17 @@ def install(args):
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     manifest_path = home / "skills-index.install.json"
     manifest = {"root": ROOT.as_posix(), "files": {}, "hooks": not args.no_hooks}
-    print(f"Destino: {home.as_posix()}" + ("  (simulación: no se escribe nada)" if args.dry_run else ""))
+    print(f"Target: {home.as_posix()}" + ("  (dry run: nothing is written)" if args.dry_run else ""))
     for dest, data in plan_files(catalog, not args.no_agents).items():
-        state = "nuevo"
+        state = "new"
         if dest.exists():
             if dest.read_bytes() == data:
-                state = "sin cambios"
+                state = "unchanged"
             else:
-                state = "actualizado"
+                state = "updated"
                 backup(dest, stamp, args.dry_run)
         print(f"  [{state}] {dest.relative_to(home).as_posix()}")
-        if not args.dry_run and state != "sin cambios":
+        if not args.dry_run and state != "unchanged":
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
         manifest["files"][dest.relative_to(home).as_posix()] = sha(data)
@@ -138,29 +138,29 @@ def install(args):
         try:
             settings = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
         except ValueError:
-            print(f"  [error] {sp.as_posix()} no es JSON válido: no lo toco. Arréglalo o usa --no-hooks.")
+            print(f"  [error] {sp.as_posix()} is not valid JSON: leaving it alone. Fix it or use --no-hooks.")
             sys.exit(1)
         before = json.dumps(settings, sort_keys=True)
         add_hooks(settings)
         if json.dumps(settings, sort_keys=True) == before:
-            print("  [sin cambios] settings.json (hooks ya registrados)")
+            print("  [unchanged] settings.json (hooks already registered)")
         else:
             if sp.exists():
                 backup(sp, stamp, args.dry_run)
-            print("  [actualizado] settings.json: hooks PostToolUse(Read) y SessionStart(startup)")
+            print("  [updated] settings.json: hooks PostToolUse(Read) and SessionStart(startup)")
             if not args.dry_run:
                 home.mkdir(parents=True, exist_ok=True)
                 sp.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if not args.dry_run:
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        print("Hecho. Reinicia Claude Code para que cargue las skills y los hooks.")
+        print("Done. Restart Claude Code so it loads the skills and hooks.")
 
 
 def uninstall(args):
     home = claude_home()
     manifest_path = home / "skills-index.install.json"
     if not manifest_path.exists():
-        print("No hay instalación registrada en", manifest_path.as_posix())
+        print("No recorded installation at", manifest_path.as_posix())
         return
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     for rel, digest in manifest["files"].items():
@@ -168,9 +168,9 @@ def uninstall(args):
         if not p.exists():
             continue
         if sha(p.read_bytes()) != digest:
-            print(f"  [conservado] {rel} (lo has modificado tú)")
+            print(f"  [kept] {rel} (you modified it)")
             continue
-        print(f"  [quitado] {rel}")
+        print(f"  [removed] {rel}")
         if not args.dry_run:
             p.unlink()
             if p.parent != home and not any(p.parent.iterdir()):
@@ -179,7 +179,7 @@ def uninstall(args):
     if sp.exists():
         settings = json.loads(sp.read_text(encoding="utf-8"))
         if strip_hooks(settings):
-            print("  [actualizado] settings.json: hooks del índice quitados")
+            print("  [updated] settings.json: index hooks removed")
             if not args.dry_run:
                 sp.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if not args.dry_run:

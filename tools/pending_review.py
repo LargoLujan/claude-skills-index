@@ -1,6 +1,6 @@
-"""Hook SessionStart: si hay una propuesta de revisión pendiente, se lo dice a Claude en una línea.
+"""SessionStart hook: if a review proposal is pending, tell Claude in one line.
 
-Solo actúa al arrancar una sesión nueva. Sin propuesta pendiente no imprime nada (cero contexto).
+It only acts when a new session starts. With no pending proposal it prints nothing (zero context).
 """
 import json
 import os
@@ -14,15 +14,15 @@ try:
     if data.get("source", "startup") == "startup" and os.path.isdir(REVIEWS):
         pending = []
         for name in sorted(os.listdir(REVIEWS)):
-            if name.startswith("propuesta-") and name.endswith(".md"):
+            if name.startswith("proposal-") and name.endswith(".md"):
                 with open(os.path.join(REVIEWS, name), encoding="utf-8") as f:
-                    if "Estado: pendiente" in f.read(600):
+                    if "Status: pending" in f.read(600):
                         pending.append(name)
         if pending:
             where = ROOT.replace("\\", "/") + "/reviews/"
-            print(f"Hay {len(pending)} propuesta(s) de revisión del índice de skills pendiente(s) de OK en {where}: "
-                  f"{', '.join(pending)}. Menciónalo al usuario en una línea y ofrécele revisarla con la skill "
-                  "revisar-indice. No la apliques sin su OK.")
+            print(f"There are {len(pending)} skills index review proposal(s) awaiting approval in {where}: "
+                  f"{', '.join(pending)}. Mention it to the user in one line and offer to go through it with the "
+                  "review-index skill. Do not apply it without their approval.")
 except Exception:
     pass
 sys.exit(0)

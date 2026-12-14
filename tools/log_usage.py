@@ -1,8 +1,8 @@
-"""Hook PostToolUse (Read): apunta en usage/usage.jsonl cada lectura de un SKILL.md del índice.
+"""PostToolUse hook (Read): records every read of an index SKILL.md in usage/usage.jsonl.
 
-Lo registra `skills_index.py install` en ~/.claude/settings.json con matcher `Read`; el filtro por ruta se hace
-aquí, así que no depende de cómo escriba cada sistema las rutas. Guarda lo mínimo: fecha, dominio, skill y tipo de
-agente. Ni rutas del proyecto ni identificadores de sesión. Nunca falla ni imprime nada.
+`skills_index.py install` registers it in ~/.claude/settings.json with the `Read` matcher; path filtering happens
+here, so it does not depend on how each system writes paths. It stores the minimum: timestamp, domain, skill and
+agent type. No project paths and no session ids. It never fails and never prints anything.
 """
 import datetime
 import json
@@ -24,7 +24,7 @@ try:
         base = norm(os.path.join(ROOT, "domains")) + "/"
         full = norm(path)
         if full.startswith(base):
-            parts = full[len(base):].split("/")          # <dominio>/skills/<skill>/SKILL.md
+            parts = full[len(base):].split("/")          # <domain>/skills/<skill>/SKILL.md
             if len(parts) == 4 and parts[1] == "skills":
                 row = {"ts": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                        "domain": parts[0], "skill": parts[2], "agent_type": data.get("agent_type")}

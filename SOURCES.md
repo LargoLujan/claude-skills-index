@@ -1,42 +1,42 @@
-# Fuentes y catálogos
+# Sources and catalogs
 
-Dónde buscar skills, plugins y servidores MCP, y cuánto fiarse de cada sitio. Valoración de octubre de 2026.
+Where to look for skills, plugins and MCP servers, and how much to trust each place. Assessed in October 2026.
 
-## Catálogos de skills y plugins
+## Skill and plugin catalogs
 
-| Fuente | Qué es | Confianza | Notas |
+| Source | What it is | Trust | Notes |
 |---|---|---|---|
-| [anthropics/skills](https://github.com/anthropics/skills) | Repo oficial de skills | Alta | Referencia del formato. Apache-2.0 por skill, salvo docx/pdf/pptx/xlsx (source-available). |
-| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Marketplace oficial (viene preinstalado) | Alta | ~315 plugins, incluidos los de vendors (Figma, Expo, Qt, deepeval, MLflow, HF…). |
-| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Plugins oficiales por área (data, design, engineering…) | Alta | Incluye el plugin `engineering`. |
-| [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community) | Marketplace comunitario | Media | Volumen grande con escaneo automático, sin curación humana. |
-| [skills.sh](https://skills.sh) + [vercel-labs/skills](https://github.com/vercel-labs/skills) | Directorio con ranking por instalaciones reales | Alta como señal | Sirve para ver qué usa la gente de verdad; tiene sección de auditorías. |
-| [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | Lista curada | Alta-media | Buen índice de skills oficiales de vendors. |
-| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | Lista curada (skills, hooks, flujos) | Alta | CC BY-NC-ND: solo enlazar, nunca copiar. |
-| [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | Lista | Media | Mucha tracción, sesgo hacia Composio. |
-| [github/awesome-copilot](https://github.com/github/awesome-copilot) | Skills, instrucciones y agentes de la comunidad Copilot | Alta | MIT. Mucho contenido de SQL, Power BI, Azure y seguridad. |
-| [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Skills oficiales de Fabric y Power BI | Alta | Recomendado por Learn. Envía telemetría y algunas skills escriben en el tenant. |
-| claude-plugins.dev · aitmpl.com | Agregadores | Media | Descargas, estrellas e instalación en una línea. |
-| skillsmp.com | Agregador masivo | Baja | Millones de skills sin verificación. |
+| [anthropics/skills](https://github.com/anthropics/skills) | Official skills repo | High | The format reference. Apache-2.0 per skill, except docx/pdf/pptx/xlsx (source-available). |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Official marketplace (preinstalled) | High | About 315 plugins, including vendor ones (Figma, Expo, Qt, deepeval, MLflow, HF…). |
+| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Official plugins by area (data, design, engineering…) | High | Includes the `engineering` plugin. |
+| [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community) | Community marketplace | Medium | High volume with automated scanning, no human curation. |
+| [skills.sh](https://skills.sh) + [vercel-labs/skills](https://github.com/vercel-labs/skills) | Directory ranked by real installs | High as a signal | Shows what people actually use; has an audits section. |
+| [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | Curated list | Medium-high | Good index of official vendor skills. |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | Curated list (skills, hooks, workflows) | High | CC BY-NC-ND: link only, never copy. |
+| [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | List | Medium | Lots of traction, biased toward Composio. |
+| [github/awesome-copilot](https://github.com/github/awesome-copilot) | Skills, instructions and agents from the Copilot community | High | MIT. Plenty of SQL, Power BI, Azure and security content. |
+| [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Official Fabric and Power BI skills | High | Recommended by Learn. Sends telemetry, and some skills write to the tenant. |
+| claude-plugins.dev · aitmpl.com | Aggregators | Medium | Downloads, stars and one-line installs. |
+| skillsmp.com | Mass aggregator | Low | Huge numbers of unverified skills. |
 
-## Catálogos de servidores MCP
+## MCP server catalogs
 
-| Fuente | Confianza | Notas |
+| Source | Trust | Notes |
 |---|---|---|
-| [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io) | Alta | Registro canónico del protocolo. |
-| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | Alta | Servidores de referencia y lista de oficiales de terceros. |
-| [microsoft/mcp](https://github.com/microsoft/mcp) | Alta | Catálogo oficial de MCP de Microsoft (Azure, Fabric, Learn, DevOps…). |
-| [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | Media | Enorme y sin verificar. |
-| [smithery.ai](https://smithery.ai) | Media | Contadores de uso, pero aloja servidores como proxy: las credenciales pasan por terceros. |
+| [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io) | High | The protocol's canonical registry. |
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | High | Reference servers and a list of official third-party ones. |
+| [microsoft/mcp](https://github.com/microsoft/mcp) | High | Microsoft's official MCP catalog (Azure, Fabric, Learn, DevOps…). |
+| [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | Medium | Huge and unverified. |
+| [smithery.ai](https://smithery.ai) | Medium | Usage counters, but it hosts servers as a proxy: credentials pass through a third party. |
 
-## Reglas que salen de la investigación
+## Rules that came out of the research
 
-- **Hay skills maliciosas en circulación**: el estudio ToxicSkills de Snyk (febrero de 2026) analizó 3.984 skills de
-  ClawHub y skills.sh y encontró algún fallo crítico en el 13,4 % y 76 cargas maliciosas confirmadas
-  (https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/). Por eso aquí solo entran skills de fuentes
-  oficiales o con tracción real, fijadas a un commit y con sus scripts leídos (`AUDIT.md`).
-- **Desconfiar de clones con estrellas infladas** (patrón `rNN-<owner>-awesome-claude-skills-<tema>`).
-- **Muchas skills y pocos MCP**: una skill cuesta unas decenas de tokens hasta que se usa; los MCP añaden
-  definiciones de herramientas. MCP por proyecto mejor que global.
-- **Licencias**: MIT, Apache y BSD se copian conservando la licencia. CC-BY-SA (Trail of Bits) y MPL (HashiCorp)
-  se copian sin modificar. GPL, CC-BY-NC, propietarias y repos sin licencia: solo enlazar.
+- **Malicious skills are in circulation**: Snyk's ToxicSkills study (February 2026) scanned 3,984 skills from ClawHub
+  and skills.sh and found a critical issue in 13.4% of them, plus 76 confirmed malicious payloads
+  (https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/). That is why only skills from official
+  sources or with real traction get in here, pinned to a commit and with their scripts read (`AUDIT.md`).
+- **Distrust clones with inflated stars** (the `rNN-<owner>-awesome-claude-skills-<topic>` pattern).
+- **Many skills, few MCP servers**: a skill in this index costs nothing until it is used; MCP servers add tool
+  definitions to every session. Prefer MCP servers at project scope over global.
+- **Licenses**: MIT, Apache and BSD are copied keeping the license. CC-BY-SA (Trail of Bits) and MPL (HashiCorp) are
+  copied unmodified. GPL, CC-BY-NC, proprietary and unlicensed repos: link only.
