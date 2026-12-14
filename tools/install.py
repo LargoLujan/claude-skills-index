@@ -2,7 +2,7 @@
 
 What it touches, and nothing else:
 - ~/.claude/skills/<skill>/    the skills in user-skills/ (router, orchestrator, project-kickoff, review-index)
-- ~/.claude/agents/<agent>.md  the agents in orchestrator/agents/
+- ~/.claude/agents/<agent>.md  the agents in orchestrator/agents/ (plus this machine's extra tools, see below)
 - ~/.claude/settings.json      adds two hooks (usage log and pending-proposal notice); the rest is left as is
 
 Guarantees:
@@ -11,6 +11,11 @@ Guarantees:
 - Everything is recorded in ~/.claude/skills-index.install.json, and `--uninstall` removes only that (and only
   what you have not changed since).
 - It installs no MCP servers and no plugins: that is always the user's decision.
+
+Extra tools for an agent, such as the read tools of your own MCP servers, go in local.json (never committed):
+    {"agent_tools": {"data-analyst": ["mcp__my-sql__query", "mcp__my-sql__describe_object"]}}
+They are added to the agent's `tools:` line on install, so reinstalling keeps them. A tool the agent lists in
+`disallowedTools` is refused.
 
 Usage:
     python tools/install.py [--dry-run] [--no-agents] [--no-hooks]
@@ -23,12 +28,13 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import ROOT, enabled_domains, load_catalog, utf8_stdout  # noqa: E402
+from _common import ROOT, enabled_domains, load_catalog, load_local, utf8_stdout  # noqa: E402
 
 HOOKS = {"PostToolUse": ("Read", "log_usage.py"), "SessionStart": ("startup", "pending_review.py")}
 
@@ -53,17 +59,56 @@ def render(text: str, catalog: dict) -> str:
     return text.replace("{{ROOT}}", ROOT.as_posix()).replace("{{ROUTER_DESCRIPTION}}", router_description(catalog))
 
 
-def plan_files(catalog: dict, agents: bool) -> dict:
+def add_local_tools(text: str, agent: str, extra) -> str:
+    """Add this machine's extra tools (local.json "agent_tools") to an agent's `tools:` line.
+
+    It can widen what an agent may use, never past its `disallowedTools`: a disallowed tool stops the install.
+    An agent with no `tools:` line already has every tool, so it is left as is.
+    """
+    if not extra:
+        return text
+    if not isinstance(extra, list) or not all(isinstance(t, str) and t.strip() and not re.search(r"[,\r\n]", t)
+                                              for t in extra):
+        sys.exit(f"local.json agent_tools.{agent}: expected a list of tool names, without commas or line breaks")
+    m = re.match(r"---\n(.*?)\n---", text, re.DOTALL)
+    front = m.group(1) if m else ""
+
+    def listed(key):
+        km = re.search(rf"(?m)^{key}:[ \t]*(.*)$", front)
+        return None if km is None else [t.strip() for t in km.group(1).split(",") if t.strip()]
+
+    tools, banned = listed("tools"), listed("disallowedTools") or []
+    refused = [t.strip() for t in extra if t.strip() in banned]
+    if refused:
+        sys.exit(f"local.json agent_tools.{agent}: {', '.join(refused)} is disallowed for this agent")
+    if tools is None:
+        print(f"  [note] {agent} has no tools: line (it already has every tool): its agent_tools are ignored")
+        return text
+    for t in extra:
+        if t.strip() not in tools:
+            tools.append(t.strip())
+    new_front = re.sub(r"(?m)^tools:[ \t]*.*$", lambda _: "tools: " + ", ".join(tools), front, count=1)
+    return text.replace(front, new_front, 1)
+
+
+def plan_files(catalog: dict, agents: bool, local: dict = None) -> dict:
     """{destination: bytes} for everything that would be copied."""
     home, out = claude_home(), {}
+    extra = (load_local() if local is None else local).get("agent_tools") or {}
+    if not isinstance(extra, dict):
+        sys.exit('local.json agent_tools: expected {"<agent>": ["<tool>", ...]}')
     for src in sorted((ROOT / "user-skills").rglob("*")):
         if src.is_file():
             rel = src.relative_to(ROOT / "user-skills")
             data = render(src.read_text(encoding="utf-8"), catalog).encode("utf-8") if src.suffix == ".md" else src.read_bytes()
             out[home / "skills" / rel] = data
     if agents:
-        for src in sorted((ROOT / "orchestrator" / "agents").glob("*.md")):
-            out[home / "agents" / src.name] = render(src.read_text(encoding="utf-8"), catalog).encode("utf-8")
+        sources = sorted((ROOT / "orchestrator" / "agents").glob("*.md"))
+        for src in sources:
+            text = add_local_tools(render(src.read_text(encoding="utf-8"), catalog), src.stem, extra.get(src.stem))
+            out[home / "agents" / src.name] = text.encode("utf-8")
+        for name in sorted(set(extra) - {s.stem for s in sources}):
+            print(f"  [note] local.json agent_tools: there is no agent named {name}")
     return out
 
 

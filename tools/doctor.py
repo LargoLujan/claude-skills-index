@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_index  # noqa: E402
 import install as inst  # noqa: E402
-from _common import ROOT, enabled_domains, load_catalog, mode_of, skill_dir, tree_hash, utf8_stdout  # noqa: E402
+from _common import ROOT, enabled_domains, load_catalog, load_local, mode_of, skill_dir, tree_hash, utf8_stdout  # noqa: E402
 
 REVIEW_MAX_DAYS = 21
 USAGE_MAX_IDLE_DAYS = 21
@@ -88,6 +88,13 @@ def main():
              else f"The installation points at {m.get('root')}: reinstall")
         gone = [f for f in m["files"] if not (home / f).exists()]
         line(BAD if gone else OK, f"Skills and agents installed: {len(m['files']) - len(gone)}/{len(m['files'])}")
+        extra = load_local().get("agent_tools") or {}
+        for agent, tools in sorted(extra.items() if isinstance(extra, dict) else []):
+            f = home / "agents" / f"{agent}.md"
+            have = f.read_text(encoding="utf-8") if f.exists() else ""
+            absent = [t for t in tools if t not in have]
+            line(WARN if absent else OK, f"Extra tools for {agent} (local.json): {len(tools) - len(absent)}/{len(tools)} installed"
+                 + (" -> python skills_index.py install" if absent else ""))
         if m.get("hooks"):
             try:
                 settings = json.loads((home / "settings.json").read_text(encoding="utf-8"))

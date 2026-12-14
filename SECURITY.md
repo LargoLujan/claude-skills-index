@@ -14,6 +14,7 @@ read your files and run commands. This index treats every third-party skill as u
 | Skills that grant themselves tools or run on load | The audit flags `allowed-tools`, `hooks` and dynamic context in `SKILL.md` | `AUDIT.md` |
 | The unattended review writes somewhere it should not | It may only read, search, GET from GitHub and write under `reviews/` | `tools/refresh.*`, `tools/ghread.py` |
 | The installer damages your Claude Code setup | Dry run, backups, manifest, exact uninstall; only two hook entries are added to `settings.json` | `tools/install.py` |
+| A local setting lets an agent write or spawn agents | `agent_tools` in `local.json` cannot add a tool the agent lists in `disallowedTools` (`Edit`, `Write`, `Agent` for the read-only agents) | `tools/install.py` |
 | The usage log leaks project details | It records timestamp, domain, skill and agent type. No paths, no session ids | `tools/log_usage.py` |
 | License violations | Skills are not redistributed here; non-copyable licenses are link-only | `catalog.json` (`mode`) |
 
@@ -25,6 +26,8 @@ read your files and run commands. This index treats every third-party skill as u
 - Skills flagged with a caution in the index can write to real systems (for example Microsoft Fabric CLIs). The rules
   the router and agents carry (never write to production without explicit approval, no tenant-wide sweeps) are
   instructions to a model, not a sandbox. Use read-only credentials and read-only MCP modes wherever they exist.
+- The installer cannot tell whether an MCP tool you add through `agent_tools` writes. Give read-only agents read
+  tools only.
 - Activating a whole domain as a plugin loads those skills permanently, including anything that runs on load.
   Read that domain's entries in `AUDIT.md` first.
 

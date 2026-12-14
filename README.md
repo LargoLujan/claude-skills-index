@@ -105,6 +105,22 @@ A SessionStart hook tells you when a proposal is waiting. Applying it is always 
 Add an entry to `catalog.json` (`"mode": "vendor"` to download, `"link"` to only reference it), then run
 `python skills_index.py setup`. If the skill has scripts it will sit in quarantine until you review them.
 
+## Settings for this machine
+
+`local.json` sits next to `catalog.json` and is never committed:
+
+```json
+{
+  "domains": ["data-engineering", "microsoft-data"],
+  "agent_tools": {"data-analyst": ["mcp__my-sql__query", "mcp__my-sql__describe_object"]}
+}
+```
+
+- `domains` is what `setup --domains` writes.
+- `agent_tools` adds tools to an agent's `tools:` line when it is installed, for example the read tools of your own
+  MCP servers, whose names stay out of this repo. Reinstalling keeps them; a tool the agent disallows is refused.
+  Run `python skills_index.py install` after changing it.
+
 ## Status and limits
 
 - Everything is in English. A Spanish README is kept as a courtesy.

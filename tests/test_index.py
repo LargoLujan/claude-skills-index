@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import _common  # noqa: E402
 import build_index  # noqa: E402
 import ghread  # noqa: E402
+import install  # noqa: E402
 
 
 class Catalog(unittest.TestCase):
@@ -159,6 +160,31 @@ class Install(unittest.TestCase):
     def test_agents_cannot_spawn_agents(self):
         for f in (ROOT / "orchestrator" / "agents").glob("*.md"):
             self.assertRegex(f.read_text(encoding="utf-8"), r"(?m)^disallowedTools:.*\bAgent\b", f.name)
+
+
+class LocalAgentTools(unittest.TestCase):
+    """local.json "agent_tools": extra tools for an agent on this machine, never past its disallowedTools."""
+    AGENT = "---\nname: a\ntools: Read, Grep\ndisallowedTools: Agent, Edit, Write\n---\nUse tools: with care.\n"
+
+    def test_adds_each_tool_once_and_leaves_the_body_alone(self):
+        out = install.add_local_tools(self.AGENT, "a", ["mcp__my-sql__query", "Read", "mcp__my-sql__query"])
+        self.assertIn("\ntools: Read, Grep, mcp__my-sql__query\n", out)
+        self.assertTrue(out.endswith("\n---\nUse tools: with care.\n"))
+
+    def test_refuses_disallowed_or_malformed_tools(self):
+        for bad in (["Edit"], ["mcp__my-sql__query, Write"], ["x\ndisallowedTools: none"], "Read", [""]):
+            with self.assertRaises(SystemExit, msg=repr(bad)):
+                install.add_local_tools(self.AGENT, "a", bad)
+
+    def test_agent_without_a_tools_line_is_left_as_is(self):
+        text = "---\nname: b\ndisallowedTools: Agent\n---\nbody\n"
+        self.assertEqual(install.add_local_tools(text, "b", ["mcp__my-sql__query"]), text)
+
+    def test_install_plan_applies_only_to_the_named_agent(self):
+        files = install.plan_files(_common.load_catalog(), True, {"agent_tools": {"data-analyst": ["mcp__my-sql__query"]}})
+        by_name = {p.name: data.decode("utf-8") for p, data in files.items()}
+        self.assertRegex(by_name["data-analyst.md"], r"(?m)^tools: Read, .*, mcp__my-sql__query$")
+        self.assertNotIn("mcp__my-sql__query", by_name["researcher.md"])
 
 
 class UsageHook(unittest.TestCase):
