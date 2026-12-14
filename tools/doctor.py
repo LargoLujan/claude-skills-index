@@ -93,11 +93,16 @@ def main():
                 settings = json.loads((home / "settings.json").read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 settings = {}
-            found = {ev for ev, groups in (settings.get("hooks") or {}).items() for g in groups
-                     for h in g.get("hooks", []) if inst.is_ours(str(h.get("command", "")))}
+            ours = [(ev, inst.hook_text(h)) for ev, groups in (settings.get("hooks") or {}).items() for g in groups
+                    for h in g.get("hooks", []) if inst.is_ours(h)]
+            here = (ROOT / "tools").as_posix() + "/"
+            found = {ev for ev, text in ours if here in text}
+            elsewhere = sorted({ev for ev, text in ours if here not in text})
             lost = set(inst.HOOKS) - found
             line(BAD if lost else OK, "Hooks registered" if not lost
                  else f"Hooks missing from settings.json: {', '.join(sorted(lost))} -> reinstall")
+            if elsewhere:
+                line(BAD, f"Hooks from another copy of the index in settings.json: {', '.join(elsewhere)} -> reinstall")
 
     usage = ROOT / "usage" / "usage.jsonl"
     stamps = []

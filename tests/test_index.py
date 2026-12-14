@@ -121,6 +121,41 @@ class Install(unittest.TestCase):
         finally:
             shutil.rmtree(home)
 
+    def test_replaces_hooks_of_another_copy_written_with_args(self):
+        """An older copy registered its hooks as "command": "python" with the script path in "args"."""
+        home = Path(tempfile.mkdtemp())
+        try:
+            mine = [{"hooks": [{"type": "command", "command": "python", "args": ["scripts/notify.py"]}]}]
+            old = {"hooks": {
+                "PostToolUse": [{"matcher": "Read", "hooks": [{
+                    "type": "command", "command": "python", "args": ["-I", "-S", "C:/old/index/tools/log_usage.py"],
+                    "if": "Read(//c/old/index/domains/**/SKILL.md)", "timeout": 10, "async": True}]}],
+                "SessionStart": [{"hooks": [{
+                    "type": "command", "command": "python", "args": ["-I", "-S", "C:\\old\\index\\tools\\pending_review.py"],
+                    "timeout": 10}]}],
+                "Stop": mine}}
+            (home / "settings.json").write_text(json.dumps(old), encoding="utf-8")
+            r = self.run_tool(home)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            hooks = json.loads((home / "settings.json").read_text(encoding="utf-8"))["hooks"]
+            for event in ("PostToolUse", "SessionStart"):
+                self.assertEqual(len(hooks[event]), 1, f"{event}: the old hook was kept next to the new one")
+                self.assertIn((ROOT / "tools").as_posix(), hooks[event][0]["hooks"][0]["command"])
+            self.assertEqual(hooks["Stop"], mine)
+
+            # doctor flags a hook left behind by another copy
+            hooks["SessionStart"].append(old["hooks"]["SessionStart"][0])
+            (home / "settings.json").write_text(json.dumps({"hooks": hooks}), encoding="utf-8")
+            env = {**os.environ, "CLAUDE_CONFIG_DIR": str(home)}
+            d = subprocess.run([sys.executable, str(ROOT / "tools" / "doctor.py")], env=env, capture_output=True,
+                               text=True, encoding="utf-8")
+            self.assertIn("Hooks from another copy of the index in settings.json: SessionStart", d.stdout)
+
+            self.assertEqual(self.run_tool(home, "--uninstall").returncode, 0)
+            self.assertEqual(json.loads((home / "settings.json").read_text(encoding="utf-8")), {"hooks": {"Stop": mine}})
+        finally:
+            shutil.rmtree(home)
+
     def test_agents_cannot_spawn_agents(self):
         for f in (ROOT / "orchestrator" / "agents").glob("*.md"):
             self.assertRegex(f.read_text(encoding="utf-8"), r"(?m)^disallowedTools:.*\bAgent\b", f.name)

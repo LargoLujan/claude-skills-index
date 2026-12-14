@@ -71,8 +71,16 @@ def hook_command(script: str) -> str:
     return f'"{Path(sys.executable).as_posix()}" "{(ROOT / "tools" / script).as_posix()}"'
 
 
-def is_ours(command: str) -> bool:
-    return any(f"tools/{script}" in command.replace("\\", "/") for _, script in HOOKS.values())
+def hook_text(hook: dict) -> str:
+    """The command and its args as one string: a hook can name its script in either
+    (`"command": "python", "args": ["-I", ".../tools/log_usage.py"]` is as valid as one quoted command)."""
+    return " ".join([str(hook.get("command", ""))] + [str(a) for a in hook.get("args") or []]).replace("\\", "/")
+
+
+def is_ours(hook: dict) -> bool:
+    """A hook of this index, from this folder or from a copy installed elsewhere (recognized by the script name)."""
+    text = hook_text(hook)
+    return any(f"tools/{script}" in text for _, script in HOOKS.values())
 
 
 def strip_hooks(settings: dict) -> bool:
@@ -82,7 +90,7 @@ def strip_hooks(settings: dict) -> bool:
     for event in list(hooks):
         groups = []
         for g in hooks[event]:
-            kept = [h for h in g.get("hooks", []) if not is_ours(str(h.get("command", "")))]
+            kept = [h for h in g.get("hooks", []) if not is_ours(h)]
             if len(kept) != len(g.get("hooks", [])):
                 changed = True
             if kept:
