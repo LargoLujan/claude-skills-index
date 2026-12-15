@@ -1950,8 +1950,8 @@
       "mode": "vendor",
       "summary": "Production diagnostics on Azure: App Service, Container Apps, Functions, AKS, VM and Service Bus.",
       "caution": "scripts/run-ig.sh runs kubectl debug --profile=sysadmin on an AKS node with the Inspektor Gadget image: use only with consent. The other scripts are read-only (az/kubectl get).",
-      "commit": "5aa6e04819634ca4945ef57d6aa059eb4f5944e7",
-      "review": "Oct 15: SKILL.md read and the 12 .sh/.ps1 scripts grepped: no deletions, credentials or obfuscation.",
+      "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+      "review": "Oct 15: SKILL.md read and the 12 .sh/.ps1 scripts grepped: no deletions, credentials or obfuscation. Dec 15: the 6 changed scripts read in full: exit codes and failure handling only; still read-only (az show/list, kubectl get). run-ig.sh unchanged.",
       "sector": "devops-cloud",
       "tags": [
         "azure",
