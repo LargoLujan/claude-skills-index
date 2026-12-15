@@ -7,6 +7,10 @@ Bash only `python tools/ghread.py "<API path>"` (read-only GitHub: it can only G
 `python tools/check_updates.py`. Run each command by itself, one per call, with no `cd`, `&&`, `;` or pipes: anything
 else is denied. Use Glob to list files.
 
+GitHub answers can be huge (a compare with patches, a marketplace file, a folder listing). Add `--fields` to keep only
+what you need, for example `--fields name` or `--fields ahead_by,commits.commit.message,files.filename`. A file read
+through `contents/` comes back decoded, and `--fields` applies to it when it is JSON.
+
 ## 1. Current state
 
 Read the most recent `reviews/status-*.md` report (and its .json). `tools/check_updates.py` generates it; if there
@@ -16,9 +20,9 @@ in `reviews/` so you do not repeat what was already discarded.
 ## 2. What to propose removing, replacing or updating
 
 - **Path deleted or repo archived** → propose removing or replacing it (check whether the vendor moved it).
-- **Updatable** → look at what changed in that path (`python tools/ghread.py "repos/<repo>/compare/<commit>...<branch>"`
-  and the messages in the report). Propose updating if it improves or fixes something; flag new scripts, which will
-  need review.
+- **Updatable** → look at what changed in that path (`python tools/ghread.py "repos/<repo>/compare/<commit>...<branch>"
+  --fields ahead_by,commits.commit.message,files.filename,files.status` and the messages in the report). Propose
+  updating if it improves or fixes something; flag new scripts, which will need review.
 - **License changed** to one that does not allow copying → propose switching it to link-only.
 - **Unused**: only if the report says the usage window is long enough and the log has not stalled.
 - **Links archived, stale or unreachable** → propose removing or replacing them.
@@ -27,15 +31,18 @@ in `reviews/` so you do not repeat what was already discarded.
 
 Look for new or better skills, plugins and MCP servers than what is already there, especially for the active
 domains (see `INDEX.md`) and for domains with gaps. Sources, in this order:
-- `python tools/ghread.py "repos/anthropics/claude-plugins-official/contents/.claude-plugin/marketplace.json"`:
-  new entries.
+- `python tools/ghread.py "repos/anthropics/claude-plugins-official/contents/.claude-plugin/marketplace.json" --fields plugins.name`:
+  new entries (then read only the ones that matter).
 - anthropics/skills, anthropics/knowledge-work-plugins, microsoft/skills-for-fabric, microsoft/azure-skills,
-  github/awesome-copilot (skills folder): skills added since the last review.
+  github/awesome-copilot (skills folder): skills added since the last review. For each repo,
+  `python tools/ghread.py "repos/<repo>/commits?since=<date of the last proposal, or 30 days ago>&per_page=30" --fields
+  commit.message,commit.committer.date`, then read only what matters.
 - skills.sh (ranking), VoltAgent/awesome-agent-skills and official vendor repos.
 
 Criteria: official author or real traction, recent maintenance, specific content, a license that allows copying
 (otherwise link-only) and scripts that can be reviewed. Check with `tools/ghread.py` that every path exists.
 
+Cover every source in this list. One you could not cover goes under **Discarded and why**, with the reason.
 You may split the search across at most 3 subagents, one after another or in parallel, with self-contained briefs:
 `researcher` if it is available, otherwise `general-purpose`, with model Haiku (Sonnet to compare options).
 
