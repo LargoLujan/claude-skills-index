@@ -35,7 +35,7 @@ Claude only ever sees one small skill, the router. Everything else stays on disk
 The first version of this index used two levels and cost about 8,400 tokens for a data-engineering lookup.
 The same lookup now costs about 1,500. Run `python skills_index.py build --stats` to measure yours.
 
-What is in the catalog today: **121 skills** pinned to a commit, **60** link-only resources, **29** MCP servers
+What is in the catalog today: **118 skills** pinned to a commit, **60** link-only resources, **29** MCP servers
 (recommended, never installed for you) across **12 domains**. See [CATALOG.md](CATALOG.md).
 
 ## Commands

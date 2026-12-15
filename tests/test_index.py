@@ -40,6 +40,18 @@ class Catalog(unittest.TestCase):
         self.assertIsNone(re.search(r"[A-Za-z]:[/\\]Users|/home/|/Users/", text))
 
 
+class ReadmeCounts(unittest.TestCase):
+    def test_readmes_quote_the_catalog_counts(self):
+        c = _common.load_catalog()
+        modes = [_common.mode_of(e) for e in c["skills"]]
+        expected = [modes.count("vendor"), modes.count("link"), len(c["mcp"]), len(c["domains"])]
+        for readme in sorted(ROOT.glob("README*.md")):
+            text = readme.read_text(encoding="utf-8")
+            m = re.search(r"\*\*(\d+) skills\*\*.*?\*\*(\d+)\*\*.*?\*\*(\d+)\*\*.*?\*\*(\d+) ", text, re.DOTALL)
+            self.assertIsNotNone(m, f"{readme.name}: no catalog counts")
+            self.assertEqual([int(n) for n in m.groups()], expected, readme.name)
+
+
 class GitHubClient(unittest.TestCase):
     def test_only_api_reads(self):
         self.assertEqual(ghread.check_path("/repos/a/b/commits?per_page=5"), "repos/a/b/commits?per_page=5")

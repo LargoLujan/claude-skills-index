@@ -35,7 +35,7 @@ Claude solo ve siempre una skill pequeña, el router. Lo demás se queda en disc
 La primera versión del índice tenía dos niveles y una consulta de ingeniería de datos costaba unos 8.400 tokens.
 La misma consulta cuesta ahora unos 1.500. Mide la tuya con `python skills_index.py build --stats`.
 
-Qué hay hoy en el catálogo: **121 skills** fijadas a un commit, **60** recursos solo enlazados y **29** servidores
+Qué hay hoy en el catálogo: **118 skills** fijadas a un commit, **60** recursos solo enlazados y **29** servidores
 MCP (recomendados, nunca instalados por ti) en **12 dominios**. Ver [CATALOG.md](CATALOG.md).
 
 ## Órdenes
