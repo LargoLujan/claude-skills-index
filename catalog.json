@@ -1160,8 +1160,8 @@
       "license": "Apache-2.0",
       "mode": "vendor",
       "summary": "Playwright from the command line (tests, tracing, mocking).",
-      "caution": "Requires `npm i -g @playwright/cli`; installing it is the user's decision. In plugin mode its frontmatter pre-approves tools (Bash(playwright-cli:*), npx playwright); in index mode this has no effect.",
-      "commit": "b85c7a736bb473bf55b584e54a09ffa698d6d871"
+      "caution": "Requires `npm i -g @playwright/cli`; installing it is the user's decision. In plugin mode its frontmatter pre-approves tools (Bash(playwright-cli:*), npx playwright); in index mode this has no effect. `playwright-cli attach` connects to the user's own browser profile, signed-in sessions included: only when the user asks.",
+      "commit": "d959ce0253a77c2d3762a7d723991c27b42911b4"
     },
     {
       "domain": "testing-qa",
@@ -1171,7 +1171,7 @@
       "license": "MIT",
       "mode": "vendor",
       "summary": "About 40 Playwright guides: locators, fixtures, flaky tests, CI, visual regression, accessibility.",
-      "commit": "283d5cbc5d11aac1abda058b16ad22c317d54dc0"
+      "commit": "0b75b5835a87de1fdd202ba965f3bc5a27738fdf"
     },
     {
       "domain": "testing-qa",

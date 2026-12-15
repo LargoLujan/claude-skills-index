@@ -221,8 +221,8 @@ Playwright e2e, unit and integration tests, visual testing, performance and load
 
 | Skill | What for | Source | License |
 |---|---|---|---|
-| **playwright-best-practices** | About 40 Playwright guides: locators, fixtures, flaky tests, CI, visual regression, accessibility. | [currents-dev/playwright-best-practices-skill@283d5cb](https://github.com/currents-dev/playwright-best-practices-skill/tree/283d5cbc5d11aac1abda058b16ad22c317d54dc0/playwright-best-practices) | MIT |
-| **playwright-cli** | Playwright from the command line (tests, tracing, mocking). | [microsoft/playwright-cli@b85c7a7](https://github.com/microsoft/playwright-cli/tree/b85c7a736bb473bf55b584e54a09ffa698d6d871/skills/playwright-cli) | Apache-2.0 |
+| **playwright-best-practices** | About 40 Playwright guides: locators, fixtures, flaky tests, CI, visual regression, accessibility. | [currents-dev/playwright-best-practices-skill@0b75b58](https://github.com/currents-dev/playwright-best-practices-skill/tree/0b75b5835a87de1fdd202ba965f3bc5a27738fdf/playwright-best-practices) | MIT |
+| **playwright-cli** | Playwright from the command line (tests, tracing, mocking). | [microsoft/playwright-cli@d959ce0](https://github.com/microsoft/playwright-cli/tree/d959ce0253a77c2d3762a7d723991c27b42911b4/skills/playwright-cli) | Apache-2.0 |
 | **property-based-testing** | Property-based tests (Hypothesis and similar) to find edge cases. | [trailofbits/skills@82fe822](https://github.com/trailofbits/skills/tree/82fe8226252622fa807643bdca1710901198553a/plugins/property-based-testing/skills/property-based-testing) | CC-BY-SA-4.0 |
 | k6 (link) | Load and performance testing with k6 (official, from Grafana). | https://github.com/grafana/skills/tree/main/skills/grafana-k6 | — |
 | mutation-testing (link) | Measure the quality of a test suite with mutation testing. | https://github.com/trailofbits/skills | — |
