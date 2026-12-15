@@ -79,6 +79,18 @@ class GitHubClient(unittest.TestCase):
         self.assertEqual(re.findall(r'method="(\w+)"', src), ["GET"])
 
 
+class Workflows(unittest.TestCase):
+    def test_actions_are_pinned_by_commit(self):
+        """The same rule the catalog follows: a tag can move, a commit cannot."""
+        files = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+        self.assertTrue(files)
+        for f in files:
+            uses = re.findall(r"uses:\s*(\S+)", f.read_text(encoding="utf-8"))
+            self.assertTrue(uses, f.name)
+            for action in uses:
+                self.assertRegex(action, r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$", f.name)
+
+
 class Dates(unittest.TestCase):
     def test_status_files_use_the_local_date(self):
         """The run log and the proposal are named by local date. A UTC name drifts a day around midnight."""
