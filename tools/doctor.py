@@ -1,14 +1,15 @@
 """Health check for the index: confirms in seconds that everything we promise still holds.
 
 It looks at: a valid catalog, skills downloaded and intact (content hash), an up-to-date index, quarantine,
-the Claude Code installation (skills, agents, hooks), a live usage log, pending proposals and the date of the last
-review. It changes nothing. Exits 1 on any failure (x); warnings (!) do not count.
+the Claude Code installation (skills, agents, hooks), a live usage log, pending proposals, the date of the last
+review and whether the last scheduled one finished. It changes nothing. Exits 1 on any failure (x); warnings (!) do not count.
 
 Usage:
     python tools/doctor.py
 """
 import datetime
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -29,6 +30,28 @@ def line(mark: str, text: str):
     if mark == BAD:
         problems += 1
     print(f" {mark} {text}")
+
+
+def last_run(reviews: Path):
+    """(mark, text) on how the last scheduled review ended, from its log. None if none ran here: `check` leaves no log."""
+    logs = sorted((reviews / "runs").glob("*.log"))
+    if not logs:
+        return None
+    day = logs[-1].stem
+    text = logs[-1].read_text(encoding="utf-8-sig", errors="replace")
+    text = re.split(r"(?m)^\[[^\]]+\] check_updates\s*$", text)[-1]   # the same day may hold several runs
+    ended = re.search(r"done \(exit (-?\d*)\)", text)
+    if "claude is not on PATH" in text:
+        problem = "only wrote the status report, because claude was not on PATH"
+    elif not ended:
+        problem = "has not finished (still running, or it was cut off)"
+    elif ended.group(1) != "0":
+        problem = f"failed (exit {ended.group(1) or 'unknown'})"
+    elif not any(p.stem[len("proposal-"):] >= day for p in reviews.glob("proposal-*.md")):
+        problem = "ended without writing a proposal"
+    else:
+        return OK, f"Scheduled review of {day} finished and wrote its proposal"
+    return WARN, f"Scheduled review of {day} {problem}: see reviews/runs/{day}.log"
 
 
 def main():
@@ -137,6 +160,9 @@ def main():
              + (" (has the scheduled task stopped?)" if age > REVIEW_MAX_DAYS else ""))
     else:
         line(WARN, "No reviews yet -> python skills_index.py check")
+    ran = last_run(reviews)
+    if ran:
+        line(*ran)
 
     rows = build_index.stats(files, catalog, active)
     line(OK, f"Lookup cost: {rows[0][1]} tokens for the index + {min(t for _, t in rows[1:])} to {max(t for _, t in rows[1:])} for the domain")

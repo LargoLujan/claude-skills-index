@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import _common  # noqa: E402
 import build_index  # noqa: E402
 import check_updates  # noqa: E402
+import doctor  # noqa: E402
 import ghread  # noqa: E402
 import install  # noqa: E402
 
@@ -343,6 +344,44 @@ class RefreshScripts(unittest.TestCase):
         text = (ROOT / "tools" / "refresh.ps1").read_text(encoding="utf-8")
         self.assertIn("$OutputEncoding = $utf8", text)
         self.assertIn("$PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'", text)
+
+
+class LastRun(unittest.TestCase):
+    """doctor says how the last scheduled review ended, from the lines refresh.ps1 and refresh.sh write."""
+    START, CLAUDE = "[2026-01-05T08:30:00] check_updates\n", "[2026-01-05T08:31:00] claude -p\n"
+    DONE, FAILED = "[2026-01-05T08:50:00] done (exit 0)\n", "[2026-01-05T08:50:00] done (exit 1)\n"
+
+    def ended(self, log, proposal=None, encoding="utf-8"):
+        with tempfile.TemporaryDirectory() as tmp:
+            reviews = Path(tmp)
+            (reviews / "runs").mkdir()
+            if log is not None:
+                (reviews / "runs" / "2026-01-05.log").write_text(log, encoding=encoding)
+            if proposal:
+                (reviews / f"proposal-{proposal}.md").write_text("Status: pending", encoding="utf-8")
+            return doctor.last_run(reviews)
+
+    def test_nothing_to_say_when_no_review_ran(self):
+        self.assertIsNone(self.ended(None))
+
+    def test_a_finished_review_wrote_its_proposal(self):
+        log = self.START + self.CLAUDE + self.DONE
+        self.assertEqual(self.ended(log, "2026-01-05")[0], doctor.OK)
+        self.assertEqual(self.ended(log, "2026-01-05", "utf-8-sig")[0], doctor.OK)   # Windows PowerShell adds a BOM
+        for other in (None, "2025-12-22"):   # none at all, or only the previous one
+            mark, text = self.ended(log, other)
+            self.assertEqual(mark, doctor.WARN)
+            self.assertIn("without writing a proposal", text)
+
+    def test_warns_when_it_did_not_finish(self):
+        for log, why in ((self.START + self.CLAUDE, "has not finished"),
+                         (self.START + self.CLAUDE + self.FAILED, "failed (exit 1)"),
+                         (self.START + "[2026-01-05T08:31:00] claude is not on PATH: only the status report was generated\n",
+                          "not on PATH"),
+                         (self.START + self.CLAUDE + self.DONE + self.START + self.CLAUDE, "has not finished")):
+            mark, text = self.ended(log, "2026-01-05")
+            self.assertEqual(mark, doctor.WARN, log)
+            self.assertIn(why, text)
 
 
 class UsageHook(unittest.TestCase):
