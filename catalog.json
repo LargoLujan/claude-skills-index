@@ -723,7 +723,11 @@
       "mode": "vendor",
       "summary": "40+ React/Next.js performance rules ranked by impact (waterfalls, bundle, RSC, re-renders).",
       "license_note": "MIT declared in the README; the repo has no LICENSE file",
-      "commit": "063bee94c3f4df8453406c830b0a7df0f2860278"
+      "commit": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "hold": {
+        "seen": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "reason": "Only renames AGENTS.md to REFERENCE.md."
+      }
     },
     {
       "domain": "web-development",
@@ -745,7 +749,11 @@
       "mode": "vendor",
       "summary": "shadcn/ui components: add, compose, style with Tailwind v4 and registries.",
       "caution": "Its SKILL.md runs `npx shadcn@latest info --json` on load if the domain is activated as a plugin (dynamic context), and its frontmatter pre-approves `npx shadcn@latest *`. In index mode it is only read.",
-      "commit": "d75a96ab781f3d659be1ad287347d5887ce9f2fc"
+      "commit": "d75a96ab781f3d659be1ad287347d5887ce9f2fc",
+      "hold": {
+        "seen": "1ce6afd323885eb1844bf4812f1555ca9dba01fc",
+        "reason": "A large change (a design-system workflow, the UI SDK base and a script) that nobody has reviewed yet."
+      }
     },
     {
       "domain": "web-development",
@@ -1284,7 +1292,11 @@
         "adr",
         "ddd",
         "terminology"
-      ]
+      ],
+      "hold": {
+        "seen": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+        "reason": "Small wording changes, one of them reverted the same day."
+      }
     },
     {
       "domain": "software-engineering",
@@ -1446,7 +1458,11 @@
         "modules",
         "html-report",
         "ddd"
-      ]
+      ],
+      "hold": {
+        "seen": "257dd28df846e3efef340922a6053963467a3d1f",
+        "reason": "Wording only: which sibling skills it calls and how."
+      }
     },
     {
       "domain": "software-engineering",
@@ -2069,7 +2085,8 @@
         "vulnerabilities",
         "authn-authz",
         "cryptography"
-      ]
+      ],
+      "repo_license": "Apache-2.0"
     },
     {
       "domain": "cybersecurity",
@@ -2110,7 +2127,11 @@
         "onelake",
         "notebooks",
         "workspaces"
-      ]
+      ],
+      "hold": {
+        "seen": "d1c580fca12e06c564d1d9e437ad54cfa36ef92d",
+        "reason": "One line: Python 3.14 support."
+      }
     },
     {
       "domain": "microsoft-data",

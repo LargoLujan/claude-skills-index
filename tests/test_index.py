@@ -1,4 +1,6 @@
 """Offline tests. Run: python -m unittest discover -s tests -v"""
+import contextlib
+import io
 import json
 import os
 import re
@@ -8,11 +10,13 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import _common  # noqa: E402
 import build_index  # noqa: E402
+import check_updates  # noqa: E402
 import ghread  # noqa: E402
 import install  # noqa: E402
 
@@ -32,6 +36,9 @@ class Catalog(unittest.TestCase):
                 self.assertRegex(e.get("commit", ""), r"^[0-9a-f]{40}$", f"{e['name']} has no pinned commit")
                 self.assertRegex(e["repo"], r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
                 self.assertTrue(e.get("license"), f"{e['name']} has no license")
+                if "hold" in e:
+                    self.assertRegex(e["hold"].get("seen", ""), r"^[0-9a-f]{40}$", e["name"])
+                    self.assertTrue(e["hold"].get("reason"), e["name"])
             else:
                 self.assertTrue(e.get("url") or e.get("repo"), e["name"])
 
@@ -98,6 +105,76 @@ class Dates(unittest.TestCase):
             src = (ROOT / "tools" / name).read_text(encoding="utf-8")
             self.assertIn("datetime.date.today()", src, name)
             self.assertNotRegex(src, r"now\.date\(\)", name)
+
+
+class StatusReport(unittest.TestCase):
+    """check_updates.py against a fake GitHub: one domain of two is active, every repo is Apache-2.0 upstream."""
+    PIN, NEW, NEWEST = "a" * 40, "b" * 40, "c" * 40
+
+    def report(self, skills, log, errors=()):
+        def commit(sha, message="change"):
+            return {"sha": sha, "commit": {"committer": {"date": "2026-01-01T00:00:00Z"}, "message": message}}
+
+        def gh(path):
+            if "/commits?" in path:
+                if any(path.startswith(f"repos/{r}/commits?") for r in errors):
+                    return None, "403 rate limit"
+                return [commit(s, m) for s, m in log.get(path.split("/")[2], [])] + [commit(self.PIN)], None
+            if "/commits/" in path:
+                return commit(self.PIN), None
+            if "/contents/" in path:
+                return [], None
+            return {"license": {"spdx_id": "Apache-2.0"}, "default_branch": "main"}, None
+
+        skills = [{"domain": "one", "repo": f"owner/{s['name']}", "path": "skills/x", "commit": self.PIN,
+                   "license": "Apache-2.0", "summary": "s", **s} for s in skills]
+        catalog = {"domains": {"one": {}, "two": {}}, "skills": skills}
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.multiple(check_updates, gh=gh, ROOT=Path(tmp), load_catalog=lambda: catalog,
+                                    enabled_domains=lambda c: ["one"], utf8_stdout=lambda: None), \
+                contextlib.redirect_stdout(io.StringIO()):
+            check_updates.main()
+            out = Path(tmp) / "reviews"
+            return (json.loads(next(out.glob("status-*.json")).read_text(encoding="utf-8")),
+                    next(out.glob("status-*.md")).read_text(encoding="utf-8"))
+
+    def status(self, data):
+        return {r["name"]: r["status"] for r in data["vendored"]}
+
+    def test_a_hold_lasts_until_the_path_changes_again(self):
+        hold = {"seen": self.NEW, "reason": "wording only"}
+        data, text = self.report([{"name": "kept", "hold": hold}], {"kept": [(self.NEW, "m")]})
+        self.assertEqual((self.status(data), data["to_do"]), ({"kept": "held"}, 0))
+        self.assertIn("**Nothing needs a decision.**", text)
+        self.assertIn("wording only", text)
+        data, _ = self.report([{"name": "kept", "hold": hold}], {"kept": [(self.NEWEST, "m"), (self.NEW, "m")]})
+        self.assertEqual((self.status(data), data["to_do"]), ({"kept": "updatable"}, 1))
+
+    def test_license_changes_are_never_hidden_and_never_invented(self):
+        data, text = self.report(
+            [{"name": "moved"}, {"name": "relicensed", "license": "MIT"},
+             {"name": "own-license", "license": "CC-BY-SA-4.0", "repo_license": "Apache-2.0"},
+             {"name": "repo-relicensed", "license": "CC-BY-SA-4.0", "repo_license": "MIT"}],
+            {"moved": [(self.NEW, "m")]})
+        section = text.split("## License changes")[1].split("##")[0]
+        self.assertIn("`one/relicensed`: MIT → Apache-2.0", section)
+        self.assertIn("`one/repo-relicensed`: MIT → Apache-2.0", section)
+        self.assertNotIn("own-license", section)
+        self.assertEqual(data["to_do"], 3)
+
+    def test_an_api_error_is_not_reported_as_current(self):
+        data, text = self.report([{"name": "broken"}], {}, errors=("owner/broken",))
+        self.assertEqual(self.status(data), {"broken": "commit-unknown"})
+        self.assertIn("errors: 1", text)
+
+    def test_says_how_many_domains_it_covered(self):
+        _, text = self.report([{"name": "ok"}, {"name": "elsewhere", "domain": "two"}], {})
+        self.assertIn("Domains checked: 1 of 2", text)
+        self.assertNotIn("elsewhere", text)
+
+    def test_upstream_messages_cannot_mention_people(self):
+        _, text = self.report([{"name": "moved"}], {"moved": [(self.NEW, "thanks @someone for `this`")]})
+        self.assertIn("`thanks @someone for 'this'`", text)
 
 
 class Index(unittest.TestCase):

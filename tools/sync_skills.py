@@ -177,6 +177,8 @@ def main():
             for e in entries:
                 try:
                     install(e, checkout, sha)
+                    if args.update:
+                        e.pop("hold", None)   # it moved: the reason to stay is gone
                     print(f"OK  {e['domain']}/{e['name']}  <- {repo}@{sha[:7]}")
                 except (FileNotFoundError, OSError) as exc:
                     errors.append(f"{e['name']}: {exc}")
