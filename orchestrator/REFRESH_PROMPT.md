@@ -23,6 +23,8 @@ in `reviews/` so you do not repeat what was already discarded.
 - **Updatable** → look at what changed in that path (`python tools/ghread.py "repos/<repo>/compare/<commit>...<branch>"
   --fields ahead_by,commits.commit.message,files.filename,files.status` and the messages in the report). Propose
   updating if it improves or fixes something; flag new scripts, which will need review.
+- **Held on purpose** → leave it: somebody already looked at that change. If one is listed as updatable again, its path
+  changed after the `seen` commit of its `hold` in `catalog.json`: compare from there and say what is new.
 - **License changed** to one that does not allow copying → propose switching it to link-only.
 - **Unused**: only if the report says the usage window is long enough and the log has not stalled.
 - **Links archived, stale or unreachable** → propose removing or replacing them.

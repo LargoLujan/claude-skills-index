@@ -20,6 +20,7 @@ import check_updates  # noqa: E402
 import doctor  # noqa: E402
 import ghread  # noqa: E402
 import install  # noqa: E402
+import sync_skills  # noqa: E402
 
 
 class Catalog(unittest.TestCase):
@@ -108,6 +109,16 @@ class Dates(unittest.TestCase):
             src = (ROOT / "tools" / name).read_text(encoding="utf-8")
             self.assertIn("datetime.date.today()", src, name)
             self.assertNotRegex(src, r"now\.date\(\)", name)
+
+
+class Holds(unittest.TestCase):
+    def test_a_general_update_leaves_held_skills_alone(self):
+        free, held = {"name": "free", "commit": "a" * 40}, {"name": "held", "commit": "a" * 40, "hold": {"seen": "b" * 40}}
+        self.assertTrue(sync_skills.moves(free, True, set()))
+        self.assertFalse(sync_skills.moves(held, True, set()))
+        self.assertTrue(sync_skills.moves(held, True, {"held"}))      # named: somebody decided
+        self.assertFalse(sync_skills.moves(held, False, {"held"}))    # a plain sync never moves a pin
+        self.assertTrue(sync_skills.moves({"name": "new"}, False, set()))
 
 
 class StatusReport(unittest.TestCase):

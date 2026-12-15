@@ -2,7 +2,7 @@
 
 Usage:
     python tools/sync_skills.py              # fetch what is missing or does not match its pin
-    python tools/sync_skills.py --update     # move to the tip of `ref` and update the pin
+    python tools/sync_skills.py --update     # move to the tip of `ref` and update the pin (not the ones on hold)
     python tools/sync_skills.py --only a,b   # only those skills (by name)
     python tools/sync_skills.py --all        # every domain, not just the ones active in local.json
 
@@ -53,10 +53,15 @@ def dest_of(entry):
     return ROOT / "domains" / entry["domain"] / (entry.get("dest") or f"skills/{entry['name']}")
 
 
-def needs_sync(entry, update):
+def moves(entry, update, only):
+    """Does this run take the entry to the tip of its ref? A skill on hold moves only when --only names it."""
+    return not entry.get("commit") or (update and (entry["name"] in only or not entry.get("hold")))
+
+
+def needs_sync(entry, moving):
     if entry.get("mode", "vendor") not in ("vendor", "support"):
         return False
-    if update or not entry.get("commit"):
+    if moving:
         return True
     src = dest_of(entry) / ".source.json"
     if not src.exists():
@@ -155,7 +160,7 @@ def main():
     active = set(catalog["domains"]) if args.all else set(enabled_domains(catalog))
     todo = [
         e for e in catalog["skills"]
-        if e["domain"] in active and (not only or e["name"] in only) and needs_sync(e, args.update)
+        if e["domain"] in active and (not only or e["name"] in only) and needs_sync(e, moves(e, args.update, only))
     ]
     if not todo:
         print("Nothing to sync.")
@@ -163,7 +168,7 @@ def main():
 
     groups = defaultdict(list)
     for e in todo:
-        rev = e.get("ref", "HEAD") if args.update or not e.get("commit") else e["commit"]
+        rev = e.get("ref", "HEAD") if moves(e, args.update, only) else e["commit"]
         groups[(e["repo"], rev)].append(e)
 
     errors = []
@@ -177,7 +182,7 @@ def main():
             for e in entries:
                 try:
                     install(e, checkout, sha)
-                    if args.update:
+                    if moves(e, args.update, only):
                         e.pop("hold", None)   # it moved: the reason to stay is gone
                     print(f"OK  {e['domain']}/{e['name']}  <- {repo}@{sha[:7]}")
                 except (FileNotFoundError, OSError) as exc:
