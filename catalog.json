@@ -1100,7 +1100,7 @@
       "license": "MIT",
       "mode": "vendor",
       "summary": "Azure cost analysis with Cost Management (FinOps).",
-      "commit": "bff93703c0b9665feee3f128143d23da0f6083c3"
+      "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
     },
     {
       "domain": "devops-cloud",
