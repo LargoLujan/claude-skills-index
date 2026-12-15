@@ -1121,8 +1121,8 @@
       "license": "Apache-2.0",
       "mode": "vendor",
       "summary": "Multi-stage Dockerfiles, layer caching and small images.",
-      "commit": "3e1cbd179989c2c193f3e4e6553a655907c2003b",
-      "review": "Oct 2: verify-build.sh runs docker build on the current directory and reports image size and user."
+      "commit": "8dda0341f9789928a2bc94d76b5fa822500ad830",
+      "review": "Oct 2: verify-build.sh runs docker build on the current directory and reports image size and user. Dec 15: 0.1.5, verify-build.sh unchanged; the new docker history check in checks/verification.md prints no credential values."
     },
     {
       "domain": "devops-cloud",
