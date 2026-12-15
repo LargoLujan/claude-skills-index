@@ -3,7 +3,7 @@
 **A local, audited index of Claude Code skills that costs almost no context until you need it.**
 Built by a data engineer for day-to-day work with Spark, SQL, Microsoft Fabric and Power BI, but it covers 12 domains.
 
-[Versión en español](README.es.md) · [Full catalog](CATALOG.md) · [Security model](SECURITY.md)
+[Full catalog](CATALOG.md) · [Security model](SECURITY.md)
 
 ```bash
 git clone https://github.com/LargoLujan/claude-skills-index
@@ -124,7 +124,6 @@ Add an entry to `catalog.json` (`"mode": "vendor"` to download, `"link"` to only
 
 ## Status and limits
 
-- Everything is in English. A Spanish README is kept as a courtesy.
 - CI runs on Linux and Windows on every push: the offline tests, plus an end-to-end job that does the one-command
   setup, the read-only upstream check against the real GitHub API, the scheduled review script, `doctor` and
   `uninstall`. A weekly workflow repeats the upstream check for the whole catalog and keeps one issue with the
