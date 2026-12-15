@@ -37,6 +37,8 @@ class Catalog(unittest.TestCase):
                 self.assertRegex(e.get("commit", ""), r"^[0-9a-f]{40}$", f"{e['name']} has no pinned commit")
                 self.assertRegex(e["repo"], r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
                 self.assertTrue(e.get("license"), f"{e['name']} has no license")
+                self.assertNotRegex(e.get("review") or "", r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d+(?!\d|, \d{4})",
+                                    f"{e['name']}: a review date with no year")
                 if "hold" in e:
                     self.assertRegex(e["hold"].get("seen", ""), r"^[0-9a-f]{40}$", e["name"])
                     self.assertTrue(e["hold"].get("reason"), e["name"])

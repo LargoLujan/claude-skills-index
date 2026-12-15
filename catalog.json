@@ -88,7 +88,7 @@
       "mode": "vendor",
       "summary": "Root-cause debugging in 4 phases, with backward tracing and bisection of tests that leak state.",
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "review": "Oct 2: find-polluter.sh runs `npm test` file by file to find the test that leaves state behind; local only. The .ts file is an example and is not executed. Dec 15: v7.1.0, Markdown only; the two scripts are unchanged."
+      "review": "Oct 2, 2026: find-polluter.sh runs `npm test` file by file to find the test that leaves state behind; local only. The .ts file is an example and is not executed. Dec 15, 2026: v7.1.0, Markdown only; the two scripts are unchanged."
     },
     {
       "domain": "software-engineering",
@@ -173,7 +173,7 @@
       "license_note": "LICENSE.txt per skill",
       "caution": "scripts/evaluation.py calls the Anthropic API (needs ANTHROPIC_API_KEY) and starts the server under evaluation.",
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-      "review": "Oct 2: evaluation.py starts the given MCP server and calls the Anthropic API (ANTHROPIC_API_KEY); connections.py holds MCP clients. Nothing hidden. Dec 15: updated; adds reference/node_mcp_server_v2.md, the two scripts are unchanged."
+      "review": "Oct 2, 2026: evaluation.py starts the given MCP server and calls the Anthropic API (ANTHROPIC_API_KEY); connections.py holds MCP clients. Nothing hidden. Dec 15, 2026: updated; adds reference/node_mcp_server_v2.md, the two scripts are unchanged."
     },
     {
       "domain": "ai-engineering",
@@ -298,7 +298,7 @@
       "summary": "Compare the same table across two SQL Server instances: missing rows, differing columns, schema drift.",
       "caution": "scripts/reconcile.py connects to two databases (SELECT only). Not tested against the Fabric SQL endpoint.",
       "commit": "143a3d976b3c1603cc8932984d5e1f28501cb5fc",
-      "review": "Oct 2: reconcile.py only runs SELECT (INFORMATION_SCHEMA and the table), reads credentials from MSSQL_USER/MSSQL_PASSWORD or prompts for them, and writes reconciliation_report.json. The table name goes into an f-string: pass trusted names only."
+      "review": "Oct 2, 2026: reconcile.py only runs SELECT (INFORMATION_SCHEMA and the table), reads credentials from MSSQL_USER/MSSQL_PASSWORD or prompts for them, and writes reconciliation_report.json. The table name goes into an f-string: pass trusted names only."
     },
     {
       "domain": "data-engineering",
@@ -319,7 +319,7 @@
       "mode": "vendor",
       "summary": "Turn data quality checks described in plain language into a Great Expectations suite.",
       "commit": "f4404de2401a33b930fab8f79a0d01da980dc231",
-      "review": "Dec 15: no scripts. fivetran/great_expectations is the original Great Expectations repository, moved from the great-expectations organization (GitHub redirects the old name)."
+      "review": "Dec 15, 2026: no scripts. fivetran/great_expectations is the original Great Expectations repository, moved from the great-expectations organization (GitHub redirects the old name)."
     },
     {
       "domain": "data-engineering",
@@ -418,7 +418,7 @@
       "summary": "Fabric SQL Database (transactional) with T-SQL: create, query and diagnose. Complements sqldw-cli.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
       "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710",
-      "review": "Dec 15 (v0.3.25, pinned with fabric-common): 9 files, no scripts. The network flags are advice to use sqlcmd instead of curl (authoring.md:144, consumption.md:141). First review: Nov 5."
+      "review": "Dec 15, 2026 (v0.3.25, pinned with fabric-common): 9 files, no scripts. The network flags are advice to use sqlcmd instead of curl (authoring.md:144, consumption.md:141). First review: Nov 5, 2026."
     },
     {
       "domain": "microsoft-data",
@@ -430,7 +430,7 @@
       "summary": "Power BI reports in PBIR/PBIP: planning, design, pages and visuals, publishing and rebind. Official successor to Rui Romano's report skill.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps. Publishing asks for explicit approval. Uses the powerbi-report-author CLI and points to semantic-model-authoring. Asks you to install its CLI with npm install -g @microsoft/powerbi-report-authoring-cli@latest (unpinned).",
       "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710",
-      "review": "Nov 5: 88 files, no scripts (Markdown, apm.yml and a JSON theme). Flags reviewed: BOM at the start of kpi.md; node -e comparing versions in management.md. Dec 15 (v0.3.25, pinned with fabric-common): 27 files changed, still no scripts and no new flags."
+      "review": "Nov 5, 2026: 88 files, no scripts (Markdown, apm.yml and a JSON theme). Flags reviewed: BOM at the start of kpi.md; node -e comparing versions in management.md. Dec 15, 2026 (v0.3.25, pinned with fabric-common): 27 files changed, still no scripts and no new flags."
     },
     {
       "domain": "microsoft-data",
@@ -442,7 +442,7 @@
       "summary": "Dataflows Gen2 and the M language (Power Query).",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
       "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710",
-      "review": "Oct 2: the 4 chart .py files render charts locally with argparse/json. The base64 flags come from Fabric definition payloads, as expected. Dec 15 (v0.3.25): the 4 .py files are unchanged; the new Markdown adds az/curl examples against the Fabric API and more base64 decoding of definition payloads."
+      "review": "Oct 2, 2026: the 4 chart .py files render charts locally with argparse/json. The base64 flags come from Fabric definition payloads, as expected. Dec 15, 2026 (v0.3.25): the 4 .py files are unchanged; the new Markdown adds az/curl examples against the Fabric API and more base64 decoding of definition payloads."
     },
     {
       "domain": "microsoft-data",
@@ -454,7 +454,7 @@
       "summary": "Fabric deployment pipelines and diffing item definitions between stages.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
       "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710",
-      "review": "Oct 2: diff_item_definitions.py compares exported definitions locally (decodes base64); read-only. Dec 15 (v0.3.25): the script is unchanged."
+      "review": "Oct 2, 2026: diff_item_definitions.py compares exported definitions locally (decodes base64); read-only. Dec 15, 2026 (v0.3.25): the script is unchanged."
     },
     {
       "domain": "microsoft-data",
@@ -624,7 +624,7 @@
       "mode": "vendor",
       "summary": "Generate a context skill for your own project (tables, grain, joins) so Claude does not invent columns.",
       "commit": "8444efcd48f7012f09797778a36a33e73d0861f4",
-      "review": "Oct 2: package_data_skill.py zips a folder locally."
+      "review": "Oct 2, 2026: package_data_skill.py zips a folder locally."
     },
     {
       "domain": "data-analysis",
@@ -635,7 +635,7 @@
       "mode": "vendor",
       "summary": "Pick the right test, check assumptions and report effects and intervals.",
       "commit": "154988403bb5a18e9d3c0ce4e6d5e2e4b184a298",
-      "review": "Oct 2: assumption_checks.py runs assumption tests with scipy/statsmodels locally."
+      "review": "Oct 2, 2026: assumption_checks.py runs assumption tests with scipy/statsmodels locally."
     },
     {
       "domain": "data-analysis",
@@ -656,7 +656,7 @@
       "mode": "vendor",
       "summary": "Machine learning with scikit-learn: pipelines, validation, classification and clustering.",
       "commit": "154988403bb5a18e9d3c0ce4e6d5e2e4b184a298",
-      "review": "Oct 2: both templates train models on sklearn sample datasets; local only.",
+      "review": "Oct 2, 2026: both templates train models on sklearn sample datasets; local only.",
       "caution": "In plugin mode its frontmatter pre-approves tools (Read, Write, Edit, Bash); in index mode this has no effect."
     },
     {
@@ -836,7 +836,7 @@
       "mode": "vendor",
       "summary": "Paul Hudson's SwiftUI review: modern APIs, deprecations, performance (needs macOS to build).",
       "commit": "f2920b63995263f57b3e198674e89a602efba6d2",
-      "review": "Dec 15: 2.0.0, no scripts; upstream removed the nested copy under skills/swiftui-pro/."
+      "review": "Dec 15, 2026: 2.0.0, no scripts; upstream removed the nested copy under skills/swiftui-pro/."
     },
     {
       "domain": "mobile-development",
@@ -1019,7 +1019,7 @@
       "summary": "Running Semgrep well: rulesets, configuration, triage and merging SARIF results.",
       "caution": "CC-BY-SA license: kept unmodified. scripts/run-scans.sh runs semgrep (downloads rules from the registry). In plugin mode its frontmatter pre-approves tools (Bash and others); in index mode this has no effect.",
       "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
-      "review": "Oct 2: run-scans.sh runs semgrep with --metrics=off, clones third-party rule repos over https into its output folder and deletes only its own working folders; merge_sarif.py merges SARIF locally. Dec 15: only workflows/scan-workflow.md changed; the three scripts are unchanged."
+      "review": "Oct 2, 2026: run-scans.sh runs semgrep with --metrics=off, clones third-party rule repos over https into its output folder and deletes only its own working folders; merge_sarif.py merges SARIF locally. Dec 15, 2026: only workflows/scan-workflow.md changed; the three scripts are unchanged."
     },
     {
       "domain": "cybersecurity",
@@ -1040,7 +1040,7 @@
       "license": "MIT",
       "mode": "vendor",
       "summary": "Azure compliance audit (azqr, Resource Graph, Key Vault, Entra).",
-      "commit": "bff93703c0b9665feee3f128143d23da0f6083c3"
+      "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
     },
     {
       "domain": "cybersecurity",
@@ -1100,7 +1100,7 @@
       "mode": "vendor",
       "summary": "Generate Azure Pipelines YAML: schema, tasks, templates, multi-stage.",
       "commit": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
-      "review": "Oct 2: tests/test_template_regressions.py are unittest tests for the templates; local only."
+      "review": "Oct 2, 2026: tests/test_template_regressions.py are unittest tests for the templates; local only."
     },
     {
       "domain": "devops-cloud",
@@ -1132,7 +1132,7 @@
       "mode": "vendor",
       "summary": "Multi-stage Dockerfiles, layer caching and small images.",
       "commit": "8dda0341f9789928a2bc94d76b5fa822500ad830",
-      "review": "Oct 2: verify-build.sh runs docker build on the current directory and reports image size and user. Dec 15: 0.1.5, verify-build.sh unchanged; the new docker history check in checks/verification.md prints no credential values."
+      "review": "Oct 2, 2026: verify-build.sh runs docker build on the current directory and reports image size and user. Dec 15, 2026: 0.1.5, verify-build.sh unchanged; the new docker history check in checks/verification.md prints no credential values."
     },
     {
       "domain": "devops-cloud",
@@ -1429,7 +1429,7 @@
       "summary": "REST and GraphQL API design principles, with a checklist and a spec review template.",
       "caution": "Includes assets/rest-api-template.py (FastAPI template with open CORS and hosts). It is an example and is not executed.",
       "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
-      "review": "Oct 15: rest-api-template.py is a FastAPI template (imports fastapi/pydantic) with no network, subprocess or file access; open CORS and hosts marked TODO. Not executed. Dec 15: rest-api-template.py changed only the shape of a 404 error detail; diff read, nothing new to flag.",
+      "review": "Oct 15, 2026: rest-api-template.py is a FastAPI template (imports fastapi/pydantic) with no network, subprocess or file access; open CORS and hosts marked TODO. Not executed. Dec 15, 2026: rest-api-template.py changed only the shape of a 404 error detail; diff read, nothing new to flag.",
       "sector": "backend",
       "tags": [
         "api",
@@ -1450,7 +1450,7 @@
       "summary": "Finds shallow modules, produces an HTML report of candidates and runs a guided interview to deepen them.",
       "caution": "Invokes the codebase-design and grilling skills, which are not in the index. Declares disable-model-invocation: true. Its HTML template loads Tailwind and Mermaid from a CDN.",
       "commit": "d80fa0f4ebe0c5714af0adf8670336065233ecc6",
-      "review": "Oct 15: no scripts. HTML-REPORT.md is a template that loads Tailwind and Mermaid from a CDN; agents/openai.yaml is metadata only.",
+      "review": "Oct 15, 2026: no scripts. HTML-REPORT.md is a template that loads Tailwind and Mermaid from a CDN; agents/openai.yaml is metadata only.",
       "sector": "software-architecture",
       "tags": [
         "architecture",
@@ -1474,7 +1474,7 @@
       "mode": "vendor",
       "summary": "42 cloud patterns for distributed systems: resilience, messaging and security, with a selection guide.",
       "commit": "f8c2b3214033a1b6134bce9129b59cc5b0440b66",
-      "review": "Oct 15: no scripts; 9 .md files in references/, text only.",
+      "review": "Oct 15, 2026: no scripts; 9 .md files in references/, text only.",
       "sector": "software-architecture",
       "tags": [
         "patterns",
@@ -1495,7 +1495,7 @@
       "summary": "Technical documentation with the Diátaxis framework: tutorial, how-to, reference and explanation, outline first.",
       "caution": "Very short; asks for clarification and outline approval before writing.",
       "commit": "caab1f623bb68a330f294a11279597d7ae7be737",
-      "review": "Oct 15: SKILL.md only, no scripts.",
+      "review": "Oct 15, 2026: SKILL.md only, no scripts.",
       "sector": "documentation",
       "tags": [
         "diataxis",
@@ -1514,7 +1514,7 @@
       "mode": "vendor",
       "summary": "Changelog and release notes: Keep a Changelog, Conventional Commits, semver and CI templates.",
       "commit": "be57c0b2e3c05c528ca6132b87410b385718775f",
-      "review": "Oct 15: the dynamic-context flag is a false positive (`!` in the text, no command); CI examples with secrets are templates only.",
+      "review": "Oct 15, 2026: the dynamic-context flag is a false positive (`!` in the text, no command); CI examples with secrets are templates only.",
       "sector": "documentation",
       "tags": [
         "changelog",
@@ -1534,7 +1534,7 @@
       "summary": "Implementation plan in small tasks with TDD, exact interfaces and self-review against the spec.",
       "caution": "References the subagent-driven-development and executing-plans skills, which are not in the index; saves plans under docs/superpowers/plans/.",
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "review": "Oct 15: no scripts. Dec 15: v7.1.0, SKILL.md only.",
+      "review": "Oct 15, 2026: no scripts. Dec 15, 2026: v7.1.0, SKILL.md only.",
       "sector": "software-engineering",
       "tags": [
         "planning",
@@ -1553,7 +1553,7 @@
       "mode": "vendor",
       "summary": "Handle review feedback with technical verification: no blind agreement, YAGNI and implementation order.",
       "commit": "3fb75974186ea7fada621d8ab77b3b02169baf57",
-      "review": "Oct 15: no scripts.",
+      "review": "Oct 15, 2026: no scripts.",
       "sector": "software-engineering",
       "tags": [
         "code-review",
@@ -1573,7 +1573,7 @@
       "summary": "Surgical refactoring without changing behavior: code smells, small steps and when not to refactor.",
       "caution": "Last changed on 2026-02-02: watch its maintenance.",
       "commit": "bb146c059f3c9818cbaa79fe366d013fe487bede",
-      "review": "Oct 15: no scripts.",
+      "review": "Oct 15, 2026: no scripts.",
       "sector": "software-engineering",
       "tags": [
         "refactor",
@@ -1593,7 +1593,7 @@
       "summary": "Advanced git: interactive rebase, cherry-pick, bisect, worktrees and reflog, with recovery.",
       "caution": "Includes destructive example commands (reset --hard, push --force-with-lease).",
       "commit": "7e2fb559cf4b824b27f1fec49fe88f7511066d26",
-      "review": "Oct 15: no scripts; references/details.md is text only.",
+      "review": "Oct 15, 2026: no scripts; references/details.md is text only.",
       "sector": "software-engineering",
       "tags": [
         "git",
@@ -1613,7 +1613,7 @@
       "mode": "vendor",
       "summary": "Adversarial review of agent actions: repetition, changed parameters and correlated reviewers.",
       "commit": "f83a8a942cfeaec67a6159d10e92bcfcc2d7f683",
-      "review": "Oct 15: SKILL.md only, no scripts; prose only.",
+      "review": "Oct 15, 2026: SKILL.md only, no scripts; prose only.",
       "sector": "ai-llm",
       "tags": [
         "adversarial-review",
@@ -1632,7 +1632,7 @@
       "mode": "vendor",
       "summary": "Eval bench: error analysis, one grader per failure and LLM judge calibration (TPR/TNR).",
       "commit": "baa5bd7997e36e1219bfd2d7c8ca196648984c77",
-      "review": "Oct 15: SKILL.md and 2 .md files in references/ (grader and calibration templates); no scripts.",
+      "review": "Oct 15, 2026: SKILL.md and 2 .md files in references/ (grader and calibration templates); no scripts.",
       "sector": "ai-llm",
       "tags": [
         "evals",
@@ -1652,7 +1652,7 @@
       "summary": "Design and audit agent evals: Task Spec, independent verifiers, calibration and multi-turn.",
       "caution": "Geared to Harbor (external framework and Docker); calls no paid APIs. patterns.md weighs 37 KB.",
       "commit": "f445b94388cb9211aa7269ad6fa6a1ab9b4ece2d",
-      "review": "Oct 15: compare_tool_schemas.py and snapshot_sqlite_state.py are local (argparse; SQLite in mode=ro). The .py files in references/multi-turn-simulation are examples that receive the LLM client as a parameter. No network, deletions or credentials. Dec 15: upstream moved it from config/skills/eval-engineering (now a redirect stub) to skills/langchain-eval-engineering; the 5 .py files are unchanged, only Markdown changed.",
+      "review": "Oct 15, 2026: compare_tool_schemas.py and snapshot_sqlite_state.py are local (argparse; SQLite in mode=ro). The .py files in references/multi-turn-simulation are examples that receive the LLM client as a parameter. No network, deletions or credentials. Dec 15, 2026: upstream moved it from config/skills/eval-engineering (now a redirect stub) to skills/langchain-eval-engineering; the 5 .py files are unchanged, only Markdown changed.",
       "sector": "ai-llm",
       "tags": [
         "evals",
@@ -1672,7 +1672,7 @@
       "mode": "vendor",
       "summary": "Parallel multi-dimensional review: assign reviewers, deduplicate findings and calibrate severity.",
       "commit": "a5ab5d8f31256c0c03b0accb228cf238c11b4ed8",
-      "review": "Oct 15: SKILL.md and references/review-dimensions.md; no scripts.",
+      "review": "Oct 15, 2026: SKILL.md and references/review-dimensions.md; no scripts.",
       "sector": "ai-llm",
       "tags": [
         "multi-agent-review",
@@ -1691,7 +1691,7 @@
       "mode": "vendor",
       "summary": "Audit an agent against the OWASP Top 10 for Agentic Applications 2026: goal hijack, tool misuse, privileges, supply chain.",
       "commit": "ecb02268b515947916b88e818aa253de7cab48e0",
-      "review": "Oct 15: SKILL.md only; read-only Python snippets (rglob and regex), nothing runs by itself. Dec 15: aligned with the OWASP Top 10 for Agentic Applications 2026; still SKILL.md only, read-only snippets.",
+      "review": "Oct 15, 2026: SKILL.md only; read-only Python snippets (rglob and regex), nothing runs by itself. Dec 15, 2026: aligned with the OWASP Top 10 for Agentic Applications 2026; still SKILL.md only, read-only snippets.",
       "sector": "ai-llm",
       "tags": [
         "agent-security",
@@ -1710,7 +1710,7 @@
       "mode": "vendor",
       "summary": "Audit .mcp.json: secrets, shell injection, unpinned packages and unapproved servers.",
       "commit": "ecb02268b515947916b88e818aa253de7cab48e0",
-      "review": "Oct 15: SKILL.md only, with static Python snippets; states that it does not run the configured commands. Dec 15: adds pin checks for uvx, uv tool run and pipx run; still SKILL.md only.",
+      "review": "Oct 15, 2026: SKILL.md only, with static Python snippets; states that it does not run the configured commands. Dec 15, 2026: adds pin checks for uvx, uv tool run and pipx run; still SKILL.md only.",
       "sector": "ai-llm",
       "tags": [
         "mcp",
@@ -1730,7 +1730,7 @@
       "summary": "Local, bounded EDA: CSV/JSON profile, nulls, data leakage and outlier sensitivity.",
       "caution": "Ships 13 Python scripts and declares allowed-tools: Read Write Edit Bash Glob (grants Bash without asking when used). The tabular core is broadly useful; the scientific formats are reference material.",
       "commit": "a92663a0214b3b9fa1ba6b958284ffd919c00a0c",
-      "review": "Oct 15: stdlib-only scripts, no network; they reject URLs, pipes and symlinks; allow_pickle=False; the only unlink is a temp file; installs nothing.",
+      "review": "Oct 15, 2026: stdlib-only scripts, no network; they reject URLs, pipes and symlinks; allow_pickle=False; the only unlink is a temp file; installs nothing.",
       "sector": "data-science",
       "tags": [
         "eda",
@@ -1752,7 +1752,7 @@
       "summary": "Create and refactor reproducible .ipynb notebooks (experiment or tutorial) with templates and a checklist.",
       "caution": "The paths in SKILL.md use $CODEX_HOME (a Codex convention); adapt them when using it with Claude.",
       "commit": "77963424cd7687fd52e5fcfdd3f08d826ab9b1ab",
-      "review": "Oct 15: new_notebook.py is stdlib only; reads a template and writes the .ipynb; does not overwrite without --force.",
+      "review": "Oct 15, 2026: new_notebook.py is stdlib only; reads a template and writes the .ipynb; does not overwrite without --force.",
       "sector": "data-science",
       "tags": [
         "jupyter",
@@ -1810,7 +1810,7 @@
       "mode": "vendor",
       "summary": "MVVM with CommunityToolkit.Mvvm for WPF, WinUI and MAUI: ViewModels, commands, messaging and anti-patterns.",
       "commit": "a39e29555b34cfa8b7baeb030bbe01839b00427a",
-      "review": "Oct 15: no scripts.",
+      "review": "Oct 15, 2026: no scripts.",
       "sector": "desktop",
       "tags": [
         "mvvm",
@@ -1870,7 +1870,7 @@
       "summary": "Evidence-based web audit: performance, accessibility, SEO, best practices and Lighthouse 13.",
       "caution": "References ../performance/references/MEASUREMENT.md (the performance skill is already in the index, in another folder). Links to the sibling skills accessibility, seo and best-practices from the same repo, which are not downloaded. Requires jq.",
       "commit": "c6b06ad1285cd6b129b58455b2eec96ab6b67fa7",
-      "review": "Oct 15: scripts/analyze.sh is read-only with grep and jq, no network.",
+      "review": "Oct 15, 2026: scripts/analyze.sh is read-only with grep and jq, no network.",
       "sector": "frontend",
       "tags": [
         "web-audit",
@@ -1885,7 +1885,7 @@
       "name": "composition-patterns",
       "ref": "main",
       "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns",
-      "license": "MIT (solo en el frontmatter)",
+      "license": "MIT (frontmatter only)",
       "license_note": "The repo has no LICENSE; MIT appears only in the skill frontmatter",
       "mode": "link",
       "summary": "React composition patterns: compound components, state in providers, no boolean props.",
@@ -1944,7 +1944,7 @@
       "name": "react-native-skills",
       "ref": "main",
       "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills",
-      "license": "MIT (solo en el frontmatter)",
+      "license": "MIT (frontmatter only)",
       "license_note": "The repo has no LICENSE; MIT appears only in the skill frontmatter",
       "mode": "link",
       "summary": "React Native and Expo: list performance, Reanimated animations, native navigation and monorepos.",
@@ -1969,7 +1969,7 @@
       "summary": "Production diagnostics on Azure: App Service, Container Apps, Functions, AKS, VM and Service Bus.",
       "caution": "scripts/run-ig.sh runs kubectl debug --profile=sysadmin on an AKS node with the Inspektor Gadget image: use only with consent. The other scripts are read-only (az/kubectl get).",
       "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
-      "review": "Oct 15: SKILL.md read and the 12 .sh/.ps1 scripts grepped: no deletions, credentials or obfuscation. Dec 15: the 6 changed scripts read in full: exit codes and failure handling only; still read-only (az show/list, kubectl get). run-ig.sh unchanged.",
+      "review": "Oct 15, 2026: SKILL.md read and the 12 .sh/.ps1 scripts grepped: no deletions, credentials or obfuscation. Dec 15, 2026: the 6 changed scripts read in full: exit codes and failure handling only; still read-only (az show/list, kubectl get). run-ig.sh unchanged.",
       "sector": "devops-cloud",
       "tags": [
         "azure",
@@ -1990,7 +1990,7 @@
       "mode": "vendor",
       "summary": "Instrumentation with Application Insights and OpenTelemetry (ASP.NET Core, Node, Python) and Bicep.",
       "commit": "4190e7d253e59ee1557bcae9ed13a5d8c06263a9",
-      "review": "Oct 15: scripts/appinsights.ps1 is a list of az commands (create workspace, App Insights and app settings); it does not run by itself. Own MIT LICENSE.txt.",
+      "review": "Oct 15, 2026: scripts/appinsights.ps1 is a list of az commands (create workspace, App Insights and app settings); it does not run by itself. Own MIT LICENSE.txt.",
       "sector": "devops-cloud",
       "tags": [
         "azure",
@@ -2011,7 +2011,7 @@
       "mode": "vendor",
       "summary": "Pre-deployment validation for Bicep: bicep build, what-if, permissions and azd provision --preview.",
       "commit": "421418928715158da3610571cb9e9cbb18d4747d",
-      "review": "Oct 15: the dynamic-context flag is a false positive (`!` in a table, no command). No scripts.",
+      "review": "Oct 15, 2026: the dynamic-context flag is a false positive (`!` in a table, no command). No scripts.",
       "sector": "devops-cloud",
       "tags": [
         "azure",
@@ -2034,7 +2034,7 @@
       "summary": "Azure Verified Modules (AVM) requirements for certifiable Azure Terraform modules.",
       "caution": "MPL-2.0 license: kept unmodified.",
       "commit": "4451ceca5456e79cc776efee96a744f7ac96e5bf",
-      "review": "Oct 15: SKILL.md only (16 KB), no scripts and no network or install commands.",
+      "review": "Oct 15, 2026: SKILL.md only (16 KB), no scripts and no network or install commands.",
       "sector": "devops-cloud",
       "tags": [
         "azure",
@@ -2055,7 +2055,7 @@
       "mode": "vendor",
       "summary": "GitHub Actions workflow security: injection, pull_request_target, SHA pinning and permissions.",
       "commit": "df566343b3a685e821f8ebe8ea70a2a8eb8b857b",
-      "review": "Oct 15: SKILL.md and 5 .md references, no scripts or allowed-tools.",
+      "review": "Oct 15, 2026: SKILL.md and 5 .md references, no scripts or allowed-tools.",
       "sector": "cybersecurity",
       "tags": [
         "github-actions",
@@ -2077,7 +2077,7 @@
       "summary": "OWASP-based code security review: injection, authn/z, crypto, SSRF, deserialization.",
       "caution": "CC-BY-SA license: kept unmodified. Declares allowed-tools: Read Grep Glob Bash Task. Language guides for JavaScript and Python only.",
       "commit": "0c464f411bdfb8d4c12314b36264d06cb2f60270",
-      "review": "Nov 5: updated to 0c464f4 (SKILL.md with fixed paths and modern-threats.md; new SPEC.md). No scripts. The folder keeps its CC BY-SA 4.0 LICENSE (OWASP material); Apache-2.0 applies to the repo only, so the license does not change. Oct 15: allowed-tools Read Grep Glob Bash Task; the network, credential, obfuscation and injection flags are OWASP teaching examples in references/. No scripts.",
+      "review": "Nov 5, 2026: updated to 0c464f4 (SKILL.md with fixed paths and modern-threats.md; new SPEC.md). No scripts. The folder keeps its CC BY-SA 4.0 LICENSE (OWASP material); Apache-2.0 applies to the repo only, so the license does not change. Oct 15, 2026: allowed-tools Read Grep Glob Bash Task; the network, credential, obfuscation and injection flags are OWASP teaching examples in references/. No scripts.",
       "sector": "cybersecurity",
       "tags": [
         "owasp",
@@ -2099,7 +2099,7 @@
       "summary": "Audits GitHub Actions workflows that run AI agents: prompt injection and dangerous sandboxing.",
       "caution": "CC-BY-SA license: kept unmodified. Declares allowed-tools: Read Grep Glob Bash; can read remote workflows with gh api (read-only).",
       "commit": "123037ec8aed26f0d86327cc39137ee5043e5deb",
-      "review": "Oct 15: allowed-tools Read Grep Glob Bash; the network and obfuscation flags are attack-vector examples in references/. {baseDir}/ links are templates from the original. No scripts.",
+      "review": "Oct 15, 2026: allowed-tools Read Grep Glob Bash; the network and obfuscation flags are attack-vector examples in references/. {baseDir}/ links are templates from the original. No scripts.",
       "sector": "cybersecurity",
       "tags": [
         "agent-security",
@@ -2119,7 +2119,7 @@
       "mode": "vendor",
       "summary": "Official Fabric CLI (fab): workspaces, items, notebooks, OneLake, secure authentication and best practices.",
       "commit": "a840115d2b183e017c3dd483c451f326ff27a8a4",
-      "review": "Oct 15: health_check.py only launches 'fab' via subprocess with an argument list and a timeout; the obfuscation flags are base64 notebook/model definitions (Fabric's format).",
+      "review": "Oct 15, 2026: health_check.py only launches 'fab' via subprocess with an argument list and a timeout; the obfuscation flags are base64 notebook/model definitions (Fabric's format).",
       "sector": "data-engineering",
       "tags": [
         "fabric",
@@ -2144,7 +2144,7 @@
       "summary": "Fabric CLI for Power BI: refresh, history, DAX over the API, report rebind and gateways.",
       "caution": "Asks to load fabric-cli-core first. refresh_model.py and rebind_report.py WRITE to the tenant: never in production without explicit approval.",
       "commit": "0df9393d89639533c06d5961186dc1e276983178",
-      "review": "Oct 15: 3 Python scripts that call 'fab' via subprocess (refresh, history, rebind); no direct network access or credentials.",
+      "review": "Oct 15, 2026: 3 Python scripts that call 'fab' via subprocess (refresh, history, rebind); no direct network access or credentials.",
       "sector": "analytics-bi",
       "tags": [
         "power-bi",
@@ -2280,7 +2280,7 @@
       "summary": "C#/.NET backend patterns: DI, EF Core, Dapper, Redis caching, configuration and xUnit.",
       "caution": "Written for 2024/2025: cross-check against .NET 10 (e.g. old Startup patterns). The .cs templates are examples.",
       "commit": "47a5dbc3f9c2661c6afb13638f80d4a4d4449040",
-      "review": "Oct 15: .cs templates with no suspicious calls; not executed.",
+      "review": "Oct 15, 2026: .cs templates with no suspicious calls; not executed.",
       "sector": "backend",
       "tags": [
         "dotnet",

@@ -109,7 +109,7 @@ React/Next.js, Vue, Svelte, TypeScript, CSS/Tailwind, performance, Node/Python b
 | **web-quality-audit** | Evidence-based web audit: performance, accessibility, SEO, best practices and Lighthouse 13. | [addyosmani/web-quality-skills@c6b06ad](https://github.com/addyosmani/web-quality-skills/tree/c6b06ad1285cd6b129b58455b2eec96ab6b67fa7/skills/web-quality-audit) | MIT |
 | accessibility / seo (Addy Osmani) (link) | The rest of web-quality-skills. | https://github.com/addyosmani/web-quality-skills | — |
 | cloudflare-workers (link) | Cloudflare Workers best practices. | https://github.com/cloudflare/skills | — |
-| composition-patterns (link) | React composition patterns: compound components, state in providers, no boolean props. | https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns | MIT (solo en el frontmatter) |
+| composition-patterns (link) | React composition patterns: compound components, state in providers, no boolean props. | https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns | MIT (frontmatter only) |
 | modern-web-guidance (link) | Modern web platform patterns with compatibility data (Chrome/Edge). | https://github.com/GoogleChrome/modern-web-guidance | — |
 | nextjs (link) | Official Next.js skills (next-dev-loop, cache components). | https://github.com/vercel/next.js/tree/canary/skills | — |
 | node / fastify (Matteo Collina) (link) | Node with TypeScript and APIs with Fastify. | https://github.com/mcollina/skills | — |
@@ -131,7 +131,7 @@ React Native/Expo, Flutter, Swift/SwiftUI, Kotlin/Compose.
 | expo (link) | Official Expo plugin (25 skills + MCP); updated daily. | https://github.com/expo/skills | — |
 | flutter (link) | Official plugin from the Flutter team with the Dart MCP. | https://github.com/flutter/skills | — |
 | react-native-best-practices (link) | React Native performance (Callstack): FPS, TTI, Hermes, FlashList. | https://github.com/callstackincubator/agent-skills | — |
-| react-native-skills (link) | React Native and Expo: list performance, Reanimated animations, native navigation and monorepos. | https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills | MIT (solo en el frontmatter) |
+| react-native-skills (link) | React Native and Expo: list performance, Reanimated animations, native navigation and monorepos. | https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills | MIT (frontmatter only) |
 | swift-concurrency (link) | Swift 6 strict concurrency. | https://github.com/AvdLee/Swift-Concurrency-Agent-Skill | — |
 
 MCP: mobile-mcp.
@@ -180,7 +180,7 @@ Secure code, OWASP, threat modeling, static analysis, secrets, dependencies, clo
 | Skill | What for | Source | License |
 |---|---|---|---|
 | **agentic-actions-auditor** | Audits GitHub Actions workflows that run AI agents: prompt injection and dangerous sandboxing. | [trailofbits/skills@123037e](https://github.com/trailofbits/skills/tree/123037ec8aed26f0d86327cc39137ee5043e5deb/plugins/agentic-actions-auditor/skills/agentic-actions-auditor) | CC-BY-SA-4.0 |
-| **azure-compliance** | Azure compliance audit (azqr, Resource Graph, Key Vault, Entra). | [microsoft/azure-skills@bff9370](https://github.com/microsoft/azure-skills/tree/bff93703c0b9665feee3f128143d23da0f6083c3/skills/azure-compliance) | MIT |
+| **azure-compliance** | Azure compliance audit (azqr, Resource Graph, Key Vault, Entra). | [microsoft/azure-skills@6ba8673](https://github.com/microsoft/azure-skills/tree/6ba8673946c3571c5b0dcf51fe0422cc26d2ada6/skills/azure-compliance) | MIT |
 | **github-actions-hardening** | GitHub Actions workflow security: injection, pull_request_target, SHA pinning and permissions. | [github/awesome-copilot@df56634](https://github.com/github/awesome-copilot/tree/df566343b3a685e821f8ebe8ea70a2a8eb8b857b/skills/github-actions-hardening) | MIT |
 | **security-review** | OWASP-based code security review: injection, authn/z, crypto, SSRF, deserialization. | [getsentry/skills@0c464f4](https://github.com/getsentry/skills/tree/0c464f411bdfb8d4c12314b36264d06cb2f60270/skills/security-review) | CC-BY-SA-4.0 |
 | **security-threat-model** | Threat model anchored to the repo: trust boundaries, abuse paths and mitigations. | [openai/skills@49f948f](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model) | Apache-2.0 |
