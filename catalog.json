@@ -87,8 +87,8 @@
       "license": "MIT",
       "mode": "vendor",
       "summary": "Root-cause debugging in 4 phases, with backward tracing and bisection of tests that leak state.",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "review": "Oct 2: find-polluter.sh runs `npm test` file by file to find the test that leaves state behind; local only. The .ts file is an example and is not executed."
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "review": "Oct 2: find-polluter.sh runs `npm test` file by file to find the test that leaves state behind; local only. The .ts file is an example and is not executed. Dec 15: v7.1.0, Markdown only; the two scripts are unchanged."
     },
     {
       "domain": "software-engineering",
@@ -1514,8 +1514,8 @@
       "mode": "vendor",
       "summary": "Implementation plan in small tasks with TDD, exact interfaces and self-review against the spec.",
       "caution": "References the subagent-driven-development and executing-plans skills, which are not in the index; saves plans under docs/superpowers/plans/.",
-      "commit": "8ca22dba9a94f28898bbce59f2537ff4d87c747d",
-      "review": "Oct 15: no scripts.",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "review": "Oct 15: no scripts. Dec 15: v7.1.0, SKILL.md only.",
       "sector": "software-engineering",
       "tags": [
         "planning",
