@@ -127,7 +127,8 @@ Add an entry to `catalog.json` (`"mode": "vendor"` to download, `"link"` to only
 - Everything is in English. A Spanish README is kept as a courtesy.
 - CI runs on Linux and Windows on every push: the offline tests, plus an end-to-end job that does the one-command
   setup, the read-only upstream check against the real GitHub API, the scheduled review script, `doctor` and
-  `uninstall`. A weekly workflow repeats the upstream check for the whole catalog and opens an issue with the report.
+  `uninstall`. A weekly workflow repeats the upstream check for the whole catalog and keeps one issue with the
+  report, opened only when something needs a decision.
 - Not covered by CI: the second phase of the scheduled review (headless Claude writing a proposal), which needs
   Claude Code signed in on your machine.
 - Token figures are estimates (4 characters per token), good for comparing layouts.

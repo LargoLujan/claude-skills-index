@@ -227,12 +227,11 @@ def main():
         L += ["## Links to review", ""]
         L += [f"- `{l['domain']}/{l['name']}`: {l['status']}" + (f" ({l.get('pushed_days_ago')} days without a push)" if l.get("pushed_days_ago") else "") for l in bad_links]
         L.append("")
-    L += ["## Usage by skill", ""]
-    support = {e["name"] for e in catalog["skills"] if mode_of(e) == "support"}
-    names = sorted({(r["domain"], r["name"]) for r in vendored if r["name"] not in support})
-    for d, n in names:
-        c = counts.get(n, 0)
-        L.append(f"- `{d}/{n}`: {c} reads" + (f", last {last[n][:10]}" if n in last else ""))
+    if counts:   # with no usage log, as in CI, this would be every skill with 0 reads
+        L += ["## Usage by skill", ""]
+        support = {e["name"] for e in catalog["skills"] if mode_of(e) == "support"}
+        for d, n in sorted({(r["domain"], r["name"]) for r in vendored if r["name"] not in support}):
+            L.append(f"- `{d}/{n}`: {counts.get(n, 0)} reads" + (f", last {last[n][:10]}" if n in last else ""))
     (out_dir / f"status-{today}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"reviews/status-{today}.md: {len(by_status['updatable'])} updatable, "
           f"{len(by_status['held'])} held, "

@@ -1,5 +1,6 @@
-# Every Monday: compare the pinned skills with upstream (read-only) and open an issue with the report.
-# It updates nothing: applying changes stays a human decision.
+# Every Monday: compare the pinned skills with upstream (read-only) and keep one issue with the report.
+# An open issue is updated; a new one is opened only if something needs a decision.
+# It updates no skill: applying changes stays a human decision.
 name: check-upstream
 on:
   schedule:
@@ -20,7 +21,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/check_updates.py
-      - name: Open an issue with the report
+      - name: Keep one issue with the report
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "Index status $(date +%F)" --body-file "$(ls reviews/status-*.md | tail -1)"
+        run: |
+          report="$(ls reviews/status-*.md | tail -1)"
+          to_do="$(python -c 'import json, sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["to_do"])' "${report%.md}.json")"
+          title="Index status $(date +%F)"
+          open="$(gh issue list --state open --limit 200 --json number,title,author --jq \
+            '[.[] | select(.author.login == "app/github-actions" and (.title | startswith("Index status ")))][0].number // empty')"
+          if [ -n "$open" ]; then
+            gh issue edit "$open" --title "$title" --body-file "$report"
+          elif [ "$to_do" -gt 0 ]; then
+            gh issue create --title "$title" --body-file "$report"
+          else
+            echo "Nothing needs a decision and no issue is open."
+          fi
