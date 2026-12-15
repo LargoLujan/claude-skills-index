@@ -1,7 +1,8 @@
 Periodic review of the skills index. Your working directory is the index root. Nobody is watching: do not ask
 questions and do not modify anything outside `reviews/`. Your only deliverable is a proposal.
 
-Permissions for this run: read files, WebSearch, WebFetch, `researcher` agents, write only under `reviews/`, and in
+Permissions for this run: read files, WebSearch, WebFetch (if it is not among your tools, read pages through the
+`web-fetch` subagent), subagents, write only under `reviews/`, and in
 Bash only `python tools/ghread.py "<API path>"` (read-only GitHub: it can only GET) and
 `python tools/check_updates.py`. Run each command by itself, one per call, with no `cd`, `&&`, `;` or pipes: anything
 else is denied. Use Glob to list files.
@@ -35,8 +36,8 @@ domains (see `INDEX.md`) and for domains with gaps. Sources, in this order:
 Criteria: official author or real traction, recent maintenance, specific content, a license that allows copying
 (otherwise link-only) and scripts that can be reviewed. Check with `tools/ghread.py` that every path exists.
 
-You may split the search across at most 3 `researcher` agents (Haiku, or Sonnet to compare options), one after
-another or in parallel, with self-contained briefs.
+You may split the search across at most 3 subagents, one after another or in parallel, with self-contained briefs:
+`researcher` if it is available, otherwise `general-purpose`, with model Haiku (Sonnet to compare options).
 
 ## 4. The proposal
 

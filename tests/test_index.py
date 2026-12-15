@@ -187,6 +187,34 @@ class LocalAgentTools(unittest.TestCase):
         self.assertNotIn("mcp__my-sql__query", by_name["researcher.md"])
 
 
+class RefreshScripts(unittest.TestCase):
+    """The unattended review must not inherit the user's own allow rules, hooks, agents or MCP servers."""
+
+    def allowed(self, text):
+        m = re.search(r"\$allowed = @\((.*?)\) -join", text, re.DOTALL) or re.search(r"^allowed='([^']*)'", text, re.MULTILINE)
+        items = re.findall(r"'([^']+)'", m.group(1)) if m.group(0).startswith("$") else m.group(1).split(",")
+        items = [i.strip() for i in items]
+        self.assertGreaterEqual(len(items), 8, "could not read the allow-list")
+        return items
+
+    def test_review_runs_restricted_with_a_narrow_allow_list(self):
+        for name in ("refresh.ps1", "refresh.sh"):
+            text = (ROOT / "tools" / name).read_text(encoding="utf-8")
+            call = text[text.index("claude -p"):]
+            for flag in ("--restricted", "--strict-mcp-config", "--tools", "--permission-mode dontAsk",
+                         "--permission-prompts none", "--allowedTools"):
+                self.assertIn(flag, call, f"{name}: {flag}")
+            for rule in self.allowed(text):
+                tool, _, scope = rule.partition("(")
+                if tool in ("Edit", "Write"):
+                    self.assertEqual(scope, "reviews/**)", f"{name}: {rule}")
+                elif tool == "Bash":
+                    self.assertRegex(scope, r"^python3? tools/(ghread|check_updates)\.py", f"{name}: {rule}")
+                else:
+                    self.assertIn(tool, ("Read", "Glob", "Grep", "WebSearch", "WebFetch", "Agent"), f"{name}: {rule}")
+            self.assertIn("Edit(reviews/**)", self.allowed(text), name)
+
+
 class UsageHook(unittest.TestCase):
     def test_logs_only_index_skills_and_nothing_personal(self):
         tmp = Path(tempfile.mkdtemp())

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Periodic review of the index (Linux/macOS). Same two phases and permissions as refresh.ps1.
+# Periodic review of the index (Linux/macOS). Same two phases and permissions as refresh.ps1: phase 2 runs
+# restricted, without your own settings, agents or MCP servers, and may only write under reviews/.
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root" || exit 1
 stamp="$(date +%F)"
@@ -14,9 +15,11 @@ if ! command -v claude >/dev/null 2>&1; then
   exit 0
 fi
 export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=1800000
-allowed='Read,Glob,Grep,WebSearch,WebFetch,Agent,Bash(python3 tools/ghread.py *),Bash(python tools/ghread.py *),Bash(python3 tools/check_updates.py*),Edit(reviews/**),Write(reviews/**)'
+tools='Read,Glob,Grep,WebSearch,WebFetch,Agent,Bash,Edit,Write'
+allowed='Read,Glob,Grep,WebSearch,WebFetch,Agent,Bash(python3 tools/ghread.py *),Bash(python tools/ghread.py *),Bash(python3 tools/check_updates.py*),Edit(reviews/**)'
 
 echo "[$(date -Iseconds)] claude -p" >> "$log"
-claude -p --model sonnet --permission-mode dontAsk --permission-prompts none --allowedTools "$allowed" --output-format json \
+claude -p --model sonnet --restricted --strict-mcp-config --tools "$tools" \
+  --permission-mode dontAsk --permission-prompts none --allowedTools "$allowed" --output-format json \
   < orchestrator/REFRESH_PROMPT.md > "reviews/runs/$stamp.json" 2>> "$log"
 echo "[$(date -Iseconds)] done (exit $?)" >> "$log"

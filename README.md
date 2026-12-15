@@ -83,7 +83,8 @@ without your OK.
 ## Keeping it fresh
 
 `tools/refresh.ps1` (Windows) and `tools/refresh.sh` (Linux/macOS) run a two-phase review: a deterministic check
-with no LLM, then a headless Claude run that may only read, search and write a proposal under `reviews/`.
+with no LLM, then a headless Claude run that may only read, search and write a proposal under `reviews/`. It runs in
+restricted mode: your own permissions, hooks and MCP servers are not loaded, so they cannot widen what it may do.
 Schedule it every two weeks:
 
 ```powershell

@@ -1,8 +1,10 @@
 # Periodic review of the index (Windows). Two phases; neither applies changes.
 #   1) check_updates.py: a deterministic check, no LLM.
 #   2) Headless Claude writes a proposal under reviews/.
-# Phase 2 permissions: read, search the web, READ-ONLY GitHub (tools/ghread.py can only GET)
-# and write only inside reviews/. It cannot install anything or touch the catalog.
+# Phase 2 runs with --restricted and --strict-mcp-config: your own settings (allow rules, hooks), agents and MCP
+# servers are not loaded and the file tools cannot leave this folder. All it gets is the allow-list below: read,
+# search the web, READ-ONLY GitHub (tools/ghread.py can only GET) and write only inside reviews/ (an Edit(path) rule
+# covers every file-writing tool, Write included).
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
@@ -19,15 +21,17 @@ if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
   exit 0
 }
 $env:CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS = '1800000'
+$tools = 'Read,Glob,Grep,WebSearch,WebFetch,Agent,Bash,Edit,Write'
 $allowed = @(
   'Read', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'Agent',
   'Bash(python tools/ghread.py *)', 'Bash(python tools/check_updates.py*)',
-  'Edit(reviews/**)', 'Write(reviews/**)'
+  'Edit(reviews/**)'
 ) -join ','
 
 "[$(Get-Date -Format s)] claude -p" | Out-File $log -Append -Encoding utf8
 Get-Content (Join-Path $root 'orchestrator\REFRESH_PROMPT.md') -Raw -Encoding utf8 |
-  claude -p --model sonnet --permission-mode dontAsk --permission-prompts none `
+  claude -p --model sonnet --restricted --strict-mcp-config --tools $tools `
+    --permission-mode dontAsk --permission-prompts none `
     --allowedTools $allowed --output-format json 2>> $log |
   Out-File (Join-Path $runs "$stamp.json") -Encoding utf8
 "[$(Get-Date -Format s)] done (exit $LASTEXITCODE)" | Out-File $log -Append -Encoding utf8

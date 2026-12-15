@@ -12,7 +12,7 @@ read your files and run commands. This index treats every third-party skill as u
 | A skill ships a script nobody read | Quarantine: no `review` note in the catalog means it is left out of the index | `tools/build_index.py` |
 | Hidden instructions or exfiltration patterns | Static audit flags network, deletion, obfuscation, credential access, instruction-injection phrases and invisible Unicode. Nothing is executed | `tools/audit_skills.py` → `AUDIT.md` |
 | Skills that grant themselves tools or run on load | The audit flags `allowed-tools`, `hooks` and dynamic context in `SKILL.md` | `AUDIT.md` |
-| The unattended review writes somewhere it should not | It may only read, search, GET from GitHub and write under `reviews/` | `tools/refresh.*`, `tools/ghread.py` |
+| The unattended review writes somewhere it should not | It runs with `--restricted` and `--strict-mcp-config`, so your own allow rules, hooks, agents and MCP servers do not apply and the file tools cannot leave the index folder. Its allow-list: read, search, GET from GitHub, write under `reviews/` | `tools/refresh.*`, `tools/ghread.py` |
 | The installer damages your Claude Code setup | Dry run, backups, manifest, exact uninstall; only two hook entries are added to `settings.json` | `tools/install.py` |
 | A local setting lets an agent write or spawn agents | `agent_tools` in `local.json` cannot add a tool the agent lists in `disallowedTools` (`Edit`, `Write`, `Agent` for the read-only agents) | `tools/install.py` |
 | The usage log leaks project details | It records timestamp, domain, skill and agent type. No paths, no session ids | `tools/log_usage.py` |
