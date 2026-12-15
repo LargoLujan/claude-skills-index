@@ -8,7 +8,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog.json"
 LOCAL = ROOT / "local.json"          # settings for this machine (not committed)
-SCRIPT_EXT = {".py", ".sh", ".bash", ".js", ".mjs", ".cjs", ".ts", ".ps1", ".psm1", ".bat", ".cmd", ".rb", ".go", ".pl", ".exe"}
+# Documents, data and images. Any other file in a skill counts as a script: an unknown type has to be read, not trusted.
+DOC_EXT = {".md", ".txt", ".rst", ".json", ".yaml", ".yml", ".toml", ".xml", ".csv", ".css",
+           ".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf"}
+DOC_NAMES = re.compile(r"(licen[cs]e|notice|copying|readme|changelog)(\.upstream)?|\.gitignore|\.gitattributes", re.IGNORECASE)
+PROGRAM_START = (b"#!", b"MZ", b"\x7fELF")   # a script or a binary, whatever its name says
 META_FILES = (".source.json", "LICENSE.upstream", "LICENSE.note.md")
 
 
@@ -67,8 +71,15 @@ def tree_hash(folder: Path) -> str:
     return h.hexdigest()
 
 
+def is_script(path: Path) -> bool:
+    if path.suffix.lower() not in DOC_EXT and not DOC_NAMES.fullmatch(path.name):
+        return True
+    with path.open("rb") as f:
+        return f.read(4).startswith(PROGRAM_START)
+
+
 def count_scripts(folder: Path) -> int:
-    return sum(1 for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in SCRIPT_EXT)
+    return sum(1 for p in folder.rglob("*") if p.is_file() and p.name not in META_FILES and is_script(p))
 
 
 def frontmatter(text: str) -> dict:

@@ -4,7 +4,7 @@ questions and do not modify anything outside `reviews/`. Your only deliverable i
 Permissions for this run: read files, WebSearch, WebFetch (if it is not among your tools, read pages through the
 `web-fetch` subagent), subagents, write only under `reviews/`, and in
 Bash only `python tools/ghread.py "<API path>"` (read-only GitHub: it can only GET) and
-`python tools/check_updates.py`. Run each command by itself, one per call, with no `cd`, `&&`, `;` or pipes: anything
+`python tools/check_updates.py` (on Linux and macOS, `python3` if there is no `python`). Run each command by itself, one per call, with no `cd`, `&&`, `;` or pipes: anything
 else is denied. Use Glob to list files.
 
 GitHub answers can be huge (a compare with patches, a marketplace file, a folder listing). Add `--fields` to keep only
@@ -23,7 +23,7 @@ in `reviews/` so you do not repeat what was already discarded.
 - **Updatable** → look at what changed in that path (`python tools/ghread.py "repos/<repo>/compare/<commit>...<branch>"
   --fields ahead_by,commits.commit.message,files.filename,files.status` and the messages in the report). Propose
   updating if it improves or fixes something; flag new scripts, which will need review.
-- **Held on purpose** → leave it: somebody already looked at that change. If one is listed as updatable again, its path
+- **Held on purpose** → leave it: the report gives the reason. If one is listed as updatable again, its path
   changed after the `seen` commit of its `hold` in `catalog.json`: compare from there and say what is new.
 - **License changed** to one that does not allow copying → propose switching it to link-only.
 - **Unused**: only if the report says the usage window is long enough and the log has not stalled.

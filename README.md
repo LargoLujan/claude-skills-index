@@ -47,7 +47,7 @@ What is in the catalog today: **118 skills** pinned to a commit, **60** link-onl
 |---|---|
 | `setup [--domains a,b]` | sync + audit + build + install + doctor |
 | `domains` | list domains and which ones are active on this machine |
-| `sync [--update]` | download skills at their pinned commit (or move pins forward) |
+| `sync [--update]` | download skills at their pinned commit (or move pins forward, except the ones on hold) |
 | `audit` | list scripts and risky patterns in every skill, write `AUDIT.md` |
 | `build [--stats]` | regenerate the indexes and measure their token cost |
 | `install [--dry-run]` / `uninstall` | add or remove the router, agents and hooks in `~/.claude` |
@@ -56,9 +56,9 @@ What is in the catalog today: **118 skills** pinned to a commit, **60** link-onl
 
 ## Safety, in short
 
-- **Pinned**: every skill is fetched at a fixed commit; a content hash detects local tampering.
+- **Pinned**: every skill is fetched at a fixed commit; a content hash detects local changes.
 - **Quarantine**: a skill that ships scripts stays out of the index until a human reads them and writes a
-  `review` note in `catalog.json`.
+  `review` note in `catalog.json`. Any file that is not a known document, data or image type counts as a script.
 - **Not redistributed**: third-party skills are not in this repo. They come from their source and keep their license.
 - **Read-only upstream checks**: the scheduled review talks to GitHub through `tools/ghread.py`, which can only GET.
 - **Reversible install**: backups before overwriting, a manifest, and `uninstall` removes only what it added.
@@ -89,7 +89,7 @@ without your OK.
 `tools/refresh.ps1` (Windows) and `tools/refresh.sh` (Linux/macOS) run a two-phase review: a deterministic check
 with no LLM, then a headless Claude run that may only read, search and write a proposal under `reviews/`. It runs in
 restricted mode: your own permissions, hooks and MCP servers are not loaded, so they cannot widen what it may do.
-Schedule it every two weeks:
+Schedule it about every two weeks:
 
 ```powershell
 # Windows

@@ -48,7 +48,10 @@ def collect(catalog: dict, active: list):
             continue
         folder = skill_dir(e)
         scripts = None
-        if (folder / "SKILL.md").exists():
+        if folder.exists() and not (folder / "SKILL.md").exists():
+            warnings.append(f"{e['name']}: downloaded, but it has no SKILL.md: left out of the index")
+            continue
+        if folder.exists():
             fm = frontmatter((folder / "SKILL.md").read_text(encoding="utf-8", errors="replace"))
             if fm.get("name") and fm["name"] != e["name"]:
                 warnings.append(f"{e['name']}: frontmatter says name={fm['name']}")

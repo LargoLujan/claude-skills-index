@@ -68,16 +68,18 @@ def main():
     elif cmd == "setup":
         if "--domains" in rest:
             i = rest.index("--domains")
+            if i + 1 == len(rest):
+                sys.exit("--domains needs a value: a comma-separated list, or all. See: python skills_index.py domains")
             set_domains(rest[i + 1])
             del rest[i:i + 2]
         for step in ("sync", "audit", "build"):
-            print(f"\n== {step} ==")
+            print(f"\n== {step} ==", flush=True)   # the steps are other processes: keep the order when piped
             if run(step):
                 sys.exit(f"\n'{step}' failed: nothing was installed. Fix the above and run setup again.")
-        print("\n== install ==")
+        print("\n== install ==", flush=True)
         if run("install", *rest):
             sys.exit(1)
-        print("\n== doctor ==")
+        print("\n== doctor ==", flush=True)
         sys.exit(run("doctor"))
     elif cmd in TOOLS:
         sys.exit(run(cmd, *rest))

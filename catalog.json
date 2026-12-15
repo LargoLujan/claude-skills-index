@@ -1132,7 +1132,7 @@
       "mode": "vendor",
       "summary": "Multi-stage Dockerfiles, layer caching and small images.",
       "commit": "8dda0341f9789928a2bc94d76b5fa822500ad830",
-      "review": "Oct 2, 2026: verify-build.sh runs docker build on the current directory and reports image size and user. Dec 15, 2026: 0.1.5, verify-build.sh unchanged; the new docker history check in checks/verification.md prints no credential values."
+      "review": "Oct 2, 2026: verify-build.sh runs docker build on the current directory and reports image size and user. Dec 15, 2026: 0.1.5, verify-build.sh unchanged; the new docker history check in checks/verification.md prints no credential values. The two Dockerfiles and dockerignore-example are templates: official node and python images, non-root user."
     },
     {
       "domain": "devops-cloud",
@@ -1652,7 +1652,7 @@
       "summary": "Design and audit agent evals: Task Spec, independent verifiers, calibration and multi-turn.",
       "caution": "Geared to Harbor (external framework and Docker); calls no paid APIs. patterns.md weighs 37 KB.",
       "commit": "f445b94388cb9211aa7269ad6fa6a1ab9b4ece2d",
-      "review": "Oct 15, 2026: compare_tool_schemas.py and snapshot_sqlite_state.py are local (argparse; SQLite in mode=ro). The .py files in references/multi-turn-simulation are examples that receive the LLM client as a parameter. No network, deletions or credentials. Dec 15, 2026: upstream moved it from config/skills/eval-engineering (now a redirect stub) to skills/langchain-eval-engineering; the 5 .py files are unchanged, only Markdown changed.",
+      "review": "Oct 15, 2026: compare_tool_schemas.py and snapshot_sqlite_state.py are local (argparse; SQLite in mode=ro). The .py files in references/multi-turn-simulation are examples that receive the LLM client as a parameter. No network, deletions or credentials. Dec 15, 2026: upstream moved it from config/skills/eval-engineering (now a redirect stub) to skills/langchain-eval-engineering; the 5 .py files are unchanged, only Markdown changed. The two .md.template files are Markdown to fill in.",
       "sector": "ai-llm",
       "tags": [
         "evals",
@@ -1752,7 +1752,7 @@
       "summary": "Create and refactor reproducible .ipynb notebooks (experiment or tutorial) with templates and a checklist.",
       "caution": "The paths in SKILL.md use $CODEX_HOME (a Codex convention); adapt them when using it with Claude.",
       "commit": "77963424cd7687fd52e5fcfdd3f08d826ab9b1ab",
-      "review": "Oct 15, 2026: new_notebook.py is stdlib only; reads a template and writes the .ipynb; does not overwrite without --force.",
+      "review": "Oct 15, 2026: new_notebook.py is stdlib only; reads a template and writes the .ipynb; does not overwrite without --force. Dec 15, 2026: the two .ipynb templates use only the standard library and carry no saved output.",
       "sector": "data-science",
       "tags": [
         "jupyter",
@@ -1990,7 +1990,7 @@
       "mode": "vendor",
       "summary": "Instrumentation with Application Insights and OpenTelemetry (ASP.NET Core, Node, Python) and Bicep.",
       "commit": "4190e7d253e59ee1557bcae9ed13a5d8c06263a9",
-      "review": "Oct 15, 2026: scripts/appinsights.ps1 is a list of az commands (create workspace, App Insights and app settings); it does not run by itself. Own MIT LICENSE.txt.",
+      "review": "Oct 15, 2026: scripts/appinsights.ps1 is a list of az commands (create workspace, App Insights and app settings); it does not run by itself. Own MIT LICENSE.txt. Dec 15, 2026: appinsights.bicep only declares a Log Analytics workspace and an App Insights resource.",
       "sector": "devops-cloud",
       "tags": [
         "azure",

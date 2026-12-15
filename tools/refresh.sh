@@ -16,10 +16,11 @@ if ! command -v claude >/dev/null 2>&1; then
 fi
 export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=1800000
 tools='Read,Glob,Grep,WebSearch,WebFetch,Agent,Bash,Edit,Write'
-allowed='Read,Glob,Grep,WebSearch,WebFetch,Agent,Bash(python3 tools/ghread.py *),Bash(python tools/ghread.py *),Bash(python3 tools/check_updates.py*),Edit(reviews/**)'
+allowed='Read,Glob,Grep,WebSearch,WebFetch,Agent,Bash(python3 tools/ghread.py *),Bash(python tools/ghread.py *),Bash(python3 tools/check_updates.py*),Bash(python tools/check_updates.py*),Edit(reviews/**)'
 
 echo "[$(date -Iseconds)] claude -p" >> "$log"
 claude -p --model sonnet --restricted --strict-mcp-config --tools "$tools" \
   --permission-mode dontAsk --permission-prompts none --allowedTools "$allowed" --output-format json \
   < orchestrator/REFRESH_PROMPT.md > "reviews/runs/$stamp.json" 2>> "$log"
-echo "[$(date -Iseconds)] done (exit $?)" >> "$log"
+code=$?   # before anything else runs: the $(date) below would reset it
+echo "[$(date -Iseconds)] done (exit $code)" >> "$log"

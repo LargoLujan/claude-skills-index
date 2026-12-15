@@ -128,14 +128,15 @@ def is_ours(hook: dict) -> bool:
     return any(f"tools/{script}" in text for _, script in HOOKS.values())
 
 
-def strip_hooks(settings: dict) -> bool:
-    """Remove this index's hooks from settings. Returns True if anything changed."""
+def strip_hooks(settings: dict, root: str = None) -> bool:
+    """Remove this index's hooks from settings, or only those of the copy in `root`. Returns True if anything changed."""
     changed = False
     hooks = settings.get("hooks") or {}
     for event in list(hooks):
         groups = []
         for g in hooks[event]:
-            kept = [h for h in g.get("hooks", []) if not is_ours(h)]
+            kept = [h for h in g.get("hooks", [])
+                    if not is_ours(h) or (root and f"{root}/tools/" not in hook_text(h))]
             if len(kept) != len(g.get("hooks", [])):
                 changed = True
             if kept:
@@ -231,7 +232,8 @@ def uninstall(args):
     sp = home / "settings.json"
     if sp.exists():
         settings = json.loads(sp.read_text(encoding="utf-8"))
-        if strip_hooks(settings):
+        if strip_hooks(settings, manifest["root"]):
+            backup(sp, datetime.datetime.now().strftime("%Y%m%d-%H%M%S"), args.dry_run)
             print("  [updated] settings.json: index hooks removed")
             if not args.dry_run:
                 sp.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

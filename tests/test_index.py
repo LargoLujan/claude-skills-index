@@ -88,6 +88,7 @@ class GitHubClient(unittest.TestCase):
     def test_no_write_methods_in_source(self):
         src = (ROOT / "tools" / "ghread.py").read_text(encoding="utf-8")
         self.assertEqual(re.findall(r'method="(\w+)"', src), ["GET"])
+        self.assertNotIn("data=", src)   # urllib turns a request with a body into a POST
 
 
 class Workflows(unittest.TestCase):
@@ -241,6 +242,37 @@ class Index(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+class Scripts(unittest.TestCase):
+    """What quarantine looks at. An unknown type counts as a script: it has to be read, not trusted."""
+
+    def test_anything_that_is_not_a_known_document_is_a_script(self):
+        scripts = {"run.py": b"", "Run.PS1": b"", "notes.ipynb": b"{}", "Dockerfile": b"FROM x", "main.tf": b"", "lib.so": b"",
+                   "page.html": b"", "tool": b"#!/bin/sh", "innocent.txt": b"#!/usr/bin/env python", "photo.png": b"MZ\x90"}
+        documents = {"SKILL.md": b"# x", "data.json": b"{}", "logo.png": b"\x89PNG", "LICENSE": b"MIT", "LICENSE.txt": b"MIT",
+                     ".gitignore": b"*.pyc", "empty.txt": b""}
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, data in {**scripts, **documents}.items():
+                (Path(tmp) / name).write_bytes(data)
+                self.assertEqual(_common.is_script(Path(tmp) / name), name in scripts, name)
+            self.assertEqual(_common.count_scripts(Path(tmp)), len(scripts))
+
+    def test_a_download_with_no_skill_md_stays_out(self):
+        entry = {"name": "odd", "domain": "one", "mode": "vendor", "review": "read"}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(build_index, "skill_dir", lambda e: Path(tmp)):
+            (Path(tmp) / "run.sh").write_text("echo", encoding="utf-8")
+            by, warnings, _ = build_index.collect({"domains": {"one": {}}, "skills": [entry]}, ["one"])
+        self.assertEqual(by["one"]["local"], [])
+        self.assertIn("no SKILL.md", warnings[0])
+
+
+class CommandLine(unittest.TestCase):
+    def test_domains_without_a_value_explains_itself(self):
+        r = subprocess.run([sys.executable, str(ROOT / "skills_index.py"), "setup", "--domains"], capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("--domains needs a value", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+
+
 class Install(unittest.TestCase):
     def run_tool(self, home, *args):
         env = {**os.environ, "CLAUDE_CONFIG_DIR": str(home)}
@@ -301,8 +333,13 @@ class Install(unittest.TestCase):
                                text=True, encoding="utf-8")
             self.assertIn("Hooks from another copy of the index in settings.json: SessionStart", d.stdout)
 
+            # uninstall removes only what this copy added, and keeps a backup of the settings
+            before = (home / "settings.json").read_bytes()
+            shutil.rmtree(home / "backups")
             self.assertEqual(self.run_tool(home, "--uninstall").returncode, 0)
-            self.assertEqual(json.loads((home / "settings.json").read_text(encoding="utf-8")), {"hooks": {"Stop": mine}})
+            self.assertEqual(json.loads((home / "settings.json").read_text(encoding="utf-8")),
+                             {"hooks": {"Stop": mine, "SessionStart": old["hooks"]["SessionStart"]}})
+            self.assertEqual([p.read_bytes() for p in (home / "backups").rglob("settings.json")], [before])
         finally:
             shutil.rmtree(home)
 
@@ -362,6 +399,22 @@ class RefreshScripts(unittest.TestCase):
                 else:
                     self.assertIn(tool, ("Read", "Glob", "Grep", "WebSearch", "WebFetch", "Agent"), f"{name}: {rule}")
             self.assertIn("Edit(reviews/**)", self.allowed(text), name)
+
+    def test_the_allow_list_covers_the_commands_in_the_prompt(self):
+        """Anything else is denied, so a command the prompt asks for and the list lacks breaks the review quietly."""
+        prompt = (ROOT / "orchestrator" / "REFRESH_PROMPT.md").read_text(encoding="utf-8")
+        commands = set(re.findall(r"`(python tools/\w+\.py)", prompt))
+        self.assertEqual(commands, {"python tools/ghread.py", "python tools/check_updates.py"})
+        for name in ("refresh.ps1", "refresh.sh"):
+            rules = self.allowed((ROOT / "tools" / name).read_text(encoding="utf-8"))
+            for command in commands | ({c.replace("python", "python3", 1) for c in commands} if name.endswith(".sh") else set()):
+                self.assertTrue(any(r.startswith(f"Bash({command}") for r in rules), f"{name}: {command}")
+
+    def test_the_log_keeps_the_exit_code_of_claude(self):
+        """In "[$(date)] done (exit $?)" the $? is the one of date: every failure was logged as exit 0."""
+        text = (ROOT / "tools" / "refresh.sh").read_text(encoding="utf-8")
+        self.assertNotRegex(text, r"\$\(.*\$\?")
+        self.assertRegex(text, r'2>> "\$log"\ncode=\$\?.*\n.*done \(exit \$code\)')
 
     def test_windows_powershell_gets_utf8(self):
         text = (ROOT / "tools" / "refresh.ps1").read_text(encoding="utf-8")

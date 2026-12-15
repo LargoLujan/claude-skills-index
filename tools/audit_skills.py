@@ -1,7 +1,7 @@
 """Security audit of the vendored skills.
 
 For each skill (and support folder) in catalog.json:
-- lists its executable scripts;
+- lists its scripts: every file that is not a known document, data or image type;
 - flags patterns a human must review: network, deletion, obfuscation, credentials,
   instruction-injection phrases and hidden Unicode;
 - flags anything that runs or grants something on load: dynamic context in SKILL.md
@@ -19,9 +19,9 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import ROOT, SCRIPT_EXT, enabled_domains, load_catalog, utf8_stdout  # noqa: E402
+from _common import META_FILES, ROOT, enabled_domains, is_script, load_catalog, utf8_stdout  # noqa: E402
 
-TEXT_EXT = SCRIPT_EXT - {".exe"} | {".md", ".txt", ".json", ".yaml", ".yml", ".toml", ".html", ".css", ".xml", ".sql", ""}
+MAX_SCAN_BYTES = 2_000_000
 
 CHECKS = {
     "network": r"\b(curl|wget|Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b|requests\.(get|post|put)|urllib\.request|https?\.request|\bfetch\(",
@@ -72,16 +72,20 @@ def audit_dir(folder: Path):
             if DYNAMIC.search(line):
                 flags["dynamic context (runs on load)"].append(f"SKILL.md:{i}")
     for f in sorted(folder.rglob("*")):
-        if not f.is_file() or f.name in (".source.json", "LICENSE.upstream", "LICENSE.note.md"):
+        if not f.is_file() or f.name in META_FILES:
             continue
         rel = f.relative_to(folder).as_posix()
-        if f.suffix.lower() in SCRIPT_EXT:
+        if is_script(f):
             scripts.append(rel)
         if f.suffix.lower() == ".md":
             links += broken_links(f, folder)
-        if f.suffix.lower() not in TEXT_EXT or f.stat().st_size > 2_000_000:
+        if f.stat().st_size > MAX_SCAN_BYTES:
+            flags["not scanned (too large)"].append(rel)
             continue
-        for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        data = f.read_bytes()
+        if b"\0" in data:   # binary: nothing to match, and is_script has already counted it unless it is an image
+            continue
+        for i, line in enumerate(data.decode("utf-8", errors="replace").splitlines(), 1):
             if HIDDEN.search(line):
                 flags["hidden unicode"].append(f"{rel}:{i}")
             for label, pat in CHECKS.items():
