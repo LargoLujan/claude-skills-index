@@ -165,17 +165,24 @@ class StatusReport(unittest.TestCase):
         data, _ = self.report([{"name": "kept", "hold": hold}], {"kept": [(self.NEWEST, "m"), (self.NEW, "m")]})
         self.assertEqual((self.status(data), data["to_do"]), ({"kept": "updatable"}, 1))
 
-    def test_license_changes_are_never_hidden_and_never_invented(self):
-        data, text = self.report(
-            [{"name": "moved"}, {"name": "relicensed", "license": "MIT"},
-             {"name": "own-license", "license": "CC-BY-SA-4.0", "repo_license": "Apache-2.0"},
-             {"name": "repo-relicensed", "license": "CC-BY-SA-4.0", "repo_license": "MIT"}],
-            {"moved": [(self.NEW, "m")]})
+    def test_a_license_change_is_listed_next_to_one_in_an_updatable_skill(self):
+        """Two relicensed skills, one of them updatable: the other one, up to date, used to be left out."""
+        data, text = self.report([{"name": "moved", "license": "MIT"}, {"name": "current", "license": "MIT"}],
+                                 {"moved": [(self.NEW, "m")]})
+        self.assertEqual(self.status(data), {"moved": "updatable", "current": "current"})
+        self.assertIn("## License changes", text)
         section = text.split("## License changes")[1].split("##")[0]
-        self.assertIn("`one/relicensed`: MIT → Apache-2.0", section)
-        self.assertIn("`one/repo-relicensed`: MIT → Apache-2.0", section)
-        self.assertNotIn("own-license", section)
-        self.assertEqual(data["to_do"], 3)
+        for name in ("moved", "current"):
+            self.assertIn(f"`one/{name}`: MIT → Apache-2.0", section)
+        self.assertEqual(data["to_do"], 2)
+
+    def test_a_folder_with_its_own_license_is_compared_by_repo_license(self):
+        data, text = self.report(
+            [{"name": "own-license", "license": "CC-BY-SA-4.0", "repo_license": "Apache-2.0"},
+             {"name": "repo-relicensed", "license": "CC-BY-SA-4.0", "repo_license": "MIT"}], {})
+        self.assertIn("`one/repo-relicensed`: MIT → Apache-2.0", text)
+        self.assertNotIn("own-license", text)
+        self.assertEqual(data["to_do"], 1)
 
     def test_an_api_error_is_not_reported_as_current(self):
         data, text = self.report([{"name": "broken"}], {}, errors=("owner/broken",))
