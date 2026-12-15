@@ -172,8 +172,8 @@
       "summary": "FastMCP and TypeScript SDK guide, plus evaluating MCP servers with test questions.",
       "license_note": "LICENSE.txt per skill",
       "caution": "scripts/evaluation.py calls the Anthropic API (needs ANTHROPIC_API_KEY) and starts the server under evaluation.",
-      "commit": "8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4",
-      "review": "Oct 2: evaluation.py starts the given MCP server and calls the Anthropic API (ANTHROPIC_API_KEY); connections.py holds MCP clients. Nothing hidden."
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "review": "Oct 2: evaluation.py starts the given MCP server and calls the Anthropic API (ANTHROPIC_API_KEY); connections.py holds MCP clients. Nothing hidden. Dec 15: updated; adds reference/node_mcp_server_v2.md, the two scripts are unchanged."
     },
     {
       "domain": "ai-engineering",
