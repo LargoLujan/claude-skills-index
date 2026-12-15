@@ -826,7 +826,8 @@
       "license": "MIT",
       "mode": "vendor",
       "summary": "Paul Hudson's SwiftUI review: modern APIs, deprecations, performance (needs macOS to build).",
-      "commit": "be297ff80dddec529af1f9b1f1f114aab6c9d11c"
+      "commit": "f2920b63995263f57b3e198674e89a602efba6d2",
+      "review": "Dec 15: 2.0.0, no scripts; upstream removed the nested copy under skills/swiftui-pro/."
     },
     {
       "domain": "mobile-development",

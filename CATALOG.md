@@ -126,7 +126,7 @@ React Native/Expo, Flutter, Swift/SwiftUI, Kotlin/Compose.
 |---|---|---|---|
 | **compose-performance-audit** | Jetpack Compose performance audit: recompositions and stability. | [new-silvermoon/awesome-android-agent-skills@82900ea](https://github.com/new-silvermoon/awesome-android-agent-skills/tree/82900eacc8dbe13de93c6310af27b9df4b2bd2f6/.github/skills/performance/compose-performance-audit) | Apache-2.0 |
 | **maui** | .NET MAUI on Android, iOS, macOS and Windows: Shell, MVVM, handlers, lifecycle and anti-patterns. | [managedcode/dotnet-skills@44d445f](https://github.com/managedcode/dotnet-skills/tree/44d445fe90da579137488917bc83b8398dc58378/catalog/Frameworks/MAUI/skills/maui) | MIT |
-| **swiftui-pro** | Paul Hudson's SwiftUI review: modern APIs, deprecations, performance (needs macOS to build). | [twostraws/SwiftUI-Agent-Skill@be297ff](https://github.com/twostraws/SwiftUI-Agent-Skill/tree/be297ff80dddec529af1f9b1f1f114aab6c9d11c/swiftui-pro) | MIT |
+| **swiftui-pro** | Paul Hudson's SwiftUI review: modern APIs, deprecations, performance (needs macOS to build). | [twostraws/SwiftUI-Agent-Skill@f2920b6](https://github.com/twostraws/SwiftUI-Agent-Skill/tree/f2920b63995263f57b3e198674e89a602efba6d2/swiftui-pro) | MIT |
 | android-skills (link) | Official Android skills (Compose, Navigation 3, edge-to-edge). | https://github.com/android/skills | — |
 | expo (link) | Official Expo plugin (25 skills + MCP); updated daily. | https://github.com/expo/skills | — |
 | flutter (link) | Official plugin from the Flutter team with the Dart MCP. | https://github.com/flutter/skills | — |
