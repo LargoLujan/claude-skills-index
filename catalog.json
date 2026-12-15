@@ -732,7 +732,8 @@
       "license": "MIT",
       "mode": "vendor",
       "summary": "Current FastAPI conventions (Annotated, dependencies, Pydantic, streaming).",
-      "commit": "1ca09c13584ca45aa0921e5e40b31d49c5e3135a"
+      "commit": "96e1f9f35bb940b5ad94d107c924403e29ff1553",
+      "caution": "Suggests FastAPI Cloud, the maintainers' managed service, when no deployment target is chosen; `fastapi deploy` uploads your code there: run it only when the user asks."
     },
     {
       "domain": "web-development",
