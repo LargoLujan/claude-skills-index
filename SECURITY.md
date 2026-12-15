@@ -12,7 +12,7 @@ read your files and run commands. This index treats every third-party skill as u
 | A skill ships a script nobody read | Quarantine: no `review` note in the catalog means it is left out of the index | `tools/build_index.py` |
 | Hidden instructions or exfiltration patterns | Static audit flags network, deletion, obfuscation, credential access, instruction-injection phrases and invisible Unicode. Nothing is executed | `tools/audit_skills.py` → `AUDIT.md` |
 | Skills that grant themselves tools or run on load | The audit flags `allowed-tools`, `hooks` and dynamic context in `SKILL.md` | `AUDIT.md` |
-| The unattended review writes somewhere it should not | It runs with `--restricted` and `--strict-mcp-config`, so your own allow rules, hooks, agents and MCP servers do not apply and the file tools cannot leave the index folder. Its allow-list: read, search, GET from GitHub, write under `reviews/` | `tools/refresh.*`, `tools/ghread.py` |
+| The unattended review writes somewhere it should not | It runs with `--restricted` and `--strict-mcp-config`, so your own allow rules, hooks, agents and MCP servers do not apply and the file tools cannot leave the index folder. Its allow-list: read, search, fetch web pages, GET from GitHub, write under `reviews/` | `tools/refresh.*`, `tools/ghread.py` |
 | The installer damages your Claude Code setup | Dry run, backups, manifest, exact uninstall; only two hook entries are added to `settings.json` | `tools/install.py` |
 | A local setting lets an agent write or spawn agents | `agent_tools` in `local.json` cannot add a tool the agent lists in `disallowedTools` (`Edit`, `Write`, `Agent` for the read-only agents) | `tools/install.py` |
 | The usage log leaks project details | It records timestamp, domain, skill and agent type. No paths, no session ids | `tools/log_usage.py` |
@@ -23,6 +23,11 @@ read your files and run commands. This index treats every third-party skill as u
 - The audit is pattern matching. It finds things to read; it does not prove a skill is safe. The human review is
   the control, the audit only tells you where to look.
 - A pinned commit protects against upstream changes, not against a skill that was already bad when it was pinned.
+- The read-only agents (`researcher`, `reviewer` and `data-analyst`) have no edit tools and cannot spawn agents, but
+  they do have `Bash`, which can write. There, "read-only" is an instruction to a model; what actually stops a command
+  is your own Claude Code permissions.
+- The unattended review fetches web pages and reads upstream text, and either could try to steer it. The limits above
+  bound what it can read and write; they do not make its proposal trustworthy. Read it before you approve anything.
 - Skills flagged with a caution in the index can write to real systems (for example Microsoft Fabric CLIs). The rules
   the router and agents carry (never write to production without explicit approval, no tenant-wide sweeps) are
   instructions to a model, not a sandbox. Use read-only credentials and read-only MCP modes wherever they exist.

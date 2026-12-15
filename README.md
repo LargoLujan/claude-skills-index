@@ -11,29 +11,32 @@ cd claude-skills-index
 python skills_index.py setup --domains data-engineering,microsoft-data,data-analysis
 ```
 
-That one command downloads the skills pinned to an exact commit, audits them, builds the index and installs a
-tiny "router" skill, five worker agents and two hooks into `~/.claude`. Requirements: Python 3.9+ and git.
+That one command downloads the skills pinned to an exact commit, audits them, builds the index and installs four
+small skills (one of them is the router), five worker agents and two hooks into `~/.claude`. Requirements: Python 3.9+
+and git.
 No packages to install. `python skills_index.py install --dry-run` shows exactly what it would touch first.
 
 ## The problem
 
 Good skills are scattered across dozens of repos. Load them all and you burn your context before you start.
-And third-party skills are instructions (sometimes scripts) written by strangers: Snyk's ToxicSkills study found a
-critical issue in 13.4% of the 3,984 public skills it scanned.
+And third-party skills are instructions (sometimes scripts) written by strangers:
+[Snyk's ToxicSkills study](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/) found a critical issue
+in 13.4% of the 3,984 public skills it scanned.
 
 ## How it works
 
-Claude only ever sees one small skill, the router. Everything else stays on disk until a task needs it:
+Claude Code always lists the names and descriptions of the index's own four skills and five agents. The third-party
+skills stay on disk until a task needs one:
 
 | Step | What Claude reads | Estimated cost |
 |---|---|---|
-| Always loaded | router description (lists your active domains) | ~240 tokens |
+| Always loaded | one line per skill and agent of the index; the router's names your active domains | ~900 tokens with three domains, ~1,000 with all twelve |
 | 1 | `INDEX.md`: the domain table | ~630 tokens (330 with three domains) |
-| 2 | `domains/<domain>/INDEX.md`: one line per skill | 420 to 1,340 tokens |
+| 2 | `domains/<domain>/INDEX.md`: one line per skill | 410 to 1,340 tokens |
 | 3 | the one `SKILL.md` it picked | whatever that skill weighs |
 
 The first version of this index used two levels and cost about 8,400 tokens for a data-engineering lookup.
-The same lookup now costs about 1,500. Run `python skills_index.py build --stats` to measure yours.
+The same lookup (steps 1 and 2) now costs about 1,500. Run `python skills_index.py build --stats` to measure yours.
 
 What is in the catalog today: **118 skills** pinned to a commit, **60** link-only resources, **29** MCP servers
 (recommended, never installed for you) across **12 domains**. See [CATALOG.md](CATALOG.md).
@@ -49,7 +52,7 @@ What is in the catalog today: **118 skills** pinned to a commit, **60** link-onl
 | `build [--stats]` | regenerate the indexes and measure their token cost |
 | `install [--dry-run]` / `uninstall` | add or remove the router, agents and hooks in `~/.claude` |
 | `check` | compare every pin with upstream, read-only, write `reviews/status-*.md` |
-| `doctor` | verify everything still holds: pins, content hashes, index, hooks, usage log, pending reviews |
+| `doctor` | verify everything still holds: pins, content hashes, index, hooks, usage log, last review, pending proposals |
 
 ## Safety, in short
 
@@ -66,7 +69,8 @@ Details and the threat model are in [SECURITY.md](SECURITY.md).
 ## The orchestrator
 
 The main session plans, decides and verifies. Cheaper models do the legwork, each with a self-contained brief and
-the right skills from the index. No agent can spawn other agents, so cost does not multiply.
+the right skills from the index. No agent can spawn other agents, so cost does not multiply. The read-only ones have
+no edit tools, but they do have `Bash`: see [what that means](SECURITY.md#what-it-does-not-guarantee).
 
 | Agent | Model | Job |
 |---|---|---|
@@ -96,8 +100,11 @@ Register-ScheduledTask -TaskName 'Skills index review' -Action $a -Trigger $t
 
 ```bash
 # Linux/macOS (cron, 1st and 15th at 09:30)
-30 9 1,15 * * /path/to/claude-skills-index/tools/refresh.sh
+30 9 1,15 * * PATH="$HOME/.local/bin:/usr/local/bin:$PATH" /path/to/claude-skills-index/tools/refresh.sh
 ```
+
+Cron starts with a short `PATH`. If it does not include the folder where `claude` is (`which claude`), only the first
+phase runs, and `doctor` tells you so.
 
 A SessionStart hook tells you when a proposal is waiting. Applying it is always your call (`review-index` skill).
 
@@ -105,6 +112,9 @@ A SessionStart hook tells you when a proposal is waiting. Applying it is always 
 
 Add an entry to `catalog.json` (`"mode": "vendor"` to download, `"link"` to only reference it), then run
 `python skills_index.py setup`. If the skill has scripts it will sit in quarantine until you review them.
+
+To leave a skill at its pin although it changed upstream, add a `hold` to its entry, with the last commit you looked at
+and why: `"hold": {"seen": "<40-character sha>", "reason": "..."}`. `check` lists it as held until it changes again.
 
 ## Settings for this machine
 
@@ -124,9 +134,9 @@ Add an entry to `catalog.json` (`"mode": "vendor"` to download, `"link"` to only
 
 ## Status and limits
 
-- CI runs on Linux and Windows on every push: the offline tests, plus an end-to-end job that does the one-command
-  setup, the read-only upstream check against the real GitHub API, the scheduled review script, `doctor` and
-  `uninstall`. A weekly workflow repeats the upstream check for the whole catalog and keeps one issue with the
+- CI runs on Linux and Windows on every push: the offline tests (Python 3.9 and 3.12), plus an end-to-end job that
+  does the one-command setup, the read-only upstream check against the real GitHub API, the scheduled review script,
+  `doctor` and `uninstall`. A weekly workflow repeats the upstream check for the whole catalog and keeps one issue with the
   report, opened only when something needs a decision.
 - Not covered by CI: the second phase of the scheduled review (headless Claude writing a proposal), which needs
   Claude Code signed in on your machine.

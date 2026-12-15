@@ -193,6 +193,16 @@ class Index(unittest.TestCase):
         for d in self.c["domains"]:
             self.assertLess(_common.est_tokens(self.files[f"domains/{d}/INDEX.md"]), 2000, d)
 
+    def test_always_loaded_cost_counts_every_skill_and_agent(self):
+        """The README quotes this figure: it has to include each agent's tool list, which is loaded too."""
+        with mock.patch.object(install, "load_local", lambda: {}):
+            rows = dict(build_index.always_loaded(self.c))
+        self.assertEqual(len(rows), 9)
+        self.assertGreater(rows["agent · data-analyst"], 2 * rows["agent · reviewer"])
+        with mock.patch.object(install, "load_local", lambda: {"agent_tools": {"data-analyst": ["mcp__x__" + "y" * 40]}}):
+            with_tool = dict(build_index.always_loaded(self.c))
+        self.assertGreater(with_tool["agent · data-analyst"], rows["agent · data-analyst"])
+
     def test_committed_index_is_current(self):
         for path in build_index.TRACKED:
             self.assertEqual((ROOT / path).read_text(encoding="utf-8"), self.files[path], f"{path} is stale: python skills_index.py build")
