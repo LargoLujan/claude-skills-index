@@ -18,7 +18,13 @@ No packages to install. `python skills_index.py install --dry-run` shows exactly
 
 ## The problem
 
-Good skills are scattered across dozens of repos. Load them all and you burn your context before you start.
+Good skills are scattered across dozens of repos, and installing them all does not scale. Claude Code lists the name
+and description of every installed skill in each session, within a budget of
+[1% of the context window](https://code.claude.com/docs/en/skills), and drops the descriptions that do not fit. The list
+for this catalog would take about 10,700 tokens. In a 200,000-token window there is room for about 2,000, so Claude
+stops seeing what most of the skills are for. In a one-million-token window it nearly fits, and you carry it in every
+session.
+
 And third-party skills are instructions (sometimes scripts) written by strangers:
 [Snyk's ToxicSkills study](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/) found a critical issue
 in 13.4% of the 3,984 public skills it scanned.
@@ -35,7 +41,7 @@ skills stay on disk until a task needs one:
 | 2 | `domains/<domain>/INDEX.md`: one line per skill | 410 to 1,340 tokens |
 | 3 | the one `SKILL.md` it picked | whatever that skill weighs |
 
-The first version of this index used two levels and cost about 8,400 tokens for a data-engineering lookup.
+The first version listed every skill in `INDEX.md`, and a data-engineering lookup cost about 8,100 tokens.
 The same lookup (steps 1 and 2) now costs about 1,500. Run `python skills_index.py build --stats` to measure yours.
 
 What is in the catalog today: **118 skills** pinned to a commit, **60** link-only resources, **29** MCP servers
