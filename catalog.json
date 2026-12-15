@@ -318,7 +318,8 @@
       "license": "Apache-2.0",
       "mode": "vendor",
       "summary": "Turn data quality checks described in plain language into a Great Expectations suite.",
-      "commit": "f4404de2401a33b930fab8f79a0d01da980dc231"
+      "commit": "f4404de2401a33b930fab8f79a0d01da980dc231",
+      "review": "Dec 15: no scripts. fivetran/great_expectations is the original Great Expectations repository, moved from the great-expectations organization (GitHub redirects the old name)."
     },
     {
       "domain": "data-engineering",
