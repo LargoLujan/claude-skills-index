@@ -1008,8 +1008,8 @@
       "mode": "vendor",
       "summary": "Running Semgrep well: rulesets, configuration, triage and merging SARIF results.",
       "caution": "CC-BY-SA license: kept unmodified. scripts/run-scans.sh runs semgrep (downloads rules from the registry). In plugin mode its frontmatter pre-approves tools (Bash and others); in index mode this has no effect.",
-      "commit": "82fe8226252622fa807643bdca1710901198553a",
-      "review": "Oct 2: run-scans.sh runs semgrep with --metrics=off, clones third-party rule repos over https into its output folder and deletes only its own working folders; merge_sarif.py merges SARIF locally."
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "review": "Oct 2: run-scans.sh runs semgrep with --metrics=off, clones third-party rule repos over https into its output folder and deletes only its own working folders; merge_sarif.py merges SARIF locally. Dec 15: only workflows/scan-workflow.md changed; the three scripts are unchanged."
     },
     {
       "domain": "cybersecurity",
