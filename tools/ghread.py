@@ -8,10 +8,16 @@ Usage:
     python tools/ghread.py repos/anthropics/skills
     python tools/ghread.py "repos/owner/repo/commits?path=skills/x&per_page=5"
     python tools/ghread.py "search/repositories?q=fabric+skills&per_page=5"
+    python tools/ghread.py "repos/owner/repo/compare/<commit>...<branch>" --fields ahead_by,commits.commit.message,files.filename
+    python tools/ghread.py "repos/owner/repo/contents/path/file.json" --fields plugins.name
+
+--fields keeps only those keys (dotted for nested ones, applied to every item of a list), so a large answer fits.
+A file from the contents API is printed decoded; if it is JSON, --fields applies to it too.
 
 Token (optional, raises the rate limit): GH_TOKEN or GITHUB_TOKEN; if neither is set, `gh auth token` is tried.
 Without a token it works within GitHub's anonymous limit.
 """
+import base64
 import json
 import os
 import re
@@ -40,8 +46,12 @@ def token() -> str:
 
 
 def check_path(path: str) -> str:
+    """Only paths under the allowed prefixes. `.` and `..` segments could climb out of them, so they are refused,
+    also when the dots or the slashes are percent-encoded; `...` inside a segment is fine (`compare/<base>...<head>`)."""
     path = path.lstrip("/")
-    if not path.startswith(ALLOWED_PREFIX) or not SAFE.match(path) or ".." in path:
+    plain = path.split("?", 1)[0].lower().replace("%2e", ".").replace("%2f", "/").replace("%5c", "/")
+    segments = plain.split("/")
+    if not path.startswith(ALLOWED_PREFIX) or not SAFE.match(path) or any(s in (".", "..") for s in segments):
         raise ValueError(f"path not allowed: {path!r}")
     return path
 
@@ -66,16 +76,51 @@ def get(path: str):
         return None, f"network: {exc}"
 
 
+def decoded(data):
+    """A file from the contents API comes base64-encoded: return its text, or its JSON when it parses."""
+    if not (isinstance(data, dict) and data.get("encoding") == "base64" and isinstance(data.get("content"), str)):
+        return data
+    try:
+        text = base64.b64decode(data["content"]).decode("utf-8")
+    except (ValueError, UnicodeDecodeError):
+        return data
+    try:
+        return json.loads(text)
+    except ValueError:
+        return text
+
+
+def project(data, fields):
+    """Keep only these keys (`a.b` for nested ones) in an object, or in every object of a list."""
+    if isinstance(data, list):
+        return [project(x, fields) for x in data]
+    if not isinstance(data, dict):
+        return data
+    groups = {}
+    for f in fields:
+        head, _, rest = f.partition(".")
+        groups.setdefault(head, []).append(rest)
+    return {h: data[h] if "" in rest else project(data[h], rest) for h, rest in groups.items() if h in data}
+
+
 def main():
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    fields = None
+    if len(args) == 3 and args[1] == "--fields":
+        fields = [f.strip() for f in args[2].split(",") if f.strip()]
+        args = args[:1]
+    if len(args) != 1:
         print(__doc__)
         sys.exit(2)
-    data, err = get(sys.argv[1])
+    data, err = get(args[0])
     if err:
         print(f"ERROR {err}", file=sys.stderr)
         sys.exit(1)
+    data = decoded(data)
+    if fields:
+        data = project(data, fields)
     sys.stdout.reconfigure(encoding="utf-8")
-    print(json.dumps(data, indent=1, ensure_ascii=False))
+    print(data if isinstance(data, str) else json.dumps(data, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":

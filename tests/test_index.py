@@ -43,9 +43,24 @@ class Catalog(unittest.TestCase):
 class GitHubClient(unittest.TestCase):
     def test_only_api_reads(self):
         self.assertEqual(ghread.check_path("/repos/a/b/commits?per_page=5"), "repos/a/b/commits?per_page=5")
-        for bad in ("graphql", "https://evil.example/x", "repos/a/b/../../user", "user/repos", "repos/a/b c", "gists"):
+        self.assertEqual(ghread.check_path("repos/a/b/compare/0123abc...main"), "repos/a/b/compare/0123abc...main")
+        for bad in ("graphql", "https://evil.example/x", "repos/a/b/../../user", "user/repos", "repos/a/b c", "gists",
+                    "repos/..", "repos/a/./b", "repos/a/%2e%2e/%2E%2E/user", "repos/a/b/..?x=1",
+                    "repos/a/b/..%2f..%2fuser", "repos/a/b/..%5C..%5Cuser", "repos/a/b/%2e.%2F%2E%2e"):
             with self.assertRaises(ValueError):
                 ghread.check_path(bad)
+
+    def test_fields_and_decoding_shrink_large_answers(self):
+        compare = {"ahead_by": 2, "files": [{"filename": "a", "patch": "x" * 9000}, {"filename": "b", "patch": "y"}],
+                   "commits": [{"sha": "1", "commit": {"message": "m", "tree": {}}}]}
+        self.assertEqual(ghread.project(compare, ["ahead_by", "files.filename", "commits.commit.message"]),
+                         {"ahead_by": 2, "files": [{"filename": "a"}, {"filename": "b"}],
+                          "commits": [{"commit": {"message": "m"}}]})
+        import base64
+        as_file = lambda text: {"encoding": "base64", "content": base64.b64encode(text.encode()).decode()}
+        self.assertEqual(ghread.decoded(as_file('{"plugins": [{"name": "p", "x": 1}]}')), {"plugins": [{"name": "p", "x": 1}]})
+        self.assertEqual(ghread.decoded(as_file("# title")), "# title")
+        self.assertEqual(ghread.decoded({"name": "dir"}), {"name": "dir"})
 
     def test_no_write_methods_in_source(self):
         src = (ROOT / "tools" / "ghread.py").read_text(encoding="utf-8")
