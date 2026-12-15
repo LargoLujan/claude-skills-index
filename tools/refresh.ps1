@@ -6,6 +6,12 @@
 # search the web, READ-ONLY GitHub (tools/ghread.py can only GET) and write only inside reviews/ (an Edit(path) rule
 # covers every file-writing tool, Write included).
 $ErrorActionPreference = 'Continue'
+# Windows PowerShell 5.1 pipes text to programs as ASCII and redirects to files as UTF-16: use UTF-8 for both.
+$utf8 = New-Object System.Text.UTF8Encoding $false
+$OutputEncoding = $utf8
+try { [Console]::OutputEncoding = $utf8 } catch { }
+$PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
+$env:PYTHONIOENCODING = 'utf-8'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $stamp = Get-Date -Format 'yyyy-MM-dd'

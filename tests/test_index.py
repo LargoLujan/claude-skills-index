@@ -214,6 +214,11 @@ class RefreshScripts(unittest.TestCase):
                     self.assertIn(tool, ("Read", "Glob", "Grep", "WebSearch", "WebFetch", "Agent"), f"{name}: {rule}")
             self.assertIn("Edit(reviews/**)", self.allowed(text), name)
 
+    def test_windows_powershell_gets_utf8(self):
+        text = (ROOT / "tools" / "refresh.ps1").read_text(encoding="utf-8")
+        self.assertIn("$OutputEncoding = $utf8", text)
+        self.assertIn("$PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'", text)
+
 
 class UsageHook(unittest.TestCase):
     def test_logs_only_index_skills_and_nothing_personal(self):

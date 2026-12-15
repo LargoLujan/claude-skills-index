@@ -89,7 +89,7 @@ Schedule it every two weeks:
 
 ```powershell
 # Windows
-$a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -File `"$PWD\tools\refresh.ps1`""
+$a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$PWD\tools\refresh.ps1`""
 $t = New-ScheduledTaskTrigger -Weekly -WeeksInterval 2 -DaysOfWeek Monday -At 9:30am
 Register-ScheduledTask -TaskName 'Skills index review' -Action $a -Trigger $t
 ```
