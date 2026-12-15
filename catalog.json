@@ -1254,7 +1254,7 @@
       "license": "MIT",
       "mode": "vendor",
       "summary": "Backend patterns: Clean, Hexagonal and DDD (bounded contexts, dependency cycles between layers).",
-      "commit": "be57c0b2e3c05c528ca6132b87410b385718775f",
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
       "sector": "software-architecture",
       "tags": [
         "clean-architecture",
@@ -1413,8 +1413,8 @@
       "mode": "vendor",
       "summary": "REST and GraphQL API design principles, with a checklist and a spec review template.",
       "caution": "Includes assets/rest-api-template.py (FastAPI template with open CORS and hosts). It is an example and is not executed.",
-      "commit": "be57c0b2e3c05c528ca6132b87410b385718775f",
-      "review": "Oct 15: rest-api-template.py is a FastAPI template (imports fastapi/pydantic) with no network, subprocess or file access; open CORS and hosts marked TODO. Not executed.",
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "review": "Oct 15: rest-api-template.py is a FastAPI template (imports fastapi/pydantic) with no network, subprocess or file access; open CORS and hosts marked TODO. Not executed. Dec 15: rest-api-template.py changed only the shape of a 404 error detail; diff read, nothing new to flag.",
       "sector": "backend",
       "tags": [
         "api",
