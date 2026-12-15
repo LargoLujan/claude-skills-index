@@ -67,6 +67,15 @@ class GitHubClient(unittest.TestCase):
         self.assertEqual(re.findall(r'method="(\w+)"', src), ["GET"])
 
 
+class Dates(unittest.TestCase):
+    def test_status_files_use_the_local_date(self):
+        """The run log and the proposal are named by local date. A UTC name drifts a day around midnight."""
+        for name in ("check_updates.py", "doctor.py"):
+            src = (ROOT / "tools" / name).read_text(encoding="utf-8")
+            self.assertIn("datetime.date.today()", src, name)
+            self.assertNotRegex(src, r"now\.date\(\)", name)
+
+
 class Index(unittest.TestCase):
     def setUp(self):
         self.c = _common.load_catalog()

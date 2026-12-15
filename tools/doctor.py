@@ -132,7 +132,7 @@ def main():
         line(WARN, f"Proposals awaiting your approval: {', '.join(pending)}")
     states = sorted(reviews.glob("status-*.md"))
     if states:
-        age = (now.date() - datetime.date.fromisoformat(states[-1].stem[len("status-"):])).days
+        age = (datetime.date.today() - datetime.date.fromisoformat(states[-1].stem[len("status-"):])).days
         line(WARN if age > REVIEW_MAX_DAYS else OK, f"Last review {age} days ago"
              + (" (has the scheduled task stopped?)" if age > REVIEW_MAX_DAYS else ""))
     else:

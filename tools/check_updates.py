@@ -48,7 +48,7 @@ def main():
     catalog = load_catalog()
     active = set(enabled_domains(catalog))
     now = datetime.datetime.now(datetime.timezone.utc)
-    today = now.date().isoformat()
+    today = datetime.date.today().isoformat()   # local date, like the run log and the proposal
 
     repos = {}
 
