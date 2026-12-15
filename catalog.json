@@ -1670,9 +1670,9 @@
       "ref": "main",
       "license": "MIT",
       "mode": "vendor",
-      "summary": "Audit an agent against the OWASP ASI Top 10: injection, tools, excessive agency and trust.",
-      "commit": "e95bd8c4ba65454121f86a7ad0d3ed17ab0bcf37",
-      "review": "Oct 15: SKILL.md only; read-only Python snippets (rglob and regex), nothing runs by itself.",
+      "summary": "Audit an agent against the OWASP Top 10 for Agentic Applications 2026: goal hijack, tool misuse, privileges, supply chain.",
+      "commit": "ecb02268b515947916b88e818aa253de7cab48e0",
+      "review": "Oct 15: SKILL.md only; read-only Python snippets (rglob and regex), nothing runs by itself. Dec 15: aligned with the OWASP Top 10 for Agentic Applications 2026; still SKILL.md only, read-only snippets.",
       "sector": "ai-llm",
       "tags": [
         "agent-security",
@@ -1690,8 +1690,8 @@
       "license": "MIT",
       "mode": "vendor",
       "summary": "Audit .mcp.json: secrets, shell injection, unpinned packages and unapproved servers.",
-      "commit": "727ff2edbeba95fac8a7a7be4ff34f72fd605012",
-      "review": "Oct 15: SKILL.md only, with static Python snippets; states that it does not run the configured commands.",
+      "commit": "ecb02268b515947916b88e818aa253de7cab48e0",
+      "review": "Oct 15: SKILL.md only, with static Python snippets; states that it does not run the configured commands. Dec 15: adds pin checks for uvx, uv tool run and pipx run; still SKILL.md only.",
       "sector": "ai-llm",
       "tags": [
         "mcp",
