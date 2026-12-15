@@ -372,7 +372,7 @@
       "license": "MIT",
       "mode": "support",
       "summary": "Shared references used by the skills-for-fabric skills (../../common).",
-      "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
+      "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710"
     },
     {
       "domain": "microsoft-data",
@@ -383,7 +383,7 @@
       "mode": "vendor",
       "summary": "Notebooks and Spark in Fabric: notebookutils, Livy, materialized views, Spark error triage.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
-      "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
+      "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710"
     },
     {
       "domain": "microsoft-data",
@@ -394,7 +394,7 @@
       "mode": "vendor",
       "summary": "Semantic models: TMDL, DAX, Direct Lake, refresh and deployment.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
-      "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
+      "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710"
     },
     {
       "domain": "microsoft-data",
@@ -405,7 +405,7 @@
       "mode": "vendor",
       "summary": "Fabric Warehouse and SQL endpoint with T-SQL.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps. Points to ../../mcp-setup/ in the original repo (installing its MCPs), deliberately not downloaded.",
-      "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
+      "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710"
     },
     {
       "domain": "microsoft-data",
@@ -416,8 +416,8 @@
       "mode": "vendor",
       "summary": "Fabric SQL Database (transactional) with T-SQL: create, query and diagnose. Complements sqldw-cli.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
-      "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31",
-      "review": "Nov 5: 8 files, no scripts. The network flags are advice to use sqlcmd instead of curl (authoring.md:144, consumption.md:141). Pinned at 6c11ad5 like fabric-common."
+      "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710",
+      "review": "Dec 15 (v0.3.25, pinned with fabric-common): 9 files, no scripts. The network flags are advice to use sqlcmd instead of curl (authoring.md:144, consumption.md:141). First review: Nov 5."
     },
     {
       "domain": "microsoft-data",
@@ -428,8 +428,8 @@
       "mode": "vendor",
       "summary": "Power BI reports in PBIR/PBIP: planning, design, pages and visuals, publishing and rebind. Official successor to Rui Romano's report skill.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps. Publishing asks for explicit approval. Uses the powerbi-report-author CLI and points to semantic-model-authoring. Asks you to install its CLI with npm install -g @microsoft/powerbi-report-authoring-cli@latest (unpinned).",
-      "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31",
-      "review": "Nov 5: 88 files, no scripts (Markdown, apm.yml and a JSON theme). Flags reviewed: BOM at the start of kpi.md; node -e comparing versions in management.md:78. Pinned at 6c11ad5 like fabric-common."
+      "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710",
+      "review": "Nov 5: 88 files, no scripts (Markdown, apm.yml and a JSON theme). Flags reviewed: BOM at the start of kpi.md; node -e comparing versions in management.md. Dec 15 (v0.3.25, pinned with fabric-common): 27 files changed, still no scripts and no new flags."
     },
     {
       "domain": "microsoft-data",
@@ -440,8 +440,8 @@
       "mode": "vendor",
       "summary": "Dataflows Gen2 and the M language (Power Query).",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
-      "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31",
-      "review": "Oct 2: the 4 chart .py files render charts locally with argparse/json. The base64 flags come from Fabric definition payloads, as expected."
+      "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710",
+      "review": "Oct 2: the 4 chart .py files render charts locally with argparse/json. The base64 flags come from Fabric definition payloads, as expected. Dec 15 (v0.3.25): the 4 .py files are unchanged; the new Markdown adds az/curl examples against the Fabric API and more base64 decoding of definition payloads."
     },
     {
       "domain": "microsoft-data",
@@ -452,8 +452,8 @@
       "mode": "vendor",
       "summary": "Fabric deployment pipelines and diffing item definitions between stages.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
-      "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31",
-      "review": "Oct 2: diff_item_definitions.py compares exported definitions locally (decodes base64); read-only."
+      "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710",
+      "review": "Oct 2: diff_item_definitions.py compares exported definitions locally (decodes base64); read-only. Dec 15 (v0.3.25): the script is unchanged."
     },
     {
       "domain": "microsoft-data",
@@ -464,7 +464,7 @@
       "mode": "vendor",
       "summary": "Git integration for Fabric workspaces: connect, commit, update, conflicts.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps. One link points to spark-authoring-cli, which upstream renamed to spark-cli.",
-      "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
+      "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710"
     },
     {
       "domain": "microsoft-data",
@@ -475,7 +475,7 @@
       "mode": "vendor",
       "summary": "Fabric variable libraries: per-environment values and references.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
-      "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
+      "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710"
     },
     {
       "domain": "microsoft-data",
@@ -486,7 +486,7 @@
       "mode": "vendor",
       "summary": "End-to-end medallion architecture (bronze/silver/gold) in Fabric.",
       "caution": "Official Microsoft skill that calls the Fabric API and sends the x-ms-fabric-skill telemetry header; some operations write to the tenant: never in production without explicit approval, and no tenant-wide sweeps.",
-      "commit": "6c11ad58c25992e5d1435ce7cd80d217d5598a31"
+      "commit": "8f482d7765591d86cdcdd295a55a1de1a4c74710"
     },
     {
       "domain": "microsoft-data",
